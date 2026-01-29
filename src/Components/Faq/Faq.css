@@ -1,0 +1,214 @@
+/* Wrapper utama untuk accordion */
+.faq-container {
+  /* max-width: 800px; */
+  margin: 0 auto;
+  padding: 20px;
+  padding-left: 10%;
+  padding-right: 13%;
+}
+
+/* Setiap item accordion */
+.accordion-item {
+  margin-bottom: 10px;
+  background-color: #fff;
+}
+
+.title-faq {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Header dari accordion (judul pertanyaan) */
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.3s ease;
+  border: 1px solid #050c9c;
+  border-radius: 7px;
+}
+
+/* Body accordion (jawaban) */
+.accordion-body {
+  padding: 0 15px;
+  display: none;
+  background-color: #050c9c;
+  color: white;
+  font-size: 14px;
+  line-height: 1.5;
+  transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+  overflow: hidden;
+  max-height: 0;
+  padding: 0 15px;
+  margin-top: 5px;
+  border-radius: 8px;
+}
+
+.accordion-body.open {
+  display: block;
+  max-height: 200px; /* Maximum height of the content */
+  padding: 7px;
+}
+
+.accordion-icon {
+  font-size: 20px;
+  font-weight: 400;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+.accordion-body.open {
+  display: block;
+}
+
+.accordion-body {
+  display: none;
+}
+.super-title-faq {
+  text-align: center;
+}
+.child-super-title-faq {
+  text-align: center;
+  margin-top: 0;
+}
+
+/* Wrapper utama untuk accordion */
+.faq-container {
+  margin: 0 auto;
+  padding: 20px;
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+/* Setiap item accordion */
+.accordion-item {
+  margin-bottom: 10px;
+  background-color: #fff;
+}
+
+/* Header dari accordion (judul pertanyaan) */
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background-color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color 0.3s ease;
+  border: 1px solid #58b8f3;
+  border-radius: 7px;
+}
+
+/* Body accordion (jawaban) */
+.accordion-body {
+  padding: 0 15px;
+  background-color: #0455c0;
+  color: white;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+  margin-top: 5px;
+  border-radius: 8px;
+  display: block;
+}
+
+.super-title-faq {
+  color: #333;
+}
+.child-super-title-faq {
+  color: #444;
+}
+
+/* This class will be added to the active accordion body */
+.accordion-body.open {
+  max-height: 300px; /* Set a value that fits the content */
+  padding: 15px; /* Adjust padding for opened state */
+}
+
+.accordion-icon {
+  font-size: 20px;
+  font-weight: 400;
+  margin-left: 10px;
+  transition: transform 0.3s ease;
+}
+
+/* Responsif untuk tampilan lebih kecil dari 768px (misalnya tablet atau ponsel) */
+@media (max-width: 768px) {
+  .accordion-header {
+    font-size: 16px;
+    padding: 12px;
+  }
+
+  .accordion-body {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .faq-container {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+  .super-title-faq {
+    font-size: 20px;
+  }
+  .child-super-title-faq {
+    font-size: 14px;
+  }
+  .title-faq {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .jawaban-faq {
+    font-size: 11px;
+    font-weight: 300;
+  }
+}
+
+/* Responsif untuk tampilan lebih kecil dari 480px (ponsel) */
+@media (max-width: 480px) {
+  .accordion-header {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .accordion-body {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
+
+/* Responsif untuk tampilan lebih kecil dari 768px (misalnya tablet atau ponsel) */
+@media (max-width: 768px) {
+  .accordion-header {
+    font-size: 16px; /* Ukuran font header lebih kecil */
+    padding: 12px; /* Padding sedikit lebih kecil */
+  }
+
+  .accordion-body {
+    font-size: 14px; /* Ukuran font jawaban lebih kecil */
+    padding: 12px; /* Padding lebih kecil */
+  }
+}
+
+/* Responsif untuk tampilan lebih kecil dari 480px (ponsel) */
+@media (max-width: 480px) {
+  .accordion-header {
+    font-size: 14px; /* Ukuran font header lebih kecil lagi */
+    padding: 10px; /* Padding header lebih kecil */
+  }
+
+  .accordion-body {
+    font-size: 13px; /* Ukuran font body lebih kecil */
+    padding: 0;
+  }
+}

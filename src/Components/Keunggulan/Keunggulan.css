@@ -1,0 +1,98 @@
+/* .keunggulan-section {
+  text-align: center;
+  padding: 50px 10%;
+  background-color: #f9f9f9;
+} */
+.keunggulan-section {
+  text-align: center;
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+.keunggulan-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0px;
+}
+
+.keunggulan-image {
+  width: 100%;
+  max-width: 600px;
+  max-height: fit-content;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+/* LIST KEUNGGULAN */
+.keunggulan-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 kolom di desktop */
+  gap: 20px;
+  max-width: 100%;
+  /* margin: 0 auto; */
+}
+
+.keunggulan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.keunggulan-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.keunggulan-text {
+  text-align: left;
+}
+
+.keunggulan-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.keunggulan-item-description {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.5; /* Menambah kenyamanan membaca */
+}
+
+@media (max-width: 768px) {
+  .keunggulan-section {
+    padding: 0px 3%;
+  }
+
+  .keunggulan-title {
+    font-size: 1.3rem;
+    margin-top: 3rem;
+  }
+  .keunggulan-list {
+    grid-template-columns: 1fr; /* 1 kolom di mobile */
+  }
+
+  .keunggulan-item {
+    flex-direction: row;
+    text-align: center;
+    align-items: start;
+  }
+
+  .keunggulan-icon {
+    font-size: 20px;
+  }
+  .keunggulan-item {
+    gap: 7px;
+  }
+}

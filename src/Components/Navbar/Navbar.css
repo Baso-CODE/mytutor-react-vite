@@ -1,0 +1,267 @@
+/* Styling for the Promo Banner */
+.promo-banner {
+  background-color: #4eacf0;
+  color: white;
+  text-align: center;
+  font-family: "Poppins", sans-serif !important;
+  padding: 13px 0;
+  font-size: 16px;
+  font-weight: 600;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.promo-text {
+  margin-right: 15px;
+}
+.super-parent-container {
+  display: flex;
+  justify-content: center;
+}
+
+.icon-btn-konsul {
+  width: 18%;
+}
+
+.promo-btn {
+  background-color: #ff6600;
+  padding: 8px 16px;
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  margin-left: 15px;
+  font-size: 14px;
+}
+
+.container-navbar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  color: white;
+  background-color: #ffffff;
+  position: fixed;
+  top: 0;
+
+  z-index: 999;
+  padding-left: 7%;
+  padding-right: 7%;
+  transition: all 0.3s ease;
+}
+
+.logo-navbar {
+  width: 11%;
+  cursor: pointer;
+}
+
+.parent-item-navbar {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 35px;
+  transition: transform 0.3s ease-in-out;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.child-item-navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.item-navbar {
+  text-decoration: none;
+  color: #0455c0;
+  font-weight: 600;
+  list-style: none;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: "Poppins", sans-serif !important;
+}
+
+.item-navbar:hover {
+  color: #050c9c;
+}
+
+.btn-navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  background-color: #00b33c;
+  padding: 7px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  border-radius: 100px;
+  width: 20%;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+/* Dropdown Menu Styles */
+.item-navbar:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu {
+  /* display: none; */
+  position: absolute;
+  background-color: rgb(0, 0, 0);
+  padding: 10px;
+  list-style: none;
+  margin-top: 1px;
+  border-radius: 5px;
+  z-index: 999;
+  width: 15%;
+  /* left: 5%; */
+  text-align: left;
+  border: 1px solid white;
+}
+
+.dropdown-item {
+  padding: 5px 10px;
+}
+
+.dropdown-item a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.dropdown-item a:hover {
+  color: #df2028;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 25px;
+  cursor: pointer;
+}
+
+.line {
+  width: 100%;
+  height: 3px;
+  background-color: rgb(0, 0, 0);
+  transition:
+    transform 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+}
+
+/* Transformations for 'X' */
+.hamburger.open .line1 {
+  transform: rotate(45deg);
+  position: relative;
+  top: 15px;
+}
+
+.hamburger.open .line2 {
+  opacity: 0;
+}
+
+.hamburger.open .line3 {
+  transform: rotate(-45deg);
+  position: relative;
+  top: -8px;
+}
+
+.parent-dropdown-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+}
+
+/* Tambahkan animasi rotasi pada ikon dropdown */
+.material-symbols-outlined {
+  transition: transform 0.3s ease;
+}
+
+.material-symbols-outlined.rotate {
+  transform: rotate(180deg); /* Rotasi 180 derajat */
+}
+
+/* Responsif Mobile Styles */
+@media (max-width: 768px) {
+  .parent-item-navbar {
+    display: none;
+    position: absolute;
+    top: 40px;
+    left: 0;
+    width: 100%;
+    background-color: white;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    transform: translateY(-100%);
+    padding: 20px 0;
+    border-radius: 10px;
+    transition: all 0.5s;
+    margin-top: 20px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  }
+
+  /* Show menu when hamburger is clicked */
+  .parent-item-navbar.open {
+    display: flex;
+    transform: translateY(0);
+    padding-left: 0;
+  }
+
+  /* Hamburger visible in mobile view */
+  .hamburger {
+    display: flex;
+    cursor: pointer;
+  }
+
+  .logo-navbar {
+    width: 30%; /* Mengurangi ukuran logo di mobile */
+  }
+
+  .container-navbar {
+    gap: 100px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  /* Dropdown Styles for Mobile */
+  .dropdown-menu {
+    position: relative;
+    margin-top: 10px;
+    width: 100%;
+    padding: 0;
+  }
+
+  /* Make dropdown items fit within mobile */
+  .dropdown-item a {
+    padding: 5px;
+    font-size: 14px;
+  }
+  .item-navbar {
+    text-align: center;
+  }
+  .dropdown-item {
+    padding: 5px 40px;
+  }
+  .container-navbar {
+    width: 93%;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .line {
+    height: 2px;
+  }
+  .btn-navbar {
+    width: 45%;
+    font-size: 14px;
+  }
+}

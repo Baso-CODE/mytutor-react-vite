@@ -1,0 +1,17 @@
+.existing-image {
+  width: 100%; /* Menyesuaikan lebar dengan kontainer */
+  max-width: 500px; /* Membatasi ukuran maksimum */
+  height: auto; /* Menjaga aspek rasio */
+  border-radius: 8px; /* Membuat sudut sedikit membulat */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Memberikan efek bayangan */
+  object-fit: cover; /* Memastikan gambar tetap rapi */
+  display: block; /* Menghindari celah ekstra di bawah gambar */
+  margin: 10px 0; /* Memberikan jarak atas dan bawah */
+}
+
+/* Error Text */
+.error-text {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}

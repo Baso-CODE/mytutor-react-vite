@@ -1,0 +1,28 @@
+.error-text {
+  color: red;
+  font-size: 12px;
+}
+
+.upload-box {
+  border: 2px dashed #aaa;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.upload-icon {
+  font-size: 30px;
+  color: #666;
+}
+
+.upload-text {
+  margin-top: 5px;
+  font-size: 14px;
+  color: #333;
+}

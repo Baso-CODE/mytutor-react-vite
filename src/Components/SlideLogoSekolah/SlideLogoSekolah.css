@@ -1,0 +1,42 @@
+.container-marquee {
+  padding-left: 10%;
+  padding-right: 10%;
+
+  padding-top: 5%;
+}
+.logo-sekolah {
+  width: 100%;
+  margin-top: -7%;
+}
+.child-title-marquee {
+  margin: 0;
+  text-align: center;
+}
+.title-marquee {
+  text-align: center;
+  color: #333;
+}
+.swiper-pagination-fraction,
+.swiper-pagination-custom,
+.swiper-horizontal > .swiper-pagination-bullets,
+.swiper-pagination-bullets.swiper-pagination-horizontal {
+  display: none;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 896px) {
+  .container-marquee {
+    padding-left: 3%;
+    padding-right: 3%;
+    padding-top: 10%;
+    padding-bottom: 10%;
+  }
+  .logo-sekolah {
+    margin-top: 10px;
+  }
+  .title-marquee {
+    font-size: 20px;
+  }
+  .child-title-marquee {
+    font-size: 14px;
+  }
+}

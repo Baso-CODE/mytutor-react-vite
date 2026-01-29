@@ -1,0 +1,59 @@
+/* SuccessStory.css */
+.success-story-container {
+  text-align: center;
+  padding-left: 10%;
+  padding-right: 10%;
+  padding-top: 5%;
+  padding-bottom: 5%;
+}
+
+.success-story-container h2 {
+  font-size: 30px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  color: #333;
+}
+.success-story-description {
+  font-size: 15px;
+  margin-bottom: 30px; /* Space between description and content */
+
+  color: #555555;
+  font-weight: 500;
+}
+
+.success-story-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 20px;
+}
+
+.success-story-item {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.success-story-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .success-story-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .success-story-container {
+    padding: 0px 3%;
+  }
+  .success-story-container h2 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .success-story-description {
+    font-size: 16px;
+  }
+}

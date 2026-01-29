@@ -1,0 +1,48 @@
+.container-kurikulum {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  padding-left: 10%;
+  padding-right: 10%;
+  padding-top: 5%;
+  padding-bottom: 5%;
+}
+.img-list-kurikulum {
+  width: 45%;
+}
+.logo-kurikulum {
+  width: 50%;
+}
+.title-kurikulum {
+  font-size: 35px;
+  line-height: 40px;
+  color: #333;
+}
+.desk-kurikulum {
+  font-size: 20px;
+  color: #444;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 896px) {
+  .container-kurikulum {
+    padding-left: 3%;
+    padding-right: 3%;
+    flex-wrap: wrap;
+  }
+  .img-list-kurikulum {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .title-kurikulum {
+    font-size: 1.3rem;
+    line-height: 28px;
+  }
+  .desk-kurikulum {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  .logo-kurikulum {
+    width: 100%;
+    height: 100%;
+  }
+}

@@ -1,0 +1,191 @@
+/* src/components/Sidebar.css */
+
+.sidebar {
+  width: 250px;
+  background-color: white;
+  color: white;
+  padding: 20px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: transform 0.3s ease;
+  border-right: 1px solid #dddddd;
+  z-index: 1000; /* pastikan sidebar selalu di atas konten */
+}
+
+/* Untuk desktop, sidebar akan selalu terbuka, hanya tombol hamburger di mobile yang berfungsi */
+.sidebar.open {
+  transform: translateX(0); /* Show the sidebar */
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar h2 {
+  color: #ecf0f1;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  padding: 10px;
+  color: #4e4e4e;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* .sidebar ul li:hover {
+  background-color: #34495e;
+} */
+
+/* Hamburger button */
+.hamburger {
+  background: none;
+  border: none;
+  color: rgb(0, 0, 0);
+  font-size: 30px;
+  cursor: pointer;
+  display: none; /* Secara default tidak ditampilkan pada desktop */
+  margin-left: 55px;
+}
+
+/* Logo sidebar */
+.logo-sidebar {
+  width: 70%;
+  /* margin-bottom: 30px; */
+}
+
+/* Styling untuk dropdown */
+ul.dropdown {
+  display: none;
+  list-style-type: none;
+  padding-left: 20px;
+}
+
+ul.dropdown.show {
+  display: block;
+}
+
+li {
+  cursor: pointer;
+  /* padding: 10px; */
+}
+
+/* li:hover {
+  background-color: #ddd;
+} */
+
+li > ul {
+  margin-top: 5px;
+}
+
+/* Styling untuk dropdown icon */
+.dropdown-icon {
+  font-size: 20px;
+  margin-left: 10px;
+  display: inline-block;
+  margin-left: 80px;
+}
+
+ul.dropdown {
+  display: none;
+  list-style-type: none;
+  padding-left: 35px;
+}
+
+ul.dropdown.show {
+  display: flex;
+  /* justify-content: start;
+  align-items: center; */
+  flex-direction: column;
+  gap: 10px;
+}
+.list-jumbotron {
+  display: flex;
+  align-items: center;
+  color: #979797;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+li {
+  cursor: pointer;
+  /* padding: 10px; */
+}
+
+li > ul {
+  margin-top: 5px;
+}
+
+.parent-menu-jumbotron {
+  display: flex;
+  /* justify-content: space-between; */
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+.menu-sidebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.w-color {
+  color: #0455c0;
+  font-weight: 500;
+}
+.parent-img-sidebar {
+  display: flex;
+  justify-content: space-evenly;
+  /* align-items: center; */
+}
+
+/* Kelas untuk item menu yang aktif */
+.menu-sidebar.active {
+  border: 1px solid #0455c0;
+  border-radius: 10px;
+}
+
+/* Show the hamburger icon only on mobile screens */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-250px); /* Hide sidebar by default */
+  }
+
+  .sidebar.open {
+    transform: translateX(0); /* Show sidebar when open */
+  }
+
+  .hamburger {
+    display: block; /* Menampilkan tombol hamburger pada mode mobile */
+  }
+  .dropdown-icon {
+    margin-left: 50px;
+  }
+}
+
+/* Sidebar styles */
+.sidebar {
+  height: 100vh; /* Mengatur tinggi sidebar supaya memenuhi seluruh layar */
+
+  overflow-y: auto; /* Aktifkan scroll vertikal jika konten melebihi tinggi */
+  transition: all 0.3s ease; /* Untuk animasi saat membuka/menutup sidebar */
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.5);
+}

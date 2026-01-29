@@ -1,0 +1,29 @@
+import { baseUrl } from "../../utils/config";
+import Cookies from "js-cookie";
+
+export async function deleteListCTABottomRequest(ctaBottomId) {
+  try {
+    const token = Cookies.get("token_auth");
+    const response = await fetch(
+      `${baseUrl}/cta-bottoms/lists/${ctaBottomId}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Gagal menghapus list cta bottom.");
+    }
+
+    return result;
+  } catch (error) {
+    console.error("Error deleting list cta bottom:", error);
+    throw error;
+  }
+}

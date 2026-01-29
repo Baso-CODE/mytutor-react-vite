@@ -1,0 +1,93 @@
+/* ProgramBelajar.css */
+
+.program-belajar-section {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.container-program {
+  /* max-width: 1200px; */
+  margin: 0 auto;
+  /* padding: 0 20px; */
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+.program-title {
+  font-size: 1.8rem;
+  color: #333333;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+.program-grid {
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  justify-content: center; /* Pusatkan item jika kurang dari full row */
+}
+
+.program-image:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+  transition-duration: 0.7s;
+}
+
+.program-image {
+  width: 100%; /* Gambar mengisi penuh lebar kartu */
+  height: auto;
+  object-fit: contain; /* Pastikan gambar mengisi area tanpa terdistorsi */
+  display: block; /* Penting untuk menghilangkan spasi bawah */
+}
+
+/* --- Responsive Layout (menggunakan Media Queries) --- */
+
+/* Desktop: 3 kolom (>= 1025px) */
+@media (min-width: 1025px) {
+  .program-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet: 3 kolom (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .program-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* Laptop kecil/tengah: 2 kolom (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .program-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  .program-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* Mobile: 2 kolom (<= 480px) */
+@media (max-width: 480px) {
+  .program-grid {
+    grid-template-columns: repeat(1, 1fr);
+    gap: 10px;
+  }
+  .program-title {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+  }
+  .container-program {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+}
+
+/* Untuk kasus yang sangat kecil, 1 kolom */
+@media (max-width: 380px) {
+  .program-grid {
+    grid-template-columns: 1fr;
+  }
+}

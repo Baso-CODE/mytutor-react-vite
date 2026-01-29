@@ -1,0 +1,246 @@
+/* Container untuk tabel */
+.table-container {
+  padding: 10px;
+  margin: 20px auto;
+  max-width: 90%;
+  white-space: nowrap; /* Pastikan semua elemen di dalam tabel tetap dalam satu baris */
+  overflow-x: auto; /* Agar tabel scrollable pada layar kecil */
+  background-color: #ffffff; /* Latar belakang kontainer */
+  border-radius: 8px;
+  box-shadow: #00000005 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+}
+
+/* Styling untuk tabel */
+.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Styling untuk header tabel */
+.responsive-table th,
+.responsive-table td {
+  padding: 8px 15px;
+  text-align: left;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  white-space: nowrap; /* Mencegah teks turun ke bawah */
+
+  width: auto;
+}
+
+/* Gaya untuk header tabel */
+.responsive-table th {
+  background-color: #0455c0;
+  color: white;
+  font-weight: 500;
+}
+
+/* Gaya untuk baris tabel */
+.responsive-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.responsive-table tr:hover {
+  /* background-color: #ddd; */
+}
+.icon-statistik {
+  width: 100px; /* Ubah ukuran gambar sesuai kebutuhan */
+  height: 100px; /* Pastikan gambar tetap proporsional */
+  object-fit: cover; /* Menjaga proporsi gambar agar tidak terdistorsi */
+  border-radius: 5px; /* Opsional: membuat sudut gambar sedikit melengkung */
+}
+
+/* .parent-icon-statistik {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} */
+.btn-add-dashboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background-color: rgb(0, 155, 13);
+  border: 1px solid transparent;
+  padding: 5px;
+  color: white;
+  font-weight: 500;
+  border-radius: 6px;
+  margin-bottom: 5px;
+
+  font-size: 13px;
+}
+.btn-edit-dashboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(255, 145, 0);
+  border: 1px solid transparent;
+  padding: 5px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-delete-dashboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(255, 8, 0);
+  border: 1px solid transparent;
+  padding: 5px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.crud-btn {
+}
+.title-table-action {
+  font-weight: 600;
+}
+
+/* CREATE */
+.content-create-statistik {
+  margin-left: 16rem;
+  padding-left: 5%;
+  padding-right: 5%;
+  padding-top: 3%;
+}
+.parent-child-form-statistik {
+  display: flex;
+  flex-direction: column;
+}
+.form-input-data {
+  /* width: 100%; */
+  padding: 6px;
+  border: 1px solid rgb(189, 189, 189);
+  border-radius: 5px;
+  outline: none;
+}
+.child-create-statistik {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  padding: 15px;
+  border-radius: 10px;
+}
+.btn-create-data {
+  background-color: #0455c0;
+  border: 1px solid transparent;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* READ */
+.container-read {
+  margin-left: 17rem;
+}
+.parent-top-table {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Responsif: Scrollable pada perangkat kecil */
+@media (max-width: 768px) {
+  .responsive-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+    text-align: right;
+    width: auto;
+  }
+
+  .responsive-table th {
+    background-color: #f1f1f1;
+    color: #333;
+  }
+
+  .responsive-table tr {
+    margin-bottom: 10px;
+  }
+  .container-read {
+    margin-left: 42px;
+  }
+  /* .btn-edit-dashboard {
+    width: 42%;
+  }
+  .btn-delete-dashboard {
+    width: 50%;
+  } */
+
+  /* CREATE */
+  .content-create-statistik {
+    margin-left: 40px;
+  }
+  .btn-add-dashboard {
+    width: 30%;
+  }
+  .icon-statistik {
+    width: 100%;
+  }
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  z-index: 9999;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255, 255, 255, 0.3);
+  border-top: 6px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.loading-text {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: bold;
+
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.btn-create-data:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}

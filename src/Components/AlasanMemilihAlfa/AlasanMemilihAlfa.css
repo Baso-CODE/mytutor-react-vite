@@ -1,0 +1,59 @@
+.container-alasan-alfa {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  gap: 1rem;
+  padding-left: 10%;
+  padding-right: 10%;
+  margin-top: 100px;
+}
+.list-alasan-alfa {
+  list-style: none;
+
+  display: flex;
+  justify-content: start;
+
+  gap: 10px;
+  align-items: self-start;
+  line-height: normal;
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 8px;
+}
+.parent-list-alasan-alfa {
+  line-height: 40px;
+}
+.icon-list-alasan-alfa {
+  width: 4%;
+}
+.model-alasan-alfa {
+  width: 50%;
+}
+.title-alasan-alfa {
+  color: #333;
+  margin-bottom: 20px;
+}
+@media only screen and (min-width: 320px) and (max-width: 896px) {
+  .container-alasan-alfa {
+    flex-wrap: wrap;
+    padding-left: 3%;
+    padding-right: 3%;
+    margin-top: 20px;
+    gap: 1rem;
+  }
+  .model-alasan-alfa {
+    width: 100%;
+  }
+  .list-alasan-alfa {
+    line-height: 17px;
+    margin-top: 13px;
+    align-items: self-start;
+  }
+  .icon-list-alasan-alfa {
+    width: 5%;
+  }
+  .title-alasan-alfa {
+    font-size: 20px;
+  }
+}

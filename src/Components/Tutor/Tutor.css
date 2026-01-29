@@ -1,0 +1,145 @@
+.container-tutor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-left: 10%;
+  padding-right: 10%;
+}
+.superparent-container {
+  padding-top: 5%;
+  padding-bottom: 5%;
+}
+.img-card-tutor {
+  width: 50%;
+  max-width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 100px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  margin-top: -60px;
+  margin-bottom: 15px;
+  flex-shrink: 0;
+
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+.card-tutor {
+  background-color: white;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  padding: 20px;
+  padding-top: 80px;
+  border-radius: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+  justify-content: space-between;
+}
+.parent-jurusan {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  margin-top: auto;
+}
+.mapel-tutor {
+  margin-top: 0;
+  font-weight: 300;
+  color: rgb(77, 77, 77);
+  margin-bottom: 0;
+  font-size: 14px;
+}
+.jurusan-tutor {
+  border: 1px solid rgb(155, 155, 155);
+  padding: 7px;
+  width: 100%;
+  border-radius: 5px;
+  background-color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.univ-tutor {
+  background-color: #1d7eff;
+  color: white;
+  border: 1px solid transparent;
+  padding: 7px;
+  width: 100%;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ratting-tutor {
+  line-height: 18px;
+  font-size: 15px;
+  color: rgb(77, 77, 77);
+  margin-top: 12px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.nama-tutor {
+  margin-top: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  font-size: 15px;
+  line-height: 19px;
+  margin-bottom: 5px;
+}
+.swiper-wrapper {
+  padding-top: 5%;
+  padding-bottom: 5%;
+}
+.title-tutor {
+  text-align: center;
+  color: #333;
+}
+.child-title-tutor {
+  margin-top: 0;
+  text-align: center;
+  color: #444;
+  margin-bottom: 30px;
+}
+
+.swiper-pagination-bullet {
+  background: #bbb;
+  opacity: 0.8;
+}
+
+.swiper-pagination-bullet-active {
+  background: #1d7eff;
+  width: 25px;
+  border-radius: 5px;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 896px) {
+  .title-tutor {
+    font-size: 20px;
+  }
+  .child-title-tutor {
+    font-size: 15px;
+  }
+  .container-tutor {
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+  .superparent-container {
+    margin-top: 10%;
+    margin-bottom: 10%;
+  }
+  .card-tutor {
+    height: 310px;
+    padding-top: 70px;
+  }
+  .img-card-tutor {
+    margin-top: -50px;
+  }
+}
+
+@media only screen and (min-width: 1024px) {
+  .card-tutor {
+    height: 290px;
+  }
+}

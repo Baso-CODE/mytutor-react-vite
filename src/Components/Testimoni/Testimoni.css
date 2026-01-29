@@ -1,0 +1,54 @@
+.container-testimoni {
+  padding-left: 10%;
+  padding-right: 10%;
+  padding-top: 5%;
+  padding-bottom: 5%;
+}
+.img-testimoni-siswa {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.child-title-testimoni {
+  text-align: center;
+  margin: 0;
+  color: #444;
+  text-align: center;
+  margin: 0;
+  color: #444;
+}
+.title-testimoni {
+  text-align: center;
+  color: #333;
+  text-align: center;
+  color: #333;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 896px) {
+  .container-testimoni {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+  .title-testimoni {
+    font-size: 20px;
+  }
+  .child-title-testimoni {
+    font-size: 14px;
+  }
+  .img-testimoni-siswa {
+    margin-top: 10px;
+  }
+  .container-testimoni {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+  .title-testimoni {
+    font-size: 20px;
+  }
+  .child-title-testimoni {
+    font-size: 14px;
+  }
+  .img-testimoni-siswa {
+    margin-top: 10px;
+  }
+}

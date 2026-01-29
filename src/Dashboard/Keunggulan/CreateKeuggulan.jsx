@@ -1,0 +1,152 @@
+import { useFormik } from "formik";
+import React, { useState } from "react";
+import { useDropzone } from "react-dropzone";
+import { Helmet } from "react-helmet-async";
+import { FiUpload } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+import SidebarNav from "../../Components/Sidebar/SidebarNav";
+import { createKeunggulanRequest } from "../request/Keunggulan/createKeunggulan.request";
+import { keunggulanValidationSchema } from "../validationSchema/Keunggulan/keunggulan.schema";
+
+const CreateKeunggulan = () => {
+  const navigate = useNavigate();
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const formik = useFormik({
+    initialValues: {
+      title: "",
+      image: null,
+      description: "",
+    },
+    validationSchema: keunggulanValidationSchema,
+    onSubmit: async (values, { resetForm }) => {
+      setIsLoading(true);
+      try {
+        const formData = new FormData();
+        formData.append("title", values.title);
+        formData.append("description", values.description);
+        if (values.image) {
+          formData.append("image", values.image);
+        }
+
+        const result = await createKeunggulanRequest(formData);
+        Swal.fire({
+          title: "Berhasil!",
+          text: `${result.message || "Berhasil Memperbarui data"}`,
+          icon: "success",
+          confirmButtonColor: "#3085d6",
+        }).then(() => {
+          resetForm();
+          setSelectedImage(null);
+          navigate("/keunggulan");
+        });
+      } catch (error) {
+        Swal.fire({
+          title: "Gagal!",
+          text: error.message || "Gagal memperbarui data.",
+          icon: "error",
+          confirmButtonColor: "#d33",
+        });
+      }
+      setIsLoading(false);
+    },
+  });
+
+  const onDrop = (acceptedFiles) => {
+    const file = acceptedFiles[0];
+    setSelectedImage(file);
+    formik.setFieldValue("image", file);
+  };
+
+  const { getRootProps, getInputProps } = useDropzone({
+    onDrop,
+    accept: "image/*",
+    multiple: false,
+  });
+  return (
+    <React.Fragment>
+      <Helmet prioritizeSeoTags>
+        <title>Tambah Keunggulan - Alfa Privat</title>
+        <meta property="robots" content="noindex" data-react-helmet="true" />
+      </Helmet>
+      <div className="container-create-statistik">
+        <SidebarNav />
+        <div className="content-create-statistik">
+          <form
+            onSubmit={formik.handleSubmit}
+            className="child-create-statistik">
+            {isLoading && (
+              <div className="loading-overlay">
+                <div className="spinner"></div>
+                <p className="loading-text">Sedang Memproses...</p>
+              </div>
+            )}
+            <div className="parent-child-form-statistik">
+              <label>Title</label>
+              <input
+                className="form-input-data"
+                placeholder="Masukkan Title☺..."
+                type="text"
+                name="title"
+                value={formik.values.title}
+                onBlur={formik.handleBlur}
+                onChange={formik.handleChange}
+              />
+              {formik.touched.title && formik.errors.title && (
+                <p className="error-text">{formik.errors.title}</p>
+              )}
+            </div>
+            {/* Descripsi */}
+            <div className="parent-child-form-statistik">
+              <label>Deskripsi</label>
+              <textarea
+                className="form-input-data"
+                placeholder="Masukkan deskripsi..."
+                name="description"
+                value={formik.values.description}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+              />
+              {formik.touched.description && formik.errors.description && (
+                <p className="error-text">{formik.errors.description}</p>
+              )}
+            </div>
+
+            <div className="parent-child-form-statistik">
+              <label htmlFor="image">Image Keunggulan</label>
+              <div {...getRootProps()} className="upload-box">
+                <input {...getInputProps()} />
+                <div className="upload-content">
+                  {selectedImage ? (
+                    <span className="upload-text">{selectedImage.name}</span>
+                  ) : (
+                    <>
+                      <FiUpload className="upload-icon" />
+                      <span className="upload-text">
+                        Klik atau drag & drop gambar
+                      </span>
+                    </>
+                  )}
+                </div>
+              </div>
+              {formik.touched.image && formik.errors.image && (
+                <p className="error-text">{formik.errors.image}</p>
+              )}
+            </div>
+            {/* Tombol Submit */}
+            <button
+              type="submit"
+              className="btn-create-data"
+              disabled={isLoading}>
+              {isLoading ? "Memproses..." : "Add"}
+            </button>
+          </form>
+        </div>
+      </div>
+    </React.Fragment>
+  );
+};
+
+export default CreateKeunggulan;

@@ -1,0 +1,84 @@
+/* Container */
+.date-picker-container {
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+}
+
+/* Form */
+.date-picker-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Label */
+.date-label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+/* Date Picker Wrapper */
+.date-picker-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+
+/* Date Picker Input */
+.date-picker-input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Separator */
+.date-separator {
+  font-size: 16px;
+  font-weight: bold;
+  color: #555;
+}
+
+/* Buttons */
+.date-picker-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-search,
+.btn-reset {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-reset {
+  background: #dc3545;
+}
+
+.btn-search:hover {
+  background: #0056b3;
+}
+
+.btn-reset:hover {
+  background: #a71d2a;
+}

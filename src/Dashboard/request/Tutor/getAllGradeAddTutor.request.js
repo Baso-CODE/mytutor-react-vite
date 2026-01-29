@@ -1,0 +1,23 @@
+import { baseUrl } from "../../utils/config";
+
+export async function getAllGradeForAddTutorRequest() {
+  try {
+    const response = await fetch(`${baseUrl}/tutors/grades/all`, {
+      method: "GET",
+      // headers: {
+      //   Authorization: `Bearer ${token}`, // Tambahkan token jika diperlukan
+      // },
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Gagal mengambil kategori belajar.");
+    }
+
+    return result;
+  } catch (error) {
+    console.error("Error fetching category belajar:", error);
+    throw error;
+  }
+}

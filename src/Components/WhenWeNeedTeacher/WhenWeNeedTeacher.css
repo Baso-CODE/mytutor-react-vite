@@ -1,0 +1,147 @@
+.when-we-need-teacher-container {
+  /* margin: 40px auto; */
+  padding-left: 10%;
+  padding-right: 10%;
+  line-height: 1.6;
+  padding-top: 8%;
+  padding-bottom: 8%;
+}
+
+/* Section Title */
+.section-title {
+  font-size: 1.5rem;
+  color: #0455c0;
+  text-align: start;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+/* Paragraphs */
+.intro-paragraph,
+.solution-section p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  text-align: justify; /* Teks rata kanan-kiri */
+}
+
+/* Indicator Section (List of signs) */
+.needs-indicator-section {
+  background-color: #f9f9f9;
+  border-left: 5px solid #0455c0;
+  padding: 20px;
+  margin: 30px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.indicator-title {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.indicator-list {
+  list-style-type: none; /* Hapus bullet default */
+  padding: 0;
+  margin: 0;
+}
+
+.indicator-list li {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.indicator-list li::before {
+  content: "👉";
+  position: absolute;
+  left: 0;
+  color: #0656c0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Solution Section */
+.solution-section {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px dashed #ddd; /* Garis pemisah */
+}
+
+.highlight-brand {
+  color: #0656c0;
+  font-weight: bold;
+}
+
+.services-list {
+  font-size: 0.95rem;
+  text-align: center;
+  margin-top: 20px;
+  /* padding: 15px; */
+  background-color: #e6f7ff;
+  border-radius: 5px;
+  border: 1px solid #cceeff;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .when-we-need-teacher-container {
+    padding: 15px;
+    margin: 20px auto;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .intro-paragraph,
+  .solution-section p,
+  .services-list {
+    font-size: 13px;
+  }
+
+  .indicator-title {
+    font-size: 1.1rem;
+  }
+
+  .indicator-list li {
+    font-size: 0.85rem;
+    padding-left: 20px;
+  }
+
+  .indicator-list li::before {
+    font-size: 0.9rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .when-we-need-teacher-container {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+  }
+
+  .intro-paragraph,
+  .solution-section p,
+  .services-list {
+    font-size: 13px;
+  }
+
+  .indicator-title {
+    font-size: 1rem;
+  }
+
+  .tagline {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,161 @@
+/* Footer.css */
+
+.new__footer-section {
+  background-color: #0039ca;
+  color: #ffffff;
+  padding: 60px 0 20px 0;
+}
+
+.new__footer-container {
+  max-width: 1200px; /* Batasi lebar maksimal new__footer */
+  margin: 0 auto; /* Pusatkan new__footer */
+  display: grid; /* Menggunakan CSS Grid untuk layout kolom */
+  gap: 20px; /* Jarak antar kolom */
+  padding: 0 20px; /* Padding samping untuk responsivitas */
+  /* Default Grid untuk Desktop: 4 kolom */
+  grid-template-columns: repeat(4, 1fr);
+  justify-content: space-between;
+  align-items: flex-start; /* Konten kolom dimulai dari atas */
+}
+/* 
+.new__footer-column {
+} */
+
+.new__footer-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  /* margin-bottom: 20px; */
+  color: #ffffff;
+}
+
+.new__footer-column p,
+.new__footer-column ul {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.new__footer-column ul {
+  list-style: none; /* Hapus bullet default */
+  padding: 0;
+}
+
+.new__footer-column ul li {
+  margin-bottom: 10px; /* Jarak antar item list */
+  background-color: #f25050;
+  padding: 5px 20px;
+  border-radius: 10px;
+}
+
+.new__footer-column ul li:last-child {
+  margin-bottom: 0; /* Hapus margin bawah pada item terakhir */
+}
+
+.promo-image-column {
+  text-align: center; /* Pusatkan gambar promo */
+}
+
+.new__footer-promo-image {
+  max-width: 100%; /* Pastikan gambar responsif */
+  height: auto;
+  border-radius: 10px; /* Sudut sedikit melengkung pada gambar promo */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Shadow untuk gambar promo */
+}
+
+/* --- Bagian Bawah Footer (Garis Titik & Copyright) --- */
+.new__footer-bottom {
+  text-align: center;
+  padding-top: 20px; /* Jarak dari konten atas new__footer */
+
+  border-top: 1px dotted rgba(255, 255, 255, 0.3); /* Garis atas putus-putus */
+}
+
+.new__footer-dots {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.2rem;
+  line-height: 0; /* Menghilangkan tinggi baris untuk titik-titik */
+  margin-bottom: 20px; /* Jarak antara titik-titik dan copyright */
+}
+
+.new__footer-dots span {
+  margin: 0 2px; /* Jarak antar titik */
+}
+
+.new__footer-copyright {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.new__footer-p {
+  color: #ffffff;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* --- Media Queries untuk Responsivitas --- */
+
+/* Desktop Besar (>= 1200px) - Menggunakan 4 kolom */
+@media (min-width: 1200px) {
+  .new__footer-container {
+    grid-template-columns: 1.5fr 1.2fr 1fr 1.3fr; /* Sesuaikan proporsi kolom jika perlu */
+  }
+}
+
+/* Tablet (768px - 1024px): 3 kolom (About, Contact, Featured) dan Promo di baris baru */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .new__footer-container {
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom pertama */
+    gap: 30px;
+  }
+  .promo-image-column {
+    grid-column: 1 / -1; /* Memastikan kolom gambar mengambil seluruh lebar */
+    margin-top: 20px; /* Jarak dari kolom di atasnya */
+  }
+  .new__footer-heading {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+  .new__footer-column p,
+  .new__footer-column ul {
+    font-size: 0.9rem;
+  }
+}
+
+/* Laptop (481px - 767px): 2 kolom */
+@media (min-width: 481px) and (max-width: 767px) {
+  .new__footer-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 25px;
+  }
+  .promo-image-column {
+    grid-column: 1 / -1; /* Gambar promo tetap di baris baru dan penuh */
+    margin-top: 20px;
+  }
+  .new__footer-heading {
+    font-size: 1.15rem;
+  }
+  .new__footer-column p,
+  .new__footer-column ul {
+    font-size: 0.88rem;
+  }
+}
+
+/* Mobile (<= 480px): 1 kolom */
+@media (max-width: 480px) {
+  .new__footer-container {
+    grid-template-columns: 1fr; /* 1 kolom */
+    gap: 20px;
+  }
+  .new__footer-heading {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+  .new__footer-column p,
+  .new__footer-column ul {
+    font-size: 0.85rem;
+  }
+  .promo-image-column {
+    margin-top: 10px; /* Kurangi margin untuk mobile */
+  }
+  .new__footer-section {
+    padding: 40px 0 15px 0;
+  }
+}
