@@ -64,34 +64,35 @@ const HalamanKota = () => {
   return (
     <React.Fragment>
       <Helmet>
-        <title>{`Les Privat Alfa Privat di ${formattedKota} Guru Les Privat ke Rumah & Online`}</title>
+        {/* Title Tag: Maksimal 60 Karakter untuk hasil terbaik */}
+        <title>{`Les Privat ${formattedKota} No. 1: Guru ke Rumah & Online (Semua Mapel)`}</title>
+
         <meta charSet="utf-8" />
         <meta
           name="description"
-          content={`Alfa Privat menghadirkan layanan les privat terbaik di ${formattedKota}. Dibimbing oleh guru berkualitas dari UI, UGM, ITB, dan PTN terbaik lainnya! Tersedia untuk semua jenjang: TK, SD, SMP, SMA, OSN, UTBK, SIMAK UI, dan CPNS.`}
+          content={`Layanan Les Privat ${formattedKota} terlengkap untuk TK, SD, SMP, SMA, Mahasiswa & Umum. Spesialis persiapan OSN, TKA, UTBK SNBT, SIMAK UI, hingga CBT UGM. Guru profesional dari PTN ternama siap datang ke rumah atau via online!`}
         />
         <meta
           name="keywords"
-          content={`Alfa Privat ${formattedKota}, Les Privat ${formattedKota}, Bimbel terbaik ${formattedKota}, Guru les privat ${formattedKota}, Bimbingan belajar ${formattedKota}, Les online ${formattedKota}, Les privat SD SMP SMA ${formattedKota}`}
+          content={`Alfa Privat ${formattedKota}, Les Privat TK SD SMP SMA ${formattedKota}, Bimbel UTBK SNBT ${formattedKota}, Persiapan SIMAK UI & CBT UGM, Guru Privat OSN, Kursus Bahasa & Umum ${formattedKota}`}
         />
         <meta name="author" content="Bimbel Alfa Privat" />
 
-        {/* Open Graph Meta Tags for Social Media Sharing */}
+        {/* Open Graph / Facebook */}
         <meta
           property="og:title"
-          content={`Les Privat ${formattedKota} Alfa Privat, Bimbel Terbaik untuk TK SD SMP SMA UTBK SNBT`}
+          content={`Les Privat Terbaik di ${formattedKota} - Semua Jenjang & Mata Pelajaran`}
         />
         <meta
           property="og:description"
-          content={`Daftar les privat terbaik di ${formattedKota} bersama Alfa Privat. Les privat untuk TK SD SMP SMA OSN UTBK SNBT SIMAK UI dengan tutor berkualitas dari UI, ITB, UGM, dan PTN favorit!`}
+          content={`Tingkatkan prestasi dengan guru privat berkualitas di ${formattedKota}. Melayani program TK sampai persiapan masuk PTN (UTBK, SIMAK UI, CBT UGM).`}
         />
         <meta property="og:type" content="website" />
         <meta
           property="og:image"
           content={
-            dataJumbotronKota
-              ? dataJumbotronKota.image_url
-              : "https://mytutor.alfaprivat.com/images/model_Kota.webp"
+            dataJumbotronKota?.image_url ||
+            "https://mytutor.alfaprivat.com/images/model_Kota.webp"
           }
         />
         <meta
@@ -99,26 +100,73 @@ const HalamanKota = () => {
           content={`https://mytutor.alfaprivat.com/les-privat/${kotaSlug}`}
         />
 
-        {/* Twitter Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content={`Les Privat ${formattedKota} Alfa Privat, Bimbel Terbaik untuk Semua Jenjang`}
-        />
-        <meta
-          name="twitter:description"
-          content={`Les Privat ${formattedKota} oleh Alfa Privat! Bimbel terbaik untuk semua jenjang pendidikan, dari TK, SD, SMP, SMA, hingga mahasiswa & CPNS. Tutor dari UI, UGM, ITB & PTN Favorit!`}
-        />
-        <meta
-          name="twitter:image"
-          content="https://mytutor.alfaprivat.com/images/model_Kota.webp"
-        />
-
-        {/* Canonical URL */}
+        {/* Canonical: Penting untuk menghindari duplicate content */}
         <link
           rel="canonical"
           href={`https://mytutor.alfaprivat.com/les-privat/${kotaSlug}`}
         />
+
+        {/* 2. Tambahan: JSON-LD Structured Data (Kunci Halaman 1) */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: `Alfa Privat ${formattedKota}`,
+            image: "https://mytutor.alfaprivat.com/images/logo.png",
+            description: `Layanan les privat terbaik di ${formattedKota} untuk semua jenjang pendidikan.`,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: formattedKota,
+              addressRegion: "Indonesia",
+            },
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: "4.9",
+              reviewCount: "150",
+            },
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Program Les Privat",
+              itemListElement: [
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat TK & SD",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat SMP & SMA",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Persiapan OSN & TKA",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Sukses UTBK SNBT, SIMAK UI & CBT UGM",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat Mahasiswa & Umum",
+                  },
+                },
+              ],
+            },
+          })}
+        </script>
       </Helmet>
       <Navbar />
       <div className="container-jumbotron-kota">

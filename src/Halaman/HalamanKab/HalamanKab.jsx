@@ -63,27 +63,31 @@ const HalamanKab = () => {
   return (
     <React.Fragment>
       <Helmet>
-        <title>{`Les Privat di ${formattedKabupatenName} Guru Datang ke Rumah & Online Alfa Privat`}</title>
+        <title>{`Les Privat ${formattedKabupatenName} No.1: TK-SMA, UTBK, SIMAK UI & Umum`}</title>
+
         <meta charSet="utf-8" />
+
+        {/* 2. Meta Description: Mencakup SEMUA program yang diminta */}
         <meta
           name="description"
-          content={`Temukan layanan les privat terbaik di ${formattedKabupatenName}. Guru berpengalaman untuk TK, SD, SMP, SMA, UTBK, SNBT, SIMAK UI, UGM, dan program lainnya. Daftar sekarang di Alfa Privat!`}
+          content={`Layanan Les Privat ${formattedKabupatenName} untuk TK, SD, SMP, SMA, OSN, TKA, UTBK SNBT, Simak UI, CBT UGM, Mahasiswa, & Umum. Guru ke rumah atau online untuk SEMUA mata pelajaran. Tingkatkan prestasi bersama Alfa Privat!`}
         />
+
+        {/* 3. Meta Keywords: Relevan untuk SEO lokal */}
         <meta
           name="keywords"
-          content={`Alfa Privat ${formattedKabupatenName}, Les Privat ${formattedKabupatenName}, Bimbel terbaik ${formattedKabupatenName}, Guru les privat ${formattedKabupatenName}, Bimbingan belajar ${formattedKabupatenName}, Les online ${formattedKabupatenName}, Les privat SD SMP SMA ${formattedKabupatenName}`}
+          content={`Alfa Privat ${formattedKabupatenName}, Les Privat TK SD SMP SMA ${formattedKabupatenName}, Persiapan UTBK SNBT ${formattedKabupatenName}, Guru SIMAK UI CBT UGM ${formattedKabupatenName}, Les OSN TKA ${formattedKabupatenName}, Les Privat Mahasiswa Umum ${formattedKabupatenName}, Bimbel Semua Mata Pelajaran`}
         />
         <meta name="author" content="Bimbel Alfa Privat" />
 
-        {/* Open Graph Meta Tags for Social Media Sharing */}
+        {/* Open Graph Tags */}
         <meta
           property="og:title"
-          content={`Les Privat di ${formattedKabupatenName} Guru Datang ke Rumah & Online Alfa Privat`}
+          content={`Les Privat Terbaik di ${formattedKabupatenName} - Semua Jenjang & Program`}
         />
-
         <meta
           property="og:description"
-          content={`Temukan layanan les privat terbaik di ${formattedKabupatenName}. Guru berpengalaman untuk TK, SD, SMP, SMA, UTBK, SNBT, SIMAK UI, UGM, dan program lainnya. Daftar sekarang!`}
+          content={`Dapatkan guru privat terbaik di ${formattedKabupatenName}. Melayani TK hingga persiapan masuk PTN (UTBK, SIMAK UI, CBT UGM) & Umum. Semua mata pelajaran tersedia!`}
         />
         <meta property="og:type" content="website" />
         <meta
@@ -99,25 +103,86 @@ const HalamanKab = () => {
           content={`https://mytutor.alfaprivat.com/bimbel-les-privat/${kabupatenSlug}`}
         />
 
-        {/* Twitter Meta Tags */}
+        {/* Twitter Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content={`Les Privat ${formattedKabupatenName} Guru Datang ke Rumah & Online Alfa Privat`}
+          content={`Les Privat ${formattedKabupatenName} - TK, SMA, UTBK & Mahasiswa`}
         />
         <meta
           name="twitter:description"
-          content={`Cari les privat berkualitas di ${formattedKabupatenName}? Daftar di Alfa Privat! Les privat terbaik untuk TK, SD, SMP, SMA, UTBK, SIMAK UI, UGM, OSN, dan lainnya.`}
+          content={`Solusi belajar di ${formattedKabupatenName}. Program lengkap: OSN, TKA, UTBK SNBT, Simak UI, CBT UGM, Mahasiswa & Umum.`}
         />
-        <meta
-          name="twitter:image"
-          content="https://mytutor.alfaprivat.com/images/model_kabupaten.webp"
-        />
-        {/* Canonical URL */}
+
+        {/* Canonical Link */}
         <link
           rel="canonical"
           href={`https://mytutor.alfaprivat.com/bimbel-les-privat/${kabupatenSlug}`}
         />
+
+        {/* 4. JSON-LD Schema: KUNCI UNTUK HALAMAN 1 */}
+        {/* Ini membantu Google memahami struktur bisnis dan layanan Anda secara detail */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            serviceType: "Les Privat & Bimbingan Belajar",
+            provider: {
+              "@type": "LocalBusiness",
+              name: "Alfa Privat",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: formattedKabupatenName,
+                addressRegion: "Indonesia",
+              },
+            },
+            areaServed: {
+              "@type": "City",
+              name: formattedKabupatenName,
+            },
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Program Les Privat Lengkap",
+              itemListElement: [
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat TK & SD (Semua Mapel)",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat SMP & SMA (IPA/IPS/Bahasa)",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Persiapan OSN & TKA",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Intensif UTBK SNBT, SIMAK UI, & CBT UGM",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat Mahasiswa & Umum",
+                  },
+                },
+              ],
+            },
+          })}
+        </script>
       </Helmet>
       <Navbar />
       <div className="container-jumbotron-kota">

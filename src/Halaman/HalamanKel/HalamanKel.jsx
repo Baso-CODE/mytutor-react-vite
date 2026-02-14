@@ -63,27 +63,32 @@ const HalamanKel = () => {
   return (
     <React.Fragment>
       <Helmet>
-        <title>{`Les Privat ${formattedKelurahanName} TK SD SMP SMA OSN UTBK SNBT SIMAK UI CBT UGM Mahasiswa, Privat Online & Guru ke Rumah #1`}</title>
+        {/* 1. Meta Title: Dibuat sangat spesifik untuk menarik pencarian lokal */}
+        <title>{`Les Privat ${formattedKelurahanName} - Guru ke Rumah & Online #1`}</title>
+
         <meta charSet="utf-8" />
+
+        {/* 2. Meta Description: Menyertakan SEMUA program & mata pelajaran sesuai permintaan */}
         <meta
           name="description"
-          content={`Bimbel Les Privat ${formattedKelurahanName} TK SD SMP SMA OSN UTBK SNBT SIMAK UI CBT UGM Mahasiswa TNI POLRI CPNS, Guru Privat dari UI UGM ITB dan PTN #1 Semua Mapel`}
+          content={`Layanan Les Privat di ${formattedKelurahanName} untuk TK, SD, SMP, SMA, OSN, TKA, UTBK SNBT, Simak UI, CBT UGM, Mahasiswa & Umum. Guru dari UI, UGM, ITB ke rumah atau online untuk semua mata pelajaran.`}
         />
+
+        {/* 3. Keywords: Fokus pada variasi nama kelurahan dan program utama */}
         <meta
           name="keywords"
-          content={`Alfa Privat ${formattedKelurahanName}, Les Privat ${formattedKelurahanName}, Bimbel terbaik ${formattedKelurahanName}, Guru les privat ${formattedKelurahanName}, Bimbingan belajar ${formattedKelurahanName}, Les online ${formattedKelurahanName}, Les privat SD SMP SMA ${formattedKelurahanName}`}
+          content={`Alfa Privat ${formattedKelurahanName}, Les Privat Terdekat ${formattedKelurahanName}, Guru Privat ${formattedKelurahanName}, Bimbel SD SMP SMA ${formattedKelurahanName}, Persiapan UTBK SNBT SIMAK UI ${formattedKelurahanName}, Les Privat Mahasiswa & Umum`}
         />
         <meta name="author" content="Bimbel Alfa Privat" />
 
-        {/* Open Graph Meta Tags for Social Media Sharing */}
+        {/* Open Graph Tags */}
         <meta
           property="og:title"
-          content={`Les Privat ${formattedKelurahanName} TK SD SMP SMA OSN UTBK SNBT SIMAK UI CBT UGM Mahasiswa, Privat Online & Guru ke Rumah #1`}
+          content={`Les Privat ${formattedKelurahanName} - Semua Jenjang & Program`}
         />
-
         <meta
           property="og:description"
-          content={`Bimbel Les Privat ${formattedKelurahanName} TK SD SMP SMA OSN UTBK SNBT SIMAK UI CBT UGM Mahasiswa TNI POLRI CPNS, Guru Privat dari UI UGM ITB dan PTN #1 Semua Mapel`}
+          content={`Cari guru privat di ${formattedKelurahanName}? Alfa Privat menyediakan layanan les ke rumah & online untuk semua jenjang pendidikan dan semua mata pelajaran.`}
         />
         <meta property="og:type" content="website" />
         <meta
@@ -99,25 +104,76 @@ const HalamanKel = () => {
           content={`https://mytutor.alfaprivat.com/bimbel-di/${kelurahanSlug}`}
         />
 
-        {/* Twitter Meta Tags */}
+        {/* Twitter Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
-          content={`Les Privat ${formattedKelurahanName} TK SD SMP SMA OSN UTBK SNBT SIMAK UI CBT UGM Mahasiswa, Privat Online & Guru ke Rumah #1`}
+          content={`Guru Les Privat ke Rumah di ${formattedKelurahanName}`}
         />
         <meta
           name="twitter:description"
-          content={`Bimbel Les Privat ${formattedKelurahanName} TK SD SMP SMA OSN UTBK SNBT SIMAK UI CBT UGM Mahasiswa TNI POLRI CPNS, Guru Privat dari UI UGM ITB dan PTN #1 Semua Mapel`}
+          content={`Daftar les privat di ${formattedKelurahanName}. Program: TK-SMA, OSN, UTBK, SIMAK UI, CBT UGM, hingga Mahasiswa & Umum.`}
         />
-        <meta
-          name="twitter:image"
-          content="https://mytutor.alfaprivat.com/images/model_Kecamatan.webp"
-        />
-        {/* Canonical URL */}
+
+        {/* Canonical Link */}
         <link
           rel="canonical"
           href={`https://mytutor.alfaprivat.com/bimbel-di/${kelurahanSlug}`}
         />
+
+        {/* 4. JSON-LD Schema: Memberi tahu Google ini adalah layanan lokal yang sangat spesifik */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: `Alfa Privat ${formattedKelurahanName}`,
+            serviceType: "Private Tutoring",
+            description: `Bimbingan belajar dan les privat berkualitas di wilayah ${formattedKelurahanName}.`,
+            areaServed: {
+              "@type": "AdministrativeArea",
+              name: formattedKelurahanName,
+            },
+            provider: {
+              "@type": "LocalBusiness",
+              name: "Alfa Privat",
+              url: `https://mytutor.alfaprivat.com/bimbel-di/${kelurahanSlug}`,
+            },
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Program Belajar Lengkap",
+              itemListElement: [
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat TK, SD, SMP, SMA (Semua Mapel)",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Persiapan Kompetisi OSN & TKA",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Intensif UTBK SNBT, SIMAK UI, & CBT UGM",
+                  },
+                },
+                {
+                  "@type": "Offer",
+                  itemOffered: {
+                    "@type": "Service",
+                    name: "Les Privat Mahasiswa & Umum",
+                  },
+                },
+              ],
+            },
+          })}
+        </script>
       </Helmet>
       <Navbar />
       <div className="container-jumbotron-kota">
