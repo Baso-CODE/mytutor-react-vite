@@ -2,6 +2,7 @@ import Cookies from "js-cookie";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Route, Routes, useLocation } from "react-router-dom";
+import Analytics from "./Analytics";
 import "./App.css";
 import Loading from "./Components/Loading/Loading";
 import CreateAboutAlfa from "./Dashboard/AboutAlfa/CreateAboutAlfa";
@@ -163,6 +164,7 @@ function App() {
 
   return (
     <>
+      <Analytics />
       {loading && <Loading />}
       <Routes>
         {/* DASHBOARD */}
