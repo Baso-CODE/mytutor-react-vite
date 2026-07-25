@@ -11,7 +11,6 @@ import Gallery from "../../Components/Gallery/Gallery";
 import Keunggulan from "../../Components/Keunggulan/Keunggulan";
 import Kurikulum from "../../Components/Kurikulum/Kurikulum";
 import ListSekolah from "../../Components/ListSekolah/ListSekolah";
-import Loading from "../../Components/Loading/Loading";
 import Mapel from "../../Components/Mapel/Mapel";
 import Navbar from "../../Components/Navbar/Navbar";
 import NewFooter from "../../Components/NewFooter/NewFooter";
@@ -56,9 +55,6 @@ const HalamanKel = () => {
     fetchData();
   }, [kelurahanSlug]);
 
-  if (!dataJumbotronKelurahan || !dataChildJumbotronKelurahan) {
-    return <Loading />;
-  }
   const formattedKelurahanName = formatSlugToTitle(kelurahanSlug);
   return (
     <React.Fragment>
@@ -179,18 +175,18 @@ const HalamanKel = () => {
       <div className="container-jumbotron-kota">
         <div className="text-jumbotron-kota">
           <h1 className="title-jumbotron-kota">
-            {dataChildJumbotronKelurahan.title}
+            {dataChildJumbotronKelurahan?.title}
           </h1>
           <p className="desk-jumbotron-kota">
-            {dataChildJumbotronKelurahan.description}
+            {dataChildJumbotronKelurahan?.description}
           </p>
           <a href={finalUrl} className="btn-jumbotron">
-            {dataJumbotronKelurahan.button_text}
+            {dataJumbotronKelurahan?.button_text}
           </a>
         </div>
         <img
           loading="eager"
-          src={dataJumbotronKelurahan.url_image}
+          src={dataJumbotronKelurahan?.url_image}
           alt={`Guru Les Privat Profesional di ${formattedKelurahanName} untuk TK, SD, SMP, SMA, dan Mahasiswa. Belajar Lebih Mudah dengan Guru Terbaik dari Alfa Privat.`}
           className="model-jumbotron-kota"
         />

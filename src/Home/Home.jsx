@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import AboutUs from "../Components/AboutUs/AboutUs";
 import AlasanMemilihAlfa from "../Components/AlasanMemilihAlfa/AlasanMemilihAlfa";
@@ -11,7 +11,6 @@ import Jumbotron from "../Components/Jumbotron/Jumbotron";
 import Keunggulan from "../Components/Keunggulan/Keunggulan.jsx";
 import Kurikulum from "../Components/Kurikulum/Kurikulum.jsx";
 import ListSekolah from "../Components/ListSekolah/ListSekolah.jsx";
-import Loading from "../Components/Loading/Loading.jsx";
 import Mapel from "../Components/Mapel/Mapel.jsx";
 import Navbar from "../Components/Navbar/Navbar";
 import NewFooter from "../Components/NewFooter/NewFooter.jsx";
@@ -33,7 +32,7 @@ const Home = () => {
     const fetchData = async () => {
       try {
         const result = await getDataJumbotron();
-        setDataJumbotron(result.data[0]);
+        setDataJumbotron(result?.data[0]);
       } catch (error) {
         console.error("❌ Gagal fetch data:", error);
       }
@@ -41,11 +40,8 @@ const Home = () => {
     fetchData();
   }, []);
 
-  if (!dataJumbotron) {
-    return <Loading />;
-  }
   return (
-    <React.Fragment>
+    <>
       {/* SEO META TAGS */}
       <Helmet>
         {/* Basic Meta Tags */}
@@ -127,7 +123,7 @@ const Home = () => {
       <Promo />
       <CtaBottom />
       <NewFooter />
-    </React.Fragment>
+    </>
   );
 };
 

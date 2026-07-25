@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
 import AboutUs from "../../Components/AboutUs/AboutUs";
@@ -20,7 +20,6 @@ import { getDataJumbotronKota } from "../../Request/Jumbotron/JumbotronKota/getD
 
 import CtaBottom from "../../Components/CtaBottom/CtaBottom";
 import Keunggulan from "../../Components/Keunggulan/Keunggulan";
-import Loading from "../../Components/Loading/Loading";
 import NewFooter from "../../Components/NewFooter/NewFooter";
 import ProgramBelajar from "../../Components/ProgramBelajar/ProgramBelajar";
 import Promo from "../../Components/Promo/Promo";
@@ -57,12 +56,9 @@ const HalamanKota = () => {
     fetchData();
   }, [kotaSlug]);
 
-  if (!dataJumbotronKota || !dataChildJumbotronKota) {
-    return <Loading />;
-  }
   const formattedKota = formatSlugToTitle(kotaSlug);
   return (
-    <React.Fragment>
+    <>
       <Helmet>
         {/* Title Tag: Maksimal 60 Karakter untuk hasil terbaik */}
         <title>{`Les Privat ${formattedKota} No. 1: Guru ke Rumah & Online (Semua Mapel)`}</title>
@@ -172,18 +168,18 @@ const HalamanKota = () => {
       <div className="container-jumbotron-kota">
         <div className="text-jumbotron-kota">
           <h1 className="title-jumbotron-kota">
-            {dataChildJumbotronKota.title}
+            {dataChildJumbotronKota?.title}
           </h1>
           <p className="desk-jumbotron-kota">
-            {dataChildJumbotronKota.description}
+            {dataChildJumbotronKota?.description}
           </p>
           <a href={finalUrl} className="btn-jumbotron">
-            {dataJumbotronKota.button_text}
+            {dataJumbotronKota?.button_text}
           </a>
         </div>
         <img
           loading="eager"
-          src={dataJumbotronKota.url_image}
+          src={dataJumbotronKota?.url_image}
           alt={`Guru Les Privat Terbaik di ${formattedKota} untuk Semua Jenjang Pendidikan. Belajar Lebih Efektif dengan Tutor Profesional dari Alfa Privat.`}
           className="model-jumbotron-kota"
         />
@@ -210,7 +206,7 @@ const HalamanKota = () => {
       <Promo />
       <CtaBottom />
       <NewFooter />
-    </React.Fragment>
+    </>
   );
 };
 

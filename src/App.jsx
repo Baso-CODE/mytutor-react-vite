@@ -1,10 +1,9 @@
 import Cookies from "js-cookie";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Analytics from "./Analytics";
 import "./App.css";
-import Loading from "./Components/Loading/Loading";
 import CreateAboutAlfa from "./Dashboard/AboutAlfa/CreateAboutAlfa";
 import EditAboutAlfa from "./Dashboard/AboutAlfa/EditAboutAlfa";
 import ReadAboutAlfa from "./Dashboard/AboutAlfa/ReadAboutAlfa";
@@ -107,9 +106,6 @@ import { fetchContactCs } from "./lib/features/contactCsSlice";
 import { loginAction, logoutAction } from "./lib/features/userSlice";
 
 function App() {
-  const [loading, setLoading] = useState(false);
-  const location = useLocation();
-
   const dispatch = useDispatch();
   const isUserVerified = useSelector((state) => state.user.email);
 
@@ -149,23 +145,10 @@ function App() {
     }
   }, [dispatch, isUserVerified]);
 
-  useEffect(() => {
-    const handlePageChange = () => {
-      setLoading(true);
-      const timer = setTimeout(() => {
-        setLoading(false);
-      }, 500);
-
-      return () => clearTimeout(timer); // Cleanup timer
-    };
-
-    handlePageChange();
-  }, [location]); // Trigger effect saat location berubah
-
   return (
     <>
       <Analytics />
-      {loading && <Loading />}
+
       <Routes>
         {/* DASHBOARD */}
         <Route

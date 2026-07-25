@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import arrowAlurAtas from "../../assets/alur_pendaftaran/alur_pendaftaran_icon_atas.webp";
 import arrowAlurBawah from "../../assets/alur_pendaftaran/alur_pendaftaran_icon_bawah.webp";
+import { selectContactCsData } from "../../lib/features/contactCsSlice";
+import { useAppSelector } from "../../lib/hooks";
 import { getDataAlurPendaftaran } from "../../Request/AlurPendaftaran/getDataAlurPendaftran.request";
 import { getDataListAlurPendaftaran } from "../../Request/AlurPendaftaran/getDataListAlurPendaftaran.request";
 import "./AlurPendaftaran.css";
-import { useAppSelector } from "../../lib/hooks";
-import { selectContactCsData } from "../../lib/features/contactCsSlice";
 
 const AlurPendaftaran = () => {
   const [alurPendaftaran, setAlurPendaftaran] = useState(null);
@@ -33,7 +33,7 @@ const AlurPendaftaran = () => {
   // }
 
   return (
-    <React.Fragment>
+    <>
       <div className="container-alur-pendaftaran">
         <h2 className="title-alur-pendaftaran">{alurPendaftaran?.title}</h2>
         <p className="child-alur-pendaftaran">{alurPendaftaran?.description}</p>
@@ -70,7 +70,7 @@ const AlurPendaftaran = () => {
           </a>
         </div>
       </div>
-    </React.Fragment>
+    </>
   );
 };
 

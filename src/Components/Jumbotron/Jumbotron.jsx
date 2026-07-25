@@ -1,7 +1,7 @@
 import React from "react";
-import "./Jumbotron.css";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
+import "./Jumbotron.css";
 
 const Jumbotron = ({ dataJumbotron }) => {
   const contactData = useAppSelector(selectContactCsData);
@@ -10,19 +10,19 @@ const Jumbotron = ({ dataJumbotron }) => {
     <React.Fragment>
       <div className="container-jumbotron">
         <div className="text-jumbotron">
-          <h2 className="title-jumbotron">{dataJumbotron.title}</h2>
-          <p className="desk-jumbotron">{dataJumbotron.description}</p>
+          <h2 className="title-jumbotron">{dataJumbotron?.title}</h2>
+          <p className="desk-jumbotron">{dataJumbotron?.description}</p>
           <a
             href={finalUrl}
             className="btn-jumbotron"
             target="_blank"
             rel="noreferrer">
-            {dataJumbotron.button_text}
+            {dataJumbotron?.button_text}
           </a>
         </div>
         <img
-          src={dataJumbotron.url_image}
-          alt={`Illustration of ${dataJumbotron.title} - ${dataJumbotron.description}`}
+          src={dataJumbotron?.url_image}
+          alt={`Illustration of ${dataJumbotron?.title} - ${dataJumbotron?.description}`}
           className="model-jumbotron"
         />
       </div>
