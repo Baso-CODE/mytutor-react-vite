@@ -2,17 +2,18 @@ import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { faClose } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useState } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import diskon from "../../assets/diskon alfa.webp";
-import { getDataListCTAFooter } from "../../Request/FooterCTA/getDataListFooterCTA.request";
-import "./FloatWa.css";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
+import { getDataListCTAFooter } from "../../Request/FooterCTA/getDataListFooterCTA.request";
+import "./FloatWa.css";
 
 const FloatWa = () => {
   const contactData = useAppSelector(selectContactCsData);
   const finalUrl = contactData?.linkCTA;
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isClosing, setIsClosing] = useState(false); // Menambahkan status untuk animasi penutupan modal
+  const [isClosing, setIsClosing] = useState(false);
 
   const openModal = () => {
     setIsModalOpen(true);
@@ -78,16 +79,8 @@ const FloatWa = () => {
                       target="_blank"
                       rel="noopener noreferrer">
                       <li className="service-item">
-                        <img
-                          loading="lazy"
-                          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/WhatsApp_icon.png/598px-WhatsApp_icon.png?20200503174721"
-                          alt="WhatsApp Icon"
-                          className="img-float-wa"
-                        />
-                        <div
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="service-link">
+                        <FaWhatsapp className="img-float-wa" />
+                        <div className="service-link">
                           {item?.adminName} - {item?.phoneNumber}
                           <br />
                           <span className="text-cs-edm">
