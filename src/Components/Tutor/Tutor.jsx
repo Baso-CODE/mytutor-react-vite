@@ -9,8 +9,8 @@ import "swiper/css/pagination";
 // import required modules
 import { Autoplay, Pagination } from "swiper/modules";
 import { getDataTutorRequest } from "../../Request/Tutor/getDataTutor.request";
-import "./Tutor.css";
 import Loading from "../Loading/Loading";
+import "./Tutor.css";
 
 const Tutor = () => {
   const [dataTutor, setDataTutor] = useState([]);
@@ -86,7 +86,7 @@ const Tutor = () => {
                         : "Tidak ada data grade"}
                     </p>
                     <p className="ratting-tutor">
-                      <strong>4.9</strong>
+                      <strong>5.0</strong>
                       <br />
                       Rating
                     </p>
