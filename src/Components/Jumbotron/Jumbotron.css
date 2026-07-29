@@ -14,7 +14,9 @@
   background-position: center bottom;
 }
 .model-jumbotron {
-  width: 170%;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
 }
 .desk-jumbotron {
   color: #2d2626;

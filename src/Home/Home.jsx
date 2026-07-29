@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet-async";
 // ✅ Above the fold — import biasa, harus langsung tampil
 import FloatWa from "../Components/FloatWa/FloatWa";
 import Jumbotron from "../Components/Jumbotron/Jumbotron";
-import Navbar from "../Components/Navbar/Navbar";
+import Navbar from "../Components/Navbar/Navbar.jsx";
 import Statistik from "../Components/Statistik/Statistik";
 
 // ✅ Below the fold — lazy load, didownload saat user scroll
@@ -124,16 +124,12 @@ const Home = () => {
       </Helmet>
       {/* Above the fold — langsung render, tidak perlu Suspense */}
       <Navbar />
-      <Jumbotron dataJumbotron={dataJumbotron} />
-      <Statistik />
       <FloatWa />
       {/* Below the fold — wrapped Suspense */}
       <main>
         <Jumbotron dataJumbotron={dataJumbotron} />
-        <Statistik />
-        <FloatWa />
-
         <Suspense fallback={<SectionLoader />}>
+          <Statistik />
           <SlideLogoSekolah />
           <AboutUs />
           <WhenWeNeedTeacher />
@@ -153,7 +149,7 @@ const Home = () => {
           <Promo />
           <CtaBottom />
         </Suspense>
-      </main>{" "}
+      </main>
       <Suspense fallback={<SectionLoader />}>
         <NewFooter />
       </Suspense>

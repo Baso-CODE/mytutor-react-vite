@@ -29,6 +29,8 @@ const Statistik = () => {
                 src={stas?.url_image}
                 alt={`Statistik Alfa - ${stas?.title}`}
                 className="img-statistik"
+                width={60}
+                height={90}
               />
               <p className="count-statistik">
                 <strong>{stas?.description}</strong>

@@ -19,10 +19,11 @@
 .super-parent-container {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .icon-btn-konsul {
-  width: 13%;
+  width: 15%;
 }
 
 .promo-btn {
@@ -37,7 +38,8 @@
 
 .container-navbar {
   display: flex;
-  justify-content: space-around;
+  /* width: 100%; */
+  justify-content: space-between;
   align-items: center;
   color: white;
   background-color: #ffffff;
@@ -46,13 +48,15 @@
   padding-top: 10px;
   padding-bottom: 10px;
   z-index: 999;
-  padding-left: 7%;
-  padding-right: 7%;
+  padding-left: 10%;
+  padding-right: 10%;
   transition: all 0.3s ease;
 }
 
 .logo-navbar {
-  width: 11%;
+  width: 10%;
+  object-fit: contain;
+  height: auto;
   cursor: pointer;
 }
 
@@ -99,7 +103,7 @@
   font-weight: 600;
   transition: background-color 0.3s ease;
   border-radius: 100px;
-  width: 15%;
+  width: 100%;
   box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
@@ -225,7 +229,7 @@
   }
 
   .logo-navbar {
-    width: 30%; /* Mengurangi ukuran logo di mobile */
+    width: 30%;
   }
 
   .container-navbar {
@@ -254,15 +258,16 @@
     padding: 5px 40px;
   }
   .container-navbar {
-    width: 93%;
     padding-top: 10px;
+    padding-left: 3%;
+    padding-right: 3%;
     padding-bottom: 10px;
   }
   .line {
     height: 2px;
   }
   .btn-navbar {
-    width: 45%;
+    width: 100%;
     font-size: 14px;
   }
 }

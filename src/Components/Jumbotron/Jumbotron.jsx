@@ -21,9 +21,12 @@ const Jumbotron = ({ dataJumbotron }) => {
           </a>
         </div>
         <img
+          loading="eager"
           src={"/images/hero-image-homepage.webp"}
           alt={`Illustration of ${dataJumbotron?.title} - ${dataJumbotron?.description}`}
           className="model-jumbotron"
+          width={500}
+          height={500}
         />
       </div>
       <div className="bar-jumbotron"></div>
