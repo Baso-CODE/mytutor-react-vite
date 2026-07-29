@@ -1,33 +1,66 @@
-import React, { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
-import AboutUs from "../../Components/AboutUs/AboutUs";
-import AlasanMemilihAlfa from "../../Components/AlasanMemilihAlfa/AlasanMemilihAlfa";
-import AlurPendaftaran from "../../Components/AlurPendaftaran/AlurPendaftaran";
-import CtaBottom from "../../Components/CtaBottom/CtaBottom";
-import Faq from "../../Components/Faq/Faq";
+
+// ✅ Above the fold — import biasa
 import FloatWa from "../../Components/FloatWa/FloatWa";
-import Gallery from "../../Components/Gallery/Gallery";
-import Keunggulan from "../../Components/Keunggulan/Keunggulan";
-import Kurikulum from "../../Components/Kurikulum/Kurikulum";
-import ListSekolah from "../../Components/ListSekolah/ListSekolah";
-import Mapel from "../../Components/Mapel/Mapel";
 import Navbar from "../../Components/Navbar/Navbar";
-import NewFooter from "../../Components/NewFooter/NewFooter";
-import ProgramBelajar from "../../Components/ProgramBelajar/ProgramBelajar";
-import Promo from "../../Components/Promo/Promo";
-import SistemBelajar from "../../Components/SistemBelajar/SistemBelajar";
-import SlideLogoSekolah from "../../Components/SlideLogoSekolah/SlideLogoSekolah";
 import Statistik from "../../Components/Statistik/Statistik";
-import SuccessStory from "../../Components/SuccessStory/SuccessStory";
-import Testimoni from "../../Components/Testimoni/Testimoni";
-import Tutor from "../../Components/Tutor/Tutor";
-import WhenWeNeedTeacher from "../../Components/WhenWeNeedTeacher/WhenWeNeedTeacher";
+
+// ✅ Below the fold — lazy load
+const SlideLogoSekolah = lazy(
+  () => import("../../Components/SlideLogoSekolah/SlideLogoSekolah"),
+);
+const AboutUs = lazy(() => import("../../Components/AboutUs/AboutUs"));
+const WhenWeNeedTeacher = lazy(
+  () => import("../../Components/WhenWeNeedTeacher/WhenWeNeedTeacher"),
+);
+const SistemBelajar = lazy(
+  () => import("../../Components/SistemBelajar/SistemBelajar"),
+);
+const ProgramBelajar = lazy(
+  () => import("../../Components/ProgramBelajar/ProgramBelajar"),
+);
+const Keunggulan = lazy(() => import("../../Components/Keunggulan/Keunggulan"));
+const ListSekolah = lazy(
+  () => import("../../Components/ListSekolah/ListSekolah"),
+);
+const Kurikulum = lazy(() => import("../../Components/Kurikulum/Kurikulum"));
+const Mapel = lazy(() => import("../../Components/Mapel/Mapel"));
+const AlasanMemilihAlfa = lazy(
+  () => import("../../Components/AlasanMemilihAlfa/AlasanMemilihAlfa"),
+);
+const Tutor = lazy(() => import("../../Components/Tutor/Tutor"));
+const SuccessStory = lazy(
+  () => import("../../Components/SuccessStory/SuccessStory"),
+);
+const Testimoni = lazy(() => import("../../Components/Testimoni/Testimoni"));
+const Gallery = lazy(() => import("../../Components/Gallery/Gallery"));
+const AlurPendaftaran = lazy(
+  () => import("../../Components/AlurPendaftaran/AlurPendaftaran"),
+);
+const Faq = lazy(() => import("../../Components/Faq/Faq"));
+const Promo = lazy(() => import("../../Components/Promo/Promo"));
+const CtaBottom = lazy(() => import("../../Components/CtaBottom/CtaBottom"));
+const NewFooter = lazy(() => import("../../Components/NewFooter/NewFooter"));
+
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import formatSlugToTitle from "../../lib/FormatSliceSlug";
 import { useAppSelector } from "../../lib/hooks";
 import { getDataJumbotronKabupaten } from "../../Request/Jumbotron/JumbotronKabupaten/getDataJumbotronKabupaten.request";
 import { getDataJumbotronKabupatenChild } from "../../Request/Jumbotron/JumbotronKabupaten/getDataJumbotronKabupatenChild.request";
+
+const SectionLoader = () => (
+  <div
+    style={{
+      height: "200px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}>
+    <span style={{ color: "#aaa", fontSize: "14px" }}>Memuat...</span>
+  </div>
+);
 
 const HalamanKab = () => {
   const { kabupatenSlug } = useParams();
@@ -40,43 +73,34 @@ const HalamanKab = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // JUMBOTRON KABUPATEN
         const result = await getDataJumbotronKabupaten();
         setDataJumbotronKabupaten(result.data[0]);
 
-        // JUMBOTRON KABUPATEN CHILD
         const response = await getDataJumbotronKabupatenChild(kabupatenSlug);
         setDataChildJumbotronKabupaten(response.data);
       } catch (error) {
         console.error("❌ Gagal fetch data:", error);
       }
     };
-
     fetchData();
   }, [kabupatenSlug]);
 
   const formattedKabupatenName = formatSlugToTitle(kabupatenSlug);
+
   return (
-    <React.Fragment>
+    <>
       <Helmet>
         <title>{`Les Privat ${formattedKabupatenName} No.1: TK-SMA, UTBK, SIMAK UI & Umum`}</title>
-
         <meta charSet="utf-8" />
-
-        {/* 2. Meta Description: Mencakup SEMUA program yang diminta */}
         <meta
           name="description"
           content={`Layanan Les Privat ${formattedKabupatenName} untuk TK, SD, SMP, SMA, OSN, TKA, UTBK SNBT, Simak UI, CBT UGM, Mahasiswa, & Umum. Guru ke rumah atau online untuk SEMUA mata pelajaran. Tingkatkan prestasi bersama Alfa Privat!`}
         />
-
-        {/* 3. Meta Keywords: Relevan untuk SEO lokal */}
         <meta
           name="keywords"
           content={`Alfa Privat ${formattedKabupatenName}, Les Privat TK SD SMP SMA ${formattedKabupatenName}, Persiapan UTBK SNBT ${formattedKabupatenName}, Guru SIMAK UI CBT UGM ${formattedKabupatenName}, Les OSN TKA ${formattedKabupatenName}, Les Privat Mahasiswa Umum ${formattedKabupatenName}, Bimbel Semua Mata Pelajaran`}
         />
         <meta name="author" content="Bimbel Alfa Privat" />
-
-        {/* Open Graph Tags */}
         <meta
           property="og:title"
           content={`Les Privat Terbaik di ${formattedKabupatenName} - Semua Jenjang & Program`}
@@ -89,17 +113,14 @@ const HalamanKab = () => {
         <meta
           property="og:image"
           content={
-            dataJumbotronKabupaten
-              ? dataJumbotronKabupaten.image_url
-              : "https://mytutor.alfaprivat.com/images/model_kabupaten.webp"
+            dataJumbotronKabupaten?.image_url ||
+            "https://mytutor.alfaprivat.com/images/model_kabupaten.webp"
           }
         />
         <meta
           property="og:url"
           content={`https://mytutor.alfaprivat.com/bimbel-les-privat/${kabupatenSlug}`}
         />
-
-        {/* Twitter Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
@@ -109,15 +130,10 @@ const HalamanKab = () => {
           name="twitter:description"
           content={`Solusi belajar di ${formattedKabupatenName}. Program lengkap: OSN, TKA, UTBK SNBT, Simak UI, CBT UGM, Mahasiswa & Umum.`}
         />
-
-        {/* Canonical Link */}
         <link
           rel="canonical"
           href={`https://mytutor.alfaprivat.com/bimbel-les-privat/${kabupatenSlug}`}
         />
-
-        {/* 4. JSON-LD Schema: KUNCI UNTUK HALAMAN 1 */}
-        {/* Ini membantu Google memahami struktur bisnis dan layanan Anda secara detail */}
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
@@ -132,10 +148,7 @@ const HalamanKab = () => {
                 addressRegion: "Indonesia",
               },
             },
-            areaServed: {
-              "@type": "City",
-              name: formattedKabupatenName,
-            },
+            areaServed: { "@type": "City", name: formattedKabupatenName },
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Program Les Privat Lengkap",
@@ -180,49 +193,60 @@ const HalamanKab = () => {
           })}
         </script>
       </Helmet>
+
+      {/* Above the fold */}
       <Navbar />
-      <div className="container-jumbotron-kota">
-        <div className="text-jumbotron-kota">
-          <h1 className="title-jumbotron-kota">
-            {dataChildJumbotronKabupaten?.title}
-          </h1>
-          <p className="desk-jumbotron-kota">
-            {dataChildJumbotronKabupaten?.description}
-          </p>
-          <a href={finalUrl} className="btn-jumbotron">
-            {dataJumbotronKabupaten?.button_text}
-          </a>
+      <main>
+        <div className="container-jumbotron-kota">
+          <div className="text-jumbotron-kota">
+            <h1 className="title-jumbotron-kota">
+              {dataChildJumbotronKabupaten?.title}
+            </h1>
+            <p className="desk-jumbotron-kota">
+              {dataChildJumbotronKabupaten?.description}
+            </p>
+            <a href={finalUrl} className="btn-jumbotron">
+              {dataJumbotronKabupaten?.button_text}
+            </a>
+          </div>
+          <img
+            loading="eager"
+            src={dataJumbotronKabupaten?.url_image}
+            alt={`Guru Les Privat Profesional di ${formattedKabupatenName} untuk TK, SD, SMP, SMA, dan Mahasiswa. Belajar Lebih Mudah dengan Guru Terbaik dari Alfa Privat.`}
+            className="model-jumbotron-kota"
+          />
         </div>
-        <img
-          loading="eager"
-          src={dataJumbotronKabupaten?.url_image}
-          alt={`Guru Les Privat Profesional di ${formattedKabupatenName} untuk TK, SD, SMP, SMA, dan Mahasiswa. Belajar Lebih Mudah dengan Guru Terbaik dari Alfa Privat.`}
-          className="model-jumbotron-kota"
-        />
-      </div>
-      <div className="bar-jumbotron-kota"></div>
-      <Statistik />
-      <SlideLogoSekolah />
-      <AboutUs />
-      <WhenWeNeedTeacher />
-      <SistemBelajar />
-      <ProgramBelajar />
-      <Keunggulan />
-      <ListSekolah />
-      <Kurikulum />
-      <Mapel />
-      <AlasanMemilihAlfa />
-      <Tutor />
-      <FloatWa />
-      <SuccessStory />
-      <Testimoni />
-      <Gallery />
-      <AlurPendaftaran />
-      <Faq />
-      <Promo />
-      <CtaBottom />
-      <NewFooter />
-    </React.Fragment>
+        <div className="bar-jumbotron-kota"></div>
+        <Statistik />
+        <FloatWa />
+
+        {/* Below the fold */}
+        <Suspense fallback={<SectionLoader />}>
+          <SlideLogoSekolah />
+          <AboutUs />
+          <WhenWeNeedTeacher />
+          <SistemBelajar />
+          <ProgramBelajar />
+          <Keunggulan />
+          <ListSekolah />
+          <Kurikulum />
+          <Mapel />
+          <AlasanMemilihAlfa />
+          <Tutor />
+          <SuccessStory />
+          <Testimoni />
+          <Gallery />
+          <AlurPendaftaran />
+          <Faq />
+          <Promo />
+          <CtaBottom />
+        </Suspense>
+      </main>
+
+      <Suspense fallback={<SectionLoader />}>
+        <NewFooter />
+      </Suspense>
+    </>
   );
 };
 

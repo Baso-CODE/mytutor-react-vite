@@ -122,33 +122,39 @@ const Home = () => {
         <meta name="twitter:site" content="@alfaprivat" />
         <link rel="canonical" href="https://mytutor.alfaprivat.com/" />
       </Helmet>
-
       {/* Above the fold — langsung render, tidak perlu Suspense */}
       <Navbar />
       <Jumbotron dataJumbotron={dataJumbotron} />
       <Statistik />
       <FloatWa />
-
       {/* Below the fold — wrapped Suspense */}
+      <main>
+        <Jumbotron dataJumbotron={dataJumbotron} />
+        <Statistik />
+        <FloatWa />
+
+        <Suspense fallback={<SectionLoader />}>
+          <SlideLogoSekolah />
+          <AboutUs />
+          <WhenWeNeedTeacher />
+          <SistemBelajar />
+          <ProgramBelajar />
+          <Keunggulan />
+          <ListSekolah />
+          <Kurikulum />
+          <Mapel />
+          <AlasanMemilihAlfa />
+          <Tutor />
+          <SuccessStory />
+          <Testimoni />
+          <Gallery />
+          <AlurPendaftaran />
+          <Faq />
+          <Promo />
+          <CtaBottom />
+        </Suspense>
+      </main>{" "}
       <Suspense fallback={<SectionLoader />}>
-        <SlideLogoSekolah />
-        <AboutUs />
-        <WhenWeNeedTeacher />
-        <SistemBelajar />
-        <ProgramBelajar />
-        <Keunggulan />
-        <ListSekolah />
-        <Kurikulum />
-        <Mapel />
-        <AlasanMemilihAlfa />
-        <Tutor />
-        <SuccessStory />
-        <Testimoni />
-        <Gallery />
-        <AlurPendaftaran />
-        <Faq />
-        <Promo />
-        <CtaBottom />
         <NewFooter />
       </Suspense>
     </>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import iconBtn from "../../assets/btn call.webp";
-import logoAlfa from "../../assets/logo alfa.png";
+import logoAlfa from "../../assets/logo alfa.webp";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
 import "./Navbar.css";
@@ -49,18 +49,17 @@ const Navbar = () => {
             <li className="item-navbar">
               <a href="#faq">FAQ</a>
             </li>
-            <li>
-              <a href={finalUrl} className="btn-navbar">
-                <img
-                  loading="eager"
-                  className="icon-btn-konsul"
-                  src={iconBtn}
-                  alt="Ikon Tombol Konsultasi - Hubungi Kami untuk Info Lebih Lanjut"
-                />{" "}
-                Konsultasi
-              </a>
-            </li>
+            <li></li>
           </ul>
+          <a href={finalUrl} className="btn-navbar">
+            <img
+              loading="eager"
+              className="icon-btn-konsul"
+              src={iconBtn}
+              alt="Ikon Tombol Konsultasi - Hubungi Kami untuk Info Lebih Lanjut"
+            />{" "}
+            Konsultasi
+          </a>
         </div>
       </div>
     </React.Fragment>

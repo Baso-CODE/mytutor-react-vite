@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import logoAlfa from "../../assets/logo alfa.webp";
 import { getDataAboutUs } from "../../Request/AboutUs/getDataAboutUs.request";
 import "./AboutUs.css";
 
@@ -27,7 +28,7 @@ const AboutUs = () => {
       <div className="parent-img-aboutus">
         <img
           loading="lazy"
-          src={aboutData?.url_image}
+          src={logoAlfa}
           alt="Tentang Kami Matrix Tutoring | Lembaga Les Privat terbaik untuk memberikan layanan yang ideal"
           className="img-aboutus"
         />
