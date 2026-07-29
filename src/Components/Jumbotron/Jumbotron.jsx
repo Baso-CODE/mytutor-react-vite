@@ -10,7 +10,7 @@ const Jumbotron = ({ dataJumbotron }) => {
     <React.Fragment>
       <div className="container-jumbotron">
         <div className="text-jumbotron">
-          <h2 className="title-jumbotron">{dataJumbotron?.title}</h2>
+          <h1 className="title-jumbotron">{dataJumbotron?.title}</h1>
           <p className="desk-jumbotron">{dataJumbotron?.description}</p>
           <a
             href={finalUrl}

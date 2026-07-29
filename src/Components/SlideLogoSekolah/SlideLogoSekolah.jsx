@@ -1,36 +1,29 @@
-import React, { useEffect, useState } from "react";
-// Import Swiper React components
-import { Swiper, SwiperSlide } from "swiper/react";
-
-// Import Swiper styles
+import React from "react";
 import "swiper/css";
 import "swiper/css/pagination";
-
-// import required modules
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
-import { getDataSlideLogoSekolah } from "../../Request/SlideLogoSekolah/getDataSlideLogoSekolah.request";
+import { Swiper, SwiperSlide } from "swiper/react";
 import "./SlideLogoSekolah.css";
 
+const DUMMY_LOGO_SEKOLAH = [
+  {
+    url_image: "/images/slide-logo-sekolah/asal-sekolah-siswa-1.webp",
+    name_sekolah:
+      "Jakarta International School, Binus University, Nort Jakarta International School",
+  },
+  {
+    url_image: "/images/slide-logo-sekolah/asal-sekolah-siswa-2.webp",
+    name_sekolah:
+      "Ipeka Sekolah Kristen, GMIS, Sekolah Pelita Harapan, The New Zealand School",
+  },
+  {
+    url_image: "/images/slide-logo-sekolah/asal-sekolah-siswa-3.webp",
+    name_sekolah:
+      "Global Jaya School, Yayasan Panca Dharma, Global Sevilla Pulo Mas Campus, SIS",
+  },
+];
+
 const SlideLogoSekolah = () => {
-  const [dataLogoSekolah, setDataLogoSekolah] = useState([]);
-
-  useEffect(() => {
-    const fetchAboutUs = async () => {
-      try {
-        const result = await getDataSlideLogoSekolah();
-        setDataLogoSekolah(result.data);
-      } catch (error) {
-        console.error("❌ Gagal fetch data About Us:", error);
-      }
-    };
-
-    fetchAboutUs();
-  }, []);
-
-  // if (!dataLogoSekolah) {
-  //   return <Loading />;
-  // }
-
   return (
     <React.Fragment>
       <div className="container-marquee">
@@ -52,22 +45,22 @@ const SlideLogoSekolah = () => {
           }}
           modules={[Autoplay, Pagination, Navigation]}
           className="mySwiper">
-          {dataLogoSekolah?.map((logo, index) => (
+          {DUMMY_LOGO_SEKOLAH.map((logo, index) => (
             <SwiperSlide key={index}>
               <img
                 loading="lazy"
-                src={logo?.url_image}
-                alt={logo?.name_sekolah}
+                src={logo.url_image}
+                alt={logo.name_sekolah}
                 className="logo-sekolah"
               />
             </SwiperSlide>
           ))}
-          {dataLogoSekolah?.map((logo, index) => (
-            <SwiperSlide key={index}>
+          {DUMMY_LOGO_SEKOLAH.map((logo, index) => (
+            <SwiperSlide key={`dup-${index}`}>
               <img
                 loading="lazy"
-                src={logo?.url_image}
-                alt={logo?.name_sekolah}
+                src={logo.url_image}
+                alt={logo.name_sekolah}
                 className="logo-sekolah"
               />
             </SwiperSlide>

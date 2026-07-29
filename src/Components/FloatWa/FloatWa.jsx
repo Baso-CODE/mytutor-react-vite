@@ -1,8 +1,5 @@
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
-import { faClose } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React, { useEffect, useState } from "react";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp, FaXmark } from "react-icons/fa6";
 import diskon from "../../assets/diskon alfa.webp";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
@@ -40,9 +37,6 @@ const FloatWa = () => {
     };
     fetchData();
   }, []);
-  // if (!dataListCTABottom) {
-  //   return <Loading />;
-  // }
 
   return (
     <React.Fragment>
@@ -65,11 +59,7 @@ const FloatWa = () => {
             <div className="modal-content">
               <div className="parent-title-modal">
                 <h3 className="text-pilih-cs">Pilih Customer Service</h3>
-                <FontAwesomeIcon
-                  className="close"
-                  onClick={closeModal}
-                  icon={faClose}
-                />
+                <FaXmark className="close" onClick={closeModal} />
               </div>
               <ul className="service-list">
                 {dataListCTABottom?.map((item, index) => (
@@ -95,16 +85,15 @@ const FloatWa = () => {
             </div>
           </div>
         )}
-        {/* Floating WhatsApp Button */}
+
         <div className="main-parent-float-wa">
           <label className="label-cta" htmlFor="">
             Chat With Us
           </label>
           <div className="whatsapp-float">
             <button className="whatsapp-btn" onClick={openModal}>
-              <FontAwesomeIcon className="icon-wa" icon={faWhatsapp} />
-              <span className="whatsapp-badge">1</span>{" "}
-              {/* Badge dengan angka 1 */}
+              <FaWhatsapp className="icon-wa" />
+              <span className="whatsapp-badge">1</span>
             </button>
           </div>
         </div>

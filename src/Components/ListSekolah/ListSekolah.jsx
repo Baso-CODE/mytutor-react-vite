@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getDataListSekolah } from "../../Request/ListSekolah/getDataListSekolah.request";
 import "./ListSekolah.css";
 
@@ -394,13 +394,13 @@ const ListSekolah = () => {
       <div className="parent-scroll-container">
         <div className="scroll-container">
           <div className="scroll-content">
-            <div className="parent-list-asal-sekolah">
+            <ul className="parent-list-asal-sekolah">
               {schoolList?.map((school, index) => (
                 <li key={index} className="school-item">
                   {school?.title}
                 </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>

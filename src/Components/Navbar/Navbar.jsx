@@ -20,17 +20,6 @@ const Navbar = () => {
 
   return (
     <React.Fragment>
-      {/* Promo Banner */}
-      {/* <div className="promo-banner">
-        <span className="promo-text">
-          🎉 Promo Hemat! Dapatkan diskon 10% untuk program belajar! 🎉
-        </span>
-        <a href="#" className="promo-btn">
-          Klaim Promo
-        </a>
-      </div> */}
-
-      {/* Navbar */}
       <div className="super-parent-container">
         <div className="container-navbar">
           <img
@@ -48,32 +37,29 @@ const Navbar = () => {
             <div className={`line ${menuOpen ? "line3" : ""}`}></div>
           </div>
           <ul className={`parent-item-navbar ${menuOpen ? "open" : ""}`}>
-            <a href="#tentangkami" className="item-navbar">
-              Tentang Kami
-            </a>
-            <a href="#testimoni" className="item-navbar">
-              Testimoni
-            </a>
-            <a href="#gallery" className="item-navbar">
-              Gallery
-            </a>
-            <a href="#faq" className="item-navbar">
-              FAQ
-            </a>
-            <a
-              href={finalUrl}
-              className="btn-navbar"
-              // target="_blank"
-              // rel="noreferrer"
-            >
-              <img
-                loading="eager"
-                className="icon-btn-konsul"
-                src={iconBtn}
-                alt="Ikon Tombol Konsultasi - Hubungi Kami untuk Info Lebih Lanjut"
-              />{" "}
-              Konsultasi
-            </a>
+            <li className="item-navbar">
+              <a href="#tentangkami">Tentang Kami</a>
+            </li>
+            <li className="item-navbar">
+              <a href="#testimoni">Testimoni</a>
+            </li>
+            <li className="item-navbar">
+              <a href="#gallery">Gallery</a>
+            </li>
+            <li className="item-navbar">
+              <a href="#faq">FAQ</a>
+            </li>
+            <li>
+              <a href={finalUrl} className="btn-navbar">
+                <img
+                  loading="eager"
+                  className="icon-btn-konsul"
+                  src={iconBtn}
+                  alt="Ikon Tombol Konsultasi - Hubungi Kami untuk Info Lebih Lanjut"
+                />{" "}
+                Konsultasi
+              </a>
+            </li>
           </ul>
         </div>
       </div>

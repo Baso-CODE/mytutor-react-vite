@@ -30,7 +30,9 @@ const Statistik = () => {
                 alt={`Statistik Alfa - ${stas?.title}`}
                 className="img-statistik"
               />
-              <h3 className="count-statistik">{stas?.description}</h3>
+              <p className="count-statistik">
+                <strong>{stas?.description}</strong>
+              </p>
               <p className="desk-statistik">{stas?.title}</p>
             </div>
           ))}

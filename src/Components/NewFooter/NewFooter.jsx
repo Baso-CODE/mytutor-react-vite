@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import "./NewFooter.css";
+import { Link } from "react-router-dom";
 import { getDataListCTAFooter } from "../../Request/FooterCTA/getDataListFooterCTA.request";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import { useAppSelector } from "../../lib/hooks";
-import { Link } from "react-router-dom";
+import "./NewFooter.css";
 const NewFooter = () => {
   const [dataListCTABottom, setDataListCTABottom] = useState([]);
 
@@ -50,10 +50,8 @@ const NewFooter = () => {
           </p>
           <h3 className="new__footer-heading">Konsultasi Program</h3>
           {dataListCTABottom?.map((item) => (
-            <Link key={item.id} to={item.linkCTA}>
-              <p className="new__footer-p">
-                {item.adminName} {item.phoneNumber} (CALL/WA)
-              </p>
+            <Link key={item.id} to={item.linkCTA} className="new__footer-p">
+              {item.adminName} {item.phoneNumber} (CALL/WA)
             </Link>
           ))}
         </div>
@@ -72,7 +70,7 @@ const NewFooter = () => {
         <div className="new__footer-column promo-image-column">
           <Link to={finalUrl} target="_blank">
             <img
-              src="/images/image-cta-footer.jpeg"
+              src="/images/image-cta-footer.webp"
               alt="Promo Alfa Privat - Ayo, daftar dan bergabung belajar di ALFA PRIVAT!"
               className="new__footer-promo-image"
               loading="lazy"

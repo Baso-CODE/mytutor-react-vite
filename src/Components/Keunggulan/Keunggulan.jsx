@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { getDataKeunggulan } from "../../Request/Keunggulan/getDataKeunggulan.request";
 import { getDataListKeunggulan } from "../../Request/Keunggulan/getDataListKeunggulan.request";
 import "./Keunggulan.css";
@@ -30,7 +30,7 @@ const Keunggulan = () => {
       <p>{keunggulan?.subTitle}</p>
       <img
         loading="lazy"
-        src={keunggulan?.url_image}
+        src="/images/image-hero-keunggulan-my-tutor-by-alfa.webp"
         alt="Highlighting the advantages of private tutoring"
         className="keunggulan-image"
       />

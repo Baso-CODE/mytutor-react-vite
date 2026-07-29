@@ -1,10 +1,9 @@
-import React from "react";
 import "./WhenWeNeedTeacher.css";
 
 const WhenWeNeedTeacher = () => {
   return (
     <div className="when-we-need-teacher-container">
-      <h1 className="section-title">Kapan Kita Butuh Guru Les Privat?</h1>
+      <h2 className="section-title">Kapan Kita Butuh Guru Les Privat?</h2>
 
       <p className="intro-paragraph">
         Pola belajar setiap siswa sangat menentukan performa akademik siswa

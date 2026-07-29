@@ -1,29 +1,61 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import AboutUs from "../Components/AboutUs/AboutUs";
-import AlasanMemilihAlfa from "../Components/AlasanMemilihAlfa/AlasanMemilihAlfa";
-import AlurPendaftaran from "../Components/AlurPendaftaran/AlurPendaftaran";
-import CtaBottom from "../Components/CtaBottom/CtaBottom.jsx";
-import Faq from "../Components/Faq/Faq";
+
+// ✅ Above the fold — import biasa, harus langsung tampil
 import FloatWa from "../Components/FloatWa/FloatWa";
-import Gallery from "../Components/Gallery/Gallery.jsx";
 import Jumbotron from "../Components/Jumbotron/Jumbotron";
-import Keunggulan from "../Components/Keunggulan/Keunggulan.jsx";
-import Kurikulum from "../Components/Kurikulum/Kurikulum.jsx";
-import ListSekolah from "../Components/ListSekolah/ListSekolah.jsx";
-import Mapel from "../Components/Mapel/Mapel.jsx";
 import Navbar from "../Components/Navbar/Navbar";
-import NewFooter from "../Components/NewFooter/NewFooter.jsx";
-import ProgramBelajar from "../Components/ProgramBelajar/ProgramBelajar.jsx";
-import Promo from "../Components/Promo/Promo.jsx";
-import SistemBelajar from "../Components/SistemBelajar/SistemBelajar";
-import SlideLogoSekolah from "../Components/SlideLogoSekolah/SlideLogoSekolah";
 import Statistik from "../Components/Statistik/Statistik";
-import SuccessStory from "../Components/SuccessStory/SuccessStory.jsx";
-import Testimoni from "../Components/Testimoni/Testimoni.jsx";
-import Tutor from "../Components/Tutor/Tutor";
-import WhenWeNeedTeacher from "../Components/WhenWeNeedTeacher/WhenWeNeedTeacher.jsx";
+
+// ✅ Below the fold — lazy load, didownload saat user scroll
+const SlideLogoSekolah = lazy(
+  () => import("../Components/SlideLogoSekolah/SlideLogoSekolah"),
+);
+const AboutUs = lazy(() => import("../Components/AboutUs/AboutUs"));
+const WhenWeNeedTeacher = lazy(
+  () => import("../Components/WhenWeNeedTeacher/WhenWeNeedTeacher"),
+);
+const SistemBelajar = lazy(
+  () => import("../Components/SistemBelajar/SistemBelajar"),
+);
+const ProgramBelajar = lazy(
+  () => import("../Components/ProgramBelajar/ProgramBelajar"),
+);
+const Keunggulan = lazy(() => import("../Components/Keunggulan/Keunggulan"));
+const ListSekolah = lazy(() => import("../Components/ListSekolah/ListSekolah"));
+const Kurikulum = lazy(() => import("../Components/Kurikulum/Kurikulum"));
+const Mapel = lazy(() => import("../Components/Mapel/Mapel"));
+const AlasanMemilihAlfa = lazy(
+  () => import("../Components/AlasanMemilihAlfa/AlasanMemilihAlfa"),
+);
+const Tutor = lazy(() => import("../Components/Tutor/Tutor"));
+const SuccessStory = lazy(
+  () => import("../Components/SuccessStory/SuccessStory"),
+);
+const Testimoni = lazy(() => import("../Components/Testimoni/Testimoni"));
+const Gallery = lazy(() => import("../Components/Gallery/Gallery"));
+const AlurPendaftaran = lazy(
+  () => import("../Components/AlurPendaftaran/AlurPendaftaran"),
+);
+const Faq = lazy(() => import("../Components/Faq/Faq"));
+const Promo = lazy(() => import("../Components/Promo/Promo"));
+const CtaBottom = lazy(() => import("../Components/CtaBottom/CtaBottom"));
+const NewFooter = lazy(() => import("../Components/NewFooter/NewFooter"));
+
 import { getDataJumbotron } from "../Request/Jumbotron/JumbotronUtama/getDataJumbotronUtama.request.js";
+
+// Loading fallback ringan
+const SectionLoader = () => (
+  <div
+    style={{
+      height: "200px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}>
+    <span style={{ color: "#aaa", fontSize: "14px" }}>Memuat...</span>
+  </div>
+);
 
 const Home = () => {
   const [dataJumbotron, setDataJumbotron] = useState(null);
@@ -42,9 +74,7 @@ const Home = () => {
 
   return (
     <>
-      {/* SEO META TAGS */}
       <Helmet>
-        {/* Basic Meta Tags */}
         <title>
           Les Privat TK SD SMP SMA OSN UTBK SNBT SIMAK UI CBT UGM Mahasiswa, Les
           Online & Guru Datang ke Rumah
@@ -52,8 +82,6 @@ const Home = () => {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-
-        {/* Meta Description & Keywords */}
         <meta
           name="description"
           content="Bimbel Les Privat Alfa Privat Les Privat terbaik untuk TK, SD, SMP, SMA, OSN, UTBK, SNBT, SIMAK UI, UTUL UGM, SBMPTN, CPNS, dan Mahasiswa. Guru les privat dari UI, ITB, UGM & PTN Terbaik, tersedia les online atau les privat ke rumah."
@@ -62,8 +90,6 @@ const Home = () => {
           name="keywords"
           content="Les Privat, Les Privat TK, Les Privat SD, Les Privat SMP, Les Privat SMA, UTBK, SNBT, SIMAK UI, SBMPTN, Ujian Mandiri, UTUL UGM, UNPAD, UNAIR, UI, ITB, Les Online, Bimbel Terbaik, Guru Privat, Les Privat Online, Guru Datang ke Rumah"
         />
-
-        {/* Open Graph Meta Tags */}
         <meta property="og:type" content="website" />
         <meta
           property="og:title"
@@ -80,8 +106,6 @@ const Home = () => {
         <meta property="og:url" content="https://mytutor.alfaprivat.com/" />
         <meta property="og:site_name" content="Bimbel Alfa Privat" />
         <meta property="og:locale" content="id_ID" />
-
-        {/* Twitter Meta Tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta
           name="twitter:title"
@@ -96,33 +120,37 @@ const Home = () => {
           content="https://mytutor.alfaprivat.com/images/model_jumbotro.webp"
         />
         <meta name="twitter:site" content="@alfaprivat" />
-
-        {/* Canonical URL */}
         <link rel="canonical" href="https://mytutor.alfaprivat.com/" />
       </Helmet>
+
+      {/* Above the fold — langsung render, tidak perlu Suspense */}
       <Navbar />
       <Jumbotron dataJumbotron={dataJumbotron} />
       <Statistik />
-      <SlideLogoSekolah />
-      <AboutUs />
-      <WhenWeNeedTeacher />
-      <SistemBelajar />
-      <ProgramBelajar />
-      <Keunggulan />
-      <ListSekolah />
-      <Kurikulum />
-      <Mapel />
-      <AlasanMemilihAlfa />
-      <Tutor />
       <FloatWa />
-      <SuccessStory />
-      <Testimoni />
-      <Gallery />
-      <AlurPendaftaran />
-      <Faq />
-      <Promo />
-      <CtaBottom />
-      <NewFooter />
+
+      {/* Below the fold — wrapped Suspense */}
+      <Suspense fallback={<SectionLoader />}>
+        <SlideLogoSekolah />
+        <AboutUs />
+        <WhenWeNeedTeacher />
+        <SistemBelajar />
+        <ProgramBelajar />
+        <Keunggulan />
+        <ListSekolah />
+        <Kurikulum />
+        <Mapel />
+        <AlasanMemilihAlfa />
+        <Tutor />
+        <SuccessStory />
+        <Testimoni />
+        <Gallery />
+        <AlurPendaftaran />
+        <Faq />
+        <Promo />
+        <CtaBottom />
+        <NewFooter />
+      </Suspense>
     </>
   );
 };

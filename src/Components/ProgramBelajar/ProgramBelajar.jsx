@@ -1,51 +1,50 @@
-import React from "react";
 import "./ProgramBelajar.css";
 
 const programData = [
   {
     id: 1,
-    image: "/images/program/tk-paud.png",
+    image: "/images/program/tk-paud.webp",
     alt: "Les Privat TK/PAUD",
   },
   {
     id: 2,
-    image: "/images/program/sd.png",
+    image: "/images/program/sd.webp",
     alt: "Les Privat SD",
   },
   {
     id: 3,
-    image: "/images/program/smp.png",
+    image: "/images/program/smp.webp",
     alt: "Les Privat SMP",
   },
   {
     id: 4,
-    image: "/images/program/sma.png",
+    image: "/images/program/sma.webp",
     alt: "Les Privat SMA",
     link: "/les-privat-sma",
   },
   {
     id: 5,
-    image: "/images/program/sekolah-internasional.png",
+    image: "/images/program/sekolah-internasional.webp",
     alt: "Les Privat Sekolah Internasional",
   },
   {
     id: 6,
-    image: "/images/program/ptn.png",
+    image: "/images/program/ptn.webp",
     alt: "Les Privat Masuk PTN",
   },
   {
     id: 7,
-    image: "/images/program/mahasiswa.png",
+    image: "/images/program/mahasiswa.webp",
     alt: "Les Privat Mahasiswa",
   },
   {
     id: 8,
-    image: "/images/program/kedinasan.png",
+    image: "/images/program/kedinasan.webp",
     alt: "Les Privat Masuk Sekolah Kedinasan",
   },
   {
     id: 9,
-    image: "/images/program/bahasa-asing.png",
+    image: "/images/program/bahasa-asing.webp",
     alt: "Les Privat Bahasa Asing",
   },
 ];

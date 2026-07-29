@@ -40,7 +40,7 @@ const AlasanMemilihAlfa = () => {
         />
         <div className="text-alasan-alfa">
           <h2 className="title-alasan-alfa">{alasanMemilihAlfaData?.title}</h2>
-          <div className="parent-list-alasan-alfa">
+          <ul className="parent-list-alasan-alfa">
             {listAlasanMemilihAlfaData?.map((list, index) => (
               <li className="list-alasan-alfa" key={index}>
                 <img
@@ -52,7 +52,7 @@ const AlasanMemilihAlfa = () => {
                 {list?.title}
               </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </React.Fragment>
