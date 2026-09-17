@@ -42,6 +42,7 @@ const Promo = lazy(() => import("../Components/Promo/Promo"));
 const CtaBottom = lazy(() => import("../Components/CtaBottom/CtaBottom"));
 const NewFooter = lazy(() => import("../Components/NewFooter/NewFooter"));
 
+import TestimoniOrtuSiswa from "../Components/TestimoniOrtuSiswa/TestimoniOrtuSiswa.jsx";
 import { getDataJumbotron } from "../Request/Jumbotron/JumbotronUtama/getDataJumbotronUtama.request.js";
 
 // Loading fallback ringan
@@ -143,6 +144,7 @@ const Home = () => {
           <Tutor />
           <SuccessStory />
           <Testimoni />
+          <TestimoniOrtuSiswa />
           <Gallery />
           <AlurPendaftaran />
           <Faq />

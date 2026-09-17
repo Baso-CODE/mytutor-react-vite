@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
+import "./HalamanKel.css";
 
 // ✅ Above the fold — import biasa
 import FloatWa from "../../Components/FloatWa/FloatWa";
@@ -44,6 +45,7 @@ const Promo = lazy(() => import("../../Components/Promo/Promo"));
 const CtaBottom = lazy(() => import("../../Components/CtaBottom/CtaBottom"));
 const NewFooter = lazy(() => import("../../Components/NewFooter/NewFooter"));
 
+import TestimoniOrtuSiswa from "../../Components/TestimoniOrtuSiswa/TestimoniOrtuSiswa";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import formatSlugToTitle from "../../lib/FormatSliceSlug";
 import { useAppSelector } from "../../lib/hooks";
@@ -74,6 +76,7 @@ const HalamanKel = () => {
     const fetchData = async () => {
       try {
         const result = await getDataJumbotronKelurahan();
+        console.log("ini adalah data console", result);
         setDataJumbotronKelurahan(result.data[0]);
 
         const response = await getDataJumbotronKelurahanChild(kelurahanSlug);
@@ -191,23 +194,26 @@ const HalamanKel = () => {
       {/* Above the fold */}
       <Navbar />
       <main>
-        <div className="container-jumbotron-kota">
-          <div className="text-jumbotron-kota">
-            <h1 className="title-jumbotron-kota">
+        <div className="container-jumbotron-kelurahan">
+          <div className="text-jumbotron-kelurahan">
+            <h1 className="title-jumbotron-kelurahan">
               {dataChildJumbotronKelurahan?.title}
             </h1>
-            <p className="desk-jumbotron-kota">
+
+            <p className="desk-jumbotron-kelurahan">
               {dataChildJumbotronKelurahan?.description}
             </p>
-            <a href={finalUrl} className="btn-jumbotron">
+
+            <a href={finalUrl} className="btn-jumbotron-kelurahan">
               {dataJumbotronKelurahan?.button_text}
             </a>
           </div>
+
           <img
             loading="eager"
             src={dataJumbotronKelurahan?.url_image}
             alt={`Guru Les Privat Profesional di ${formattedKelurahanName} untuk TK, SD, SMP, SMA, dan Mahasiswa. Belajar Lebih Mudah dengan Guru Terbaik dari Alfa Privat.`}
-            className="model-jumbotron-kota"
+            className="model-jumbotron-kelurahan"
           />
         </div>
         <div className="bar-jumbotron-kota"></div>
@@ -229,6 +235,7 @@ const HalamanKel = () => {
           <Tutor />
           <SuccessStory />
           <Testimoni />
+          <TestimoniOrtuSiswa />
           <Gallery />
           <AlurPendaftaran />
           <Faq />

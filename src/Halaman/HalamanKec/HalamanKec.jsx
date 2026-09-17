@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useParams } from "react-router-dom";
-
+import "./HalamanKec.css";
 // ✅ Above the fold — import biasa
 import FloatWa from "../../Components/FloatWa/FloatWa";
 import Navbar from "../../Components/Navbar/Navbar";
@@ -44,6 +44,7 @@ const Promo = lazy(() => import("../../Components/Promo/Promo"));
 const CtaBottom = lazy(() => import("../../Components/CtaBottom/CtaBottom"));
 const NewFooter = lazy(() => import("../../Components/NewFooter/NewFooter"));
 
+import TestimoniOrtuSiswa from "../../Components/TestimoniOrtuSiswa/TestimoniOrtuSiswa";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import formatSlugToTitle from "../../lib/FormatSliceSlug";
 import { useAppSelector } from "../../lib/hooks";
@@ -195,23 +196,26 @@ const HalamanKec = () => {
       {/* Above the fold */}
       <Navbar />
       <main>
-        <div className="container-jumbotron-kota">
-          <div className="text-jumbotron-kota">
-            <h1 className="title-jumbotron-kota">
+        <div className="container-jumbotron-kecamatan">
+          <div className="text-jumbotron-kecamatan">
+            <h1 className="title-jumbotron-kecamatan">
               {dataChildJumbotronKecamatan?.title}
             </h1>
-            <p className="desk-jumbotron-kota">
+
+            <p className="desk-jumbotron-kecamatan">
               {dataChildJumbotronKecamatan?.description}
             </p>
-            <a href={finalUrl} className="btn-jumbotron">
+
+            <a href={finalUrl} className="btn-jumbotron-kecamatan">
               {dataJumbotronKecamatan?.button_text}
             </a>
           </div>
+
           <img
             loading="eager"
             src={dataJumbotronKecamatan?.url_image}
             alt={`Guru Les Privat Profesional di ${formattedKecamatanName} untuk TK, SD, SMP, SMA, dan Mahasiswa. Belajar Lebih Mudah dengan Guru Terbaik dari Alfa Privat.`}
-            className="model-jumbotron-kota"
+            className="model-jumbotron-kecamatan"
           />
         </div>
         <div className="bar-jumbotron-kota"></div>
@@ -233,6 +237,7 @@ const HalamanKec = () => {
           <Tutor />
           <SuccessStory />
           <Testimoni />
+          <TestimoniOrtuSiswa />
           <Gallery />
           <AlurPendaftaran />
           <Faq />

@@ -44,6 +44,7 @@ const Promo = lazy(() => import("../../Components/Promo/Promo"));
 const CtaBottom = lazy(() => import("../../Components/CtaBottom/CtaBottom"));
 const NewFooter = lazy(() => import("../../Components/NewFooter/NewFooter"));
 
+import TestimoniOrtuSiswa from "../../Components/TestimoniOrtuSiswa/TestimoniOrtuSiswa";
 import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import formatSlugToTitle from "../../lib/FormatSliceSlug";
 import { useAppSelector } from "../../lib/hooks";
@@ -227,6 +228,7 @@ const HalamanKota = () => {
         <Tutor />
         <SuccessStory />
         <Testimoni />
+        <TestimoniOrtuSiswa />
         <Gallery />
         <AlurPendaftaran />
         <Faq />

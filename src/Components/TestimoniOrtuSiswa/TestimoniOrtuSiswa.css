@@ -1,0 +1,525 @@
+/* =========================================================
+   TESTIMONI SECTION
+========================================================= */
+
+.testimoni-section {
+  background-color: #ffffff;
+  padding: 70px 10%;
+  font-family: "Poppins", sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.testimoni-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.testimoni-header {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.testimoni-title {
+  margin: 0;
+
+  color: #333333;
+
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+
+  text-transform: uppercase;
+}
+
+.testimoni-subtitle {
+  margin: 12px auto 0;
+
+  color: #667085;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.testimoni-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.testimoni-card {
+  width: 100%;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  border: 0;
+  border-radius: 20px;
+
+  background-color: #f8fafc;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 30px -20px rgba(15, 23, 42, 0.35);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.testimoni-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 20px 40px -22px rgba(4, 85, 192, 0.38);
+}
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.testimoni-image-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 5;
+
+  overflow: hidden;
+
+  background-color: #eef2f7;
+}
+
+.testimoni-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transition: transform 0.5s ease;
+}
+
+.testimoni-card:hover .testimoni-image {
+  transform: scale(1.03);
+}
+
+/* =========================================================
+   IMAGE HOVER OVERLAY
+========================================================= */
+
+.testimoni-overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: rgba(0, 0, 0, 0);
+
+  transition: background-color 0.3s ease;
+}
+
+.testimoni-card:hover .testimoni-overlay {
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.testimoni-zoom {
+  display: flex;
+
+  width: 44px;
+  height: 44px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  border-radius: 50%;
+
+  background-color: rgba(255, 255, 255, 0.15);
+
+  color: #ffffff;
+
+  opacity: 0;
+
+  transform: translateY(8px);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.testimoni-card:hover .testimoni-zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.testimoni-info {
+  padding: 14px 16px 16px;
+
+  border-top: 1px solid #e5e7eb;
+
+  background-color: #ffffff;
+}
+
+.testimoni-student-name {
+  margin: 0;
+
+  overflow: hidden;
+
+  color: #1e293b;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.testimoni-meta {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-top: 7px;
+}
+
+.testimoni-parent-name {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.testimoni-grade {
+  flex-shrink: 0;
+
+  padding: 5px 10px;
+
+  border-radius: 100px;
+
+  background-color: #eff6ff;
+
+  color: #0455c0;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   LIGHTBOX
+========================================================= */
+
+.testimoni-lightbox {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background-color: rgba(0, 0, 0, 0.82);
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  animation: testimoniFadeIn 0.2s ease;
+}
+
+@keyframes testimoniFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   LIGHTBOX IMAGE
+========================================================= */
+
+.testimoni-lightbox-content {
+  display: flex;
+
+  width: 100%;
+  max-width: 800px;
+
+  max-height: 92vh;
+
+  align-items: center;
+  justify-content: center;
+}
+
+.testimoni-lightbox-image {
+  display: block;
+
+  max-width: 100%;
+  max-height: 90vh;
+
+  object-fit: contain;
+
+  border-radius: 10px;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   LIGHTBOX CLOSE
+========================================================= */
+
+.testimoni-lightbox-close {
+  position: fixed;
+
+  top: 24px;
+  right: 24px;
+
+  z-index: 10000;
+
+  display: flex;
+
+  width: 44px;
+  height: 44px;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  border-radius: 50%;
+
+  background-color: rgba(255, 255, 255, 0.12);
+
+  color: #ffffff;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.testimoni-lightbox-close:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media only screen and (max-width: 1024px) {
+  .testimoni-section {
+    padding: 60px 6%;
+  }
+
+  .testimoni-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media only screen and (min-width: 320px) and (max-width: 896px) {
+  .testimoni-section {
+    padding: 50px 3%;
+  }
+
+  .testimoni-header {
+    margin-bottom: 28px;
+  }
+
+  .testimoni-title {
+    font-size: 20px;
+
+    line-height: 1.35;
+  }
+
+  .testimoni-subtitle {
+    margin-top: 8px;
+
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .testimoni-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .testimoni-card {
+    border-radius: 14px;
+  }
+
+  .testimoni-image-wrapper {
+    aspect-ratio: 4 / 5;
+  }
+
+  .testimoni-info {
+    padding: 10px;
+  }
+
+  .testimoni-student-name {
+    font-size: 12px;
+  }
+
+  .testimoni-parent-name {
+    font-size: 10px;
+  }
+
+  .testimoni-grade {
+    padding: 4px 7px;
+
+    font-size: 9px;
+  }
+
+  .testimoni-meta {
+    gap: 6px;
+  }
+
+  .testimoni-zoom {
+    width: 38px;
+    height: 38px;
+  }
+
+  .testimoni-lightbox {
+    padding: 12px;
+  }
+
+  .testimoni-lightbox-close {
+    top: 14px;
+    right: 14px;
+
+    width: 40px;
+    height: 40px;
+  }
+
+  .testimoni-lightbox-image {
+    max-height: 88vh;
+
+    border-radius: 6px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media only screen and (max-width: 480px) {
+  .testimoni-grid {
+    gap: 10px;
+  }
+
+  .testimoni-info {
+    padding: 9px;
+  }
+
+  .testimoni-student-name {
+    font-size: 11px;
+  }
+
+  .testimoni-parent-name {
+    max-width: 75px;
+  }
+}
+
+/* =========================================================
+   OPTIONAL DARK MODE
+   Jika project Anda menggunakan class .dark pada <html>
+========================================================= */
+
+.dark .testimoni-section {
+  background-color: #0f172a;
+}
+
+.dark .testimoni-title {
+  color: #f1f5f9;
+}
+
+.dark .testimoni-subtitle {
+  color: #94a3b8;
+}
+
+.dark .testimoni-card {
+  background-color: #1e293b;
+
+  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.7);
+}
+
+.dark .testimoni-image-wrapper {
+  background-color: #334155;
+}
+
+.dark .testimoni-info {
+  border-top-color: rgba(255, 255, 255, 0.08);
+
+  background-color: #1e293b;
+}
+
+.dark .testimoni-student-name {
+  color: #f1f5f9;
+}
+
+.dark .testimoni-parent-name {
+  color: #94a3b8;
+}
+
+.dark .testimoni-grade {
+  background-color: rgba(59, 130, 246, 0.12);
+
+  color: #93c5fd;
+}

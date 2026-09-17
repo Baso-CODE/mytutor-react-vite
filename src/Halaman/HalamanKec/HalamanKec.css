@@ -1,0 +1,84 @@
+.container-jumbotron-kecamatan {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 10%;
+  min-height: 90vh;
+  padding-right: 0;
+  padding-top: 5%;
+  padding-bottom: 0;
+  background-color: #050c9c;
+  color: white;
+  background-image: url("../../assets/jumbotron/bg_jumbotron-scaled-alfa.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center bottom;
+}
+
+.model-jumbotron-kecamatan {
+  width: 170%;
+}
+
+.desk-jumbotron-kecamatan {
+  color: #2d2626;
+}
+
+.title-jumbotron-kecamatan {
+  line-height: 40px;
+  font-size: 1.9rem;
+  color: #0455c0;
+}
+
+.bar-jumbotron-kecamatan {
+  height: 10vh;
+}
+
+.btn-jumbotron-kecamatan {
+  background-color: #00b33c;
+  color: white;
+  padding: 10px;
+  font-weight: 500;
+  text-decoration: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  border-radius: 100px;
+  border: 2px solid white;
+}
+
+@media only screen and (min-width: 320px) and (max-width: 896px) {
+  .container-jumbotron-kecamatan {
+    flex-wrap: wrap;
+    padding-bottom: 0;
+    padding-left: 3%;
+    padding-right: 3%;
+    padding-top: 15%;
+    color: black;
+  }
+
+  .model-jumbotron-kecamatan {
+    width: 106%;
+  }
+
+  .title-jumbotron-kecamatan {
+    font-size: 20px;
+    line-height: 30px;
+    margin-top: 20px;
+  }
+
+  .desk-jumbotron-kecamatan {
+    font-size: 13px;
+    text-align: justify;
+  }
+
+  .btn-jumbotron-kecamatan {
+    width: 50%;
+    font-size: 13px;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+  }
+}
