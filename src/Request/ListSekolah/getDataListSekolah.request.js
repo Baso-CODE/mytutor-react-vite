@@ -1,20 +1,9 @@
 import { baseUrl } from "../../Dashboard/utils/config";
+import { fetchWithCache } from "../../utils/apiCache";
 
 export async function getDataListSekolah() {
-  try {
-    const response = await fetch(`${baseUrl}/list-scools/all`, {
-      method: "GET",
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Gagal mengambil data list Sekolah");
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching list Sekolah", error);
-    throw error;
-  }
+  return fetchWithCache(`${baseUrl}/list-scools/all`, {
+    cacheKey: "list_sekolah_all",
+    ttl: 7 * 24 * 60 * 60 * 1000,
+  });
 }

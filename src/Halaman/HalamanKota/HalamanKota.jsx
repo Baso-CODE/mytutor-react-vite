@@ -209,7 +209,7 @@ const HalamanKota = () => {
           className="model-jumbotron-kota"
         />
       </div>
-      <div className="bar-jumbotron-kota"></div>
+      {/* <div className="bar-jumbotron-kota"></div> */}
       <Statistik />
       <FloatWa />
 

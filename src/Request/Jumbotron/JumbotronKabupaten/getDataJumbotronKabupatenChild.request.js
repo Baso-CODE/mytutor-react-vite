@@ -1,23 +1,18 @@
 import { baseUrl } from "../../../Dashboard/utils/config";
+import { fetchWithCache } from "../../../utils/apiCache";
 
 export async function getDataJumbotronKabupatenChild(slug) {
-  try {
-    const response = await fetch(
-      `${baseUrl}/jumbotrons-kabupaten/childs/${slug}`,
-      {
-        method: "GET",
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Gagal mengambil data kabupaten child");
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching kabupaten child", error);
-    throw error;
+  if (!slug) {
+    throw new Error("Slug kabupaten wajib diisi");
   }
+
+  const encodedSlug = encodeURIComponent(slug);
+
+  return fetchWithCache(
+    `${baseUrl}/jumbotrons-kabupaten/childs/${encodedSlug}`,
+    {
+      cacheKey: `jumbotron_kabupaten_child_${encodedSlug}`,
+      ttl: 7 * 24 * 60 * 60 * 1000,
+    },
+  );
 }

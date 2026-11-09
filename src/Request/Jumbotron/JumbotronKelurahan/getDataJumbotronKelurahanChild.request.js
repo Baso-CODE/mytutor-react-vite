@@ -1,23 +1,18 @@
 import { baseUrl } from "../../../Dashboard/utils/config";
+import { fetchWithCache } from "../../../utils/apiCache";
 
 export async function getDataJumbotronKelurahanChild(slug) {
-  try {
-    const response = await fetch(
-      `${baseUrl}/jumbotrons-kelurahan/childs/${slug}`,
-      {
-        method: "GET",
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Gagal mengambil data kelurahan child");
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching kelurahan child", error);
-    throw error;
+  if (!slug) {
+    throw new Error("Slug kelurahan wajib diisi");
   }
+
+  const encodedSlug = encodeURIComponent(slug);
+
+  return fetchWithCache(
+    `${baseUrl}/jumbotrons-kelurahan/childs/${encodedSlug}`,
+    {
+      cacheKey: `jumbotron_kelurahan_child_${encodedSlug}`,
+      ttl: 7 * 24 * 60 * 60 * 1000,
+    },
+  );
 }

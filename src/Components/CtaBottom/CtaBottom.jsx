@@ -1,50 +1,79 @@
-import React, { useEffect, useState } from "react";
-import { getDataFooterCTA } from "../../Request/FooterCTA/getDataFooterCTA.request";
-import { getDataListCTAFooter } from "../../Request/FooterCTA/getDataListFooterCTA.request";
+import { ArrowUpRight, Headphones, MessageCircle } from "lucide-react";
+
+import { ctaBottomListDummy } from "../../data/ctaBottomListDummy";
+
 import "./CtaBottom.css";
 
+// Static CTA Data
+const ctaBottomData = {
+  title: "Konsultasikan Program Belajarmu Sekarang!",
+  description:
+    "Dapatkan informasi lengkap mengenai program les privat, pilihan tutor, dan sistem pembelajaran bersama tim konsultan Alfa Privat.",
+};
+
 const CtaBottom = () => {
-  const [dataCTABottom, setDataCTABottom] = useState(null);
-  const [dataListCTABottom, setDataListCTABottom] = useState([]);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const result = await getDataFooterCTA();
-        setDataCTABottom(result.data[0]);
-
-        const result2 = await getDataListCTAFooter();
-        setDataListCTABottom(result2.data);
-      } catch (error) {
-        console.error("❌ Gagal fetch data:", error);
-      }
-    };
-    fetchData();
-  }, []);
-
-  // if (!dataCTABottom || !dataListCTABottom) {
-  //   return <Loading />;
-  // }
   return (
-    <React.Fragment>
-      <div className="supercontainer-cta-bottom">
-        <h2 className="title-cta-bottom">{dataCTABottom?.title}</h2>
-        <p className="desk-cta-bottom">{dataCTABottom?.description}</p>
+    <section className="supercontainer-cta-bottom">
+      <div className="cta-bottom-inner">
+        {/* HEADER */}
+        <div className="cta-bottom-header">
+          <div className="cta-bottom-badge">
+            <Headphones size={15} />
+            <span>LAYANAN KONSULTASI ALFA PRIVAT</span>
+          </div>
+
+          <h2 className="title-cta-bottom">{ctaBottomData.title}</h2>
+
+          <p className="desk-cta-bottom">{ctaBottomData.description}</p>
+        </div>
+
+        {/* CONTACT CARDS */}
         <div className="container-cta-bottom">
-          {dataListCTABottom?.map((list, index) => (
-            <div className="box-cta-bottom" key={index}>
-              <h3 className="nama-cs">
-                {list?.phoneNumber} <br /> {list?.adminName}
-              </h3>
-              <a className="btn-cta-bottom" href={list?.linkCTA}>
-                <span class="material-symbols-outlined">call</span> Chat Us Now
-                !
+          {ctaBottomListDummy.map((list) => (
+            <div className="box-cta-bottom" key={list.id}>
+              {/* Glass Highlight */}
+              <div className="cta-bottom-glass-highlight" />
+
+              {/* Icon */}
+              <div className="cta-bottom-icon">
+                <MessageCircle size={25} strokeWidth={1.8} />
+              </div>
+
+              {/* Contact Information */}
+              <div className="cta-bottom-contact-info">
+                <span className="cta-bottom-contact-label">
+                  Konsultan Program
+                </span>
+
+                <h3 className="nama-cs">{list.adminName}</h3>
+
+                <p className="cta-bottom-phone">{list.phoneNumber}</p>
+              </div>
+
+              {/* WhatsApp CTA */}
+              <a
+                className="btn-cta-bottom"
+                href={list.linkCTA}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Konsultasi WhatsApp dengan ${list.adminName}`}>
+                <MessageCircle size={17} />
+
+                <span>Chat WhatsApp</span>
+
+                <ArrowUpRight size={16} />
               </a>
             </div>
           ))}
         </div>
+
+        {/* FOOTER NOTE */}
+        <p className="cta-bottom-note">
+          Pilih salah satu konsultan untuk mendapatkan informasi program belajar
+          yang sesuai kebutuhanmu.
+        </p>
       </div>
-    </React.Fragment>
+    </section>
   );
 };
 

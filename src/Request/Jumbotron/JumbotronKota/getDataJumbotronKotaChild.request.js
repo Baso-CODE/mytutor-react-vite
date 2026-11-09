@@ -1,20 +1,15 @@
 import { baseUrl } from "../../../Dashboard/utils/config";
+import { fetchWithCache } from "../../../utils/apiCache";
 
 export async function getDataJumbotronKotaChild(slug) {
-  try {
-    const response = await fetch(`${baseUrl}/jumbotrons-kota/childs/${slug}`, {
-      method: "GET",
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Gagal mengambil data kota child");
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching kota child", error);
-    throw error;
+  if (!slug) {
+    throw new Error("Slug kota child wajib diisi");
   }
+
+  const encodedSlug = encodeURIComponent(slug);
+
+  return fetchWithCache(`${baseUrl}/jumbotrons-kota/childs/${encodedSlug}`, {
+    cacheKey: `jumbotron_kota_child_${encodedSlug}`,
+    ttl: 7 * 24 * 60 * 60 * 1000,
+  });
 }

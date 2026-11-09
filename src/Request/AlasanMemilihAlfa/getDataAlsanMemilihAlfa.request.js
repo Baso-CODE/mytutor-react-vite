@@ -1,22 +1,9 @@
 import { baseUrl } from "../../Dashboard/utils/config";
+import { fetchWithCache } from "../../utils/apiCache";
 
 export async function getDataAlasanMemilihAlfa() {
-  try {
-    const response = await fetch(`${baseUrl}/alasan-memilih-alfas/all`, {
-      method: "GET",
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        result.message || "Gagal mengambil data AlasanMemilihALfa"
-      );
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching AlasanMemilihALfa", error);
-    throw error;
-  }
+  return fetchWithCache(`${baseUrl}/alasan-memilih-alfas/all`, {
+    cacheKey: "alasan_memilih_alfa_all",
+    ttl: 7 * 24 * 60 * 60 * 1000,
+  });
 }

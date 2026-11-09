@@ -1,20 +1,9 @@
 import { baseUrl } from "../../Dashboard/utils/config";
+import { fetchWithCache } from "../../utils/apiCache";
 
 export async function getDataAboutUs() {
-  try {
-    const response = await fetch(`${baseUrl}/about-us-alfas/all`, {
-      method: "GET",
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Gagal mengambil data About Us.");
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching About Us:", error);
-    throw error;
-  }
+  return fetchWithCache(`${baseUrl}/about-us-alfas/all`, {
+    cacheKey: "about_us_alfa_all",
+    ttl: 7 * 24 * 60 * 60 * 1000,
+  });
 }

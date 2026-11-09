@@ -1,23 +1,9 @@
 import { baseUrl } from "../../Dashboard/utils/config";
+import { fetchWithCache } from "../../utils/apiCache";
 
 export async function getDataKeunggulan() {
-  try {
-    const response = await fetch(
-      `${baseUrl}/keunggulans/parent-keunggulan/all`,
-      {
-        method: "GET",
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Gagal mengambil data Keunggulan");
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching Keunggulan", error);
-    throw error;
-  }
+  return fetchWithCache(`${baseUrl}/keunggulans/parent-keunggulan/all`, {
+    cacheKey: "keunggulan_parent_all",
+    ttl: 7 * 24 * 60 * 60 * 1000,
+  });
 }

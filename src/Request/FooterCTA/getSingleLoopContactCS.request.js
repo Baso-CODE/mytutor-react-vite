@@ -1,23 +1,27 @@
-import { baseUrl } from "../../Dashboard/utils/config";
+import { ctaBottomListDummy } from "../../data/ctaBottomListDummy";
+
+let currentContactIndex = 0;
 
 export async function getDataSingleLoopContactCS() {
   try {
-    const response = await fetch(
-      `${baseUrl}/cta-bottoms/lists/loop-contact-cs`,
-      {
-        method: "GET",
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "Gagal mengambil data loop cta");
+    if (!ctaBottomListDummy.length) {
+      throw new Error("Data contact CS tidak tersedia");
     }
 
-    return result;
+    // Ambil CS berdasarkan index
+    const selectedContact = ctaBottomListDummy[currentContactIndex];
+
+    // Update index untuk pemanggilan berikutnya
+    currentContactIndex = (currentContactIndex + 1) % ctaBottomListDummy.length;
+
+    // Return dengan format yang sama seperti API sebelumnya
+    return {
+      success: true,
+      message: "Berhasil mengambil data contact CS",
+      data: selectedContact,
+    };
   } catch (error) {
-    console.error("❌ Error fetching loop cta", error);
+    console.error("❌ Error mendapatkan contact CS:", error);
     throw error;
   }
 }

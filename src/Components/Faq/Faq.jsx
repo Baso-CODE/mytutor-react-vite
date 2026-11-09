@@ -1,6 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+
 import { getDataFaq } from "../../Request/Faq/getDataFaq.request";
 import { getDataListFaq } from "../../Request/Faq/getDataListFaq.request";
+
 import "./Faq.css";
 
 const Faq = () => {
@@ -9,50 +12,99 @@ const Faq = () => {
   const [activeIndex, setActiveIndex] = useState(null);
 
   useEffect(() => {
+    let isMounted = true;
+
     const fetchData = async () => {
       try {
-        const result = await getDataFaq();
-        setDataFaq(result.data[0]);
+        const [result, result2] = await Promise.all([
+          getDataFaq(),
+          getDataListFaq(),
+        ]);
 
-        const result2 = await getDataListFaq();
-        setFaqList(result2.data);
+        if (!isMounted) return;
+
+        setDataFaq(result?.data?.[0] || null);
+        setFaqList(Array.isArray(result2?.data) ? result2.data : []);
       } catch (error) {
-        console.error("❌ Gagal fetch data:", error);
+        console.error("❌ Gagal mengambil data FAQ:", error);
       }
     };
+
     fetchData();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  // if (!faqData || !faqList.length) {
-  //   return <Loading />;
-  // }
-
   const toggleAccordion = (index) => {
-    setActiveIndex(activeIndex === index ? null : index);
+    setActiveIndex((prev) => (prev === index ? null : index));
   };
 
   return (
-    <div id="faq" className="faq-container">
-      <h2 className="super-title-faq">{faqData?.title}</h2>
-      <p className="child-super-title-faq">{faqData?.description}</p>
+    <section id="faq" className="faq-container">
+      <div className="faq-inner">
+        {/* HEADER */}
+        <div className="faq-heading-wrapper">
+          <span className="faq-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
 
-      {faqList?.map((list, index) => (
-        <div className="accordion-item" key={index}>
-          <div
-            className="accordion-header"
-            onClick={() => toggleAccordion(index)}>
-            <h3 className="title-faq">{list?.question}</h3>
-            <span className="accordion-icon">
-              {activeIndex === index ? "-" : "+"}
-            </span>
-          </div>
-          <div
-            className={`accordion-body ${activeIndex === index ? "open" : ""}`}>
-            <p className="jawaban-faq">{list?.answer}</p>
-          </div>
+          <h2 className="super-title-faq">
+            {faqData?.title || "Pertanyaan yang Sering Diajukan"}
+          </h2>
+
+          <p className="child-super-title-faq">
+            {faqData?.description ||
+              "Temukan jawaban seputar program dan layanan belajar Alfa Privat."}
+          </p>
         </div>
-      ))}
-    </div>
+
+        {/* ACCORDION */}
+        <div className="faq-accordion-list">
+          {faqList.map((item, index) => {
+            const isOpen = activeIndex === index;
+            const panelId = `faq-panel-${index}`;
+            const triggerId = `faq-trigger-${index}`;
+
+            return (
+              <div
+                key={item.id || index}
+                className={`accordion-item ${isOpen ? "is-open" : ""}`}>
+                <button
+                  type="button"
+                  id={triggerId}
+                  className="accordion-header"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  onClick={() => toggleAccordion(index)}>
+                  <h3 className="title-faq">{item.question}</h3>
+
+                  <span className="accordion-icon">
+                    {isOpen ? (
+                      <Minus size={18} strokeWidth={1.8} />
+                    ) : (
+                      <Plus size={18} strokeWidth={1.8} />
+                    )}
+                  </span>
+                </button>
+
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  className={`accordion-body ${isOpen ? "open" : ""}`}
+                  inert={!isOpen}>
+                  <div className="accordion-body-inner">
+                    <div className="accordion-divider" />
+
+                    <p className="jawaban-faq">{item.answer}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 

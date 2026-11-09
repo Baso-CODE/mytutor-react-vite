@@ -1,22 +1,9 @@
 import { baseUrl } from "../../../Dashboard/utils/config";
+import { fetchWithCache } from "../../../utils/apiCache";
 
 export async function getDataJumbotronKabupaten() {
-  try {
-    const response = await fetch(`${baseUrl}/jumbotrons-kabupaten/no-childs`, {
-      method: "GET",
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        result.message || "Gagal mengambil data Jumbotron kabupaten"
-      );
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching Jumbotron kabupaten", error);
-    throw error;
-  }
+  return fetchWithCache(`${baseUrl}/jumbotrons-kabupaten/no-childs`, {
+    cacheKey: "jumbotron_kabupaten_no_childs",
+    ttl: 7 * 24 * 60 * 60 * 1000,
+  });
 }

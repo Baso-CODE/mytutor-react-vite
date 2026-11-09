@@ -1,22 +1,9 @@
 import { baseUrl } from "../../Dashboard/utils/config";
+import { fetchWithCache } from "../../utils/apiCache";
 
 export async function getDataListAlurPendaftaran() {
-  try {
-    const response = await fetch(`${baseUrl}/alur-pendaftarans/lists/all`, {
-      method: "GET",
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        result.message || "Gagal mengambil data list alur Pendaftaran"
-      );
-    }
-
-    return result;
-  } catch (error) {
-    console.error("❌ Error fetching list alur Pendaftaran", error);
-    throw error;
-  }
+  return fetchWithCache(`${baseUrl}/alur-pendaftarans/lists/all`, {
+    cacheKey: "alur_pendaftaran_lists_all",
+    ttl: 7 * 24 * 60 * 60 * 1000,
+  });
 }
