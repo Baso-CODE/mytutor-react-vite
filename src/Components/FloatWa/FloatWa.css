@@ -1,209 +1,828 @@
-/* Kontainer utama tombol dan modal */
-.whatsapp-container {
+/* ==========================================
+   MY TUTOR - FLOATING WHATSAPP
+   LIQUID GLASS DESIGN
+========================================== */
+
+.mytutor-wa-root {
   position: fixed;
+  right: 20px;
   bottom: 20px;
-  right: 20px;
-  z-index: 9999;
+  z-index: 1100;
+
+  font-family: "Poppins", sans-serif;
+
+  box-sizing: border-box;
 }
 
-/* Posisi relatif untuk tombol dan modal agar mengikuti satu sama lain */
-.whatsapp-float {
+.mytutor-wa-root *,
+.mytutor-wa-root *::before,
+.mytutor-wa-root *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   FLOATING TRIGGER ROW
+========================================== */
+
+.mytutor-wa-trigger-row {
   position: relative;
-}
 
-/* Gaya tombol WhatsApp */
-.whatsapp-btn {
-  background-color: #00b33c;
-  border: none;
-  border-radius: 50%;
-  padding: 10px;
-  cursor: pointer;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  position: relative; /* Posisi relatif untuk badge */
-}
-
-/* Gambar icon WhatsApp */
-.icon-wa {
-  width: 40px;
-  height: 35px;
-  color: white;
-}
-
-/* Badge di atas tombol WhatsApp */
-.whatsapp-badge {
-  position: absolute;
-  top: -5px;
-  right: -5px;
-  background-color: red;
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Modal yang akan muncul di atas tombol */
-.modal {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  bottom: 70px; /* Jarak modal di atas tombol */
-  right: 0;
-  z-index: 1000; /* Agar modal muncul di atas tombol */
-  width: 350px;
-  background-color: rgba(0, 0, 0, 0.5);
-  border-radius: 5px;
-  opacity: 0; /* Mulai dengan opacity 0 */
-  transform: translateY(20px); /* Mulai lebih rendah */
-  animation: fadeUp 0.5s forwards; /* Animasi saat modal muncul */
-}
-
-/* Animasi untuk modal muncul dari bawah (fade-up) */
-@keyframes fadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Animasi untuk modal ditutup (fade-down) */
-@keyframes fadeDown {
-  0% {
-    opacity: 1;
-    transform: translateY(0); /* Posisi normal */
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(20px); /* Posisi lebih rendah */
-  }
-}
-
-/* Jika modal dalam proses penutupan */
-.modal.fade-down {
-  animation: fadeDown 0.5s forwards;
-}
-
-/* Konten modal */
-.modal-content {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 5px;
-  width: 100%;
-  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-}
-
-/* Tombol untuk menutup modal */
-.close {
-  color: #aaaaaa;
-  font-size: 25px;
-  font-weight: bold;
-  position: absolute;
-  top: 10px;
-  right: 20px;
-  cursor: pointer;
-}
-
-.close:hover,
-.close:focus {
-  color: black;
-}
-
-.text-pilih-cs {
-  color: white;
-  font-size: 26px;
-}
-
-/* Daftar customer service */
-.service-list {
-  list-style: none;
-  text-decoration: none;
-  padding: 0;
-}
-a {
-  text-decoration: none;
-}
-
-.service-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 10px 0;
-  padding: 6px;
-  background-color: #e6e6e693;
-  border-radius: 3px;
-  border-left: 2px solid #00b33c;
-}
+  justify-content: flex-end;
 
-/* Tautan untuk customer service */
-.service-link {
-  text-decoration: none;
-  color: rgb(54, 54, 54);
-  font-weight: 500;
-  font-size: 15px;
-}
-
-.service-link:hover {
-  color: #128c7e;
-}
-
-.text-cs-edm {
-  font-size: 10px;
-  font-weight: 500;
-  color: #838383;
-}
-
-.main-parent-float-wa {
-  display: flex;
-  align-items: center;
   gap: 10px;
 }
 
-.label-cta {
+/* ==========================================
+   FLOATING LABEL - GLASS
+========================================== */
+
+.mytutor-wa-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 13px;
+
+  border-radius: 100px;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  background: rgba(255, 255, 255, 0.5);
+
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+
+  box-shadow:
+    0 5px 18px rgba(20, 55, 110, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  color: #334155;
+
   font-size: 11px;
-  font-weight: 500;
-  background-color: #ddddddde;
-  padding: 5px;
-  border-radius: 5px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.img-float-wa {
-  width: 17%;
-}
+/* ==========================================
+   GREEN LIQUID GLASS BUTTON
+========================================== */
 
-.parent-title-modal {
+.mytutor-wa-trigger {
+  position: relative;
+  isolation: isolate;
+
   display: flex;
   align-items: center;
-  margin-top: -26px;
+  justify-content: center;
+
+  width: 62px;
+  height: 62px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.58);
+
+  background: linear-gradient(
+    145deg,
+    rgba(45, 220, 113, 0.76),
+    rgba(0, 179, 60, 0.72) 48%,
+    rgba(0, 130, 54, 0.78)
+  );
+
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+
+  box-shadow:
+    0 9px 26px rgba(0, 135, 58, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -2px 5px rgba(0, 85, 38, 0.2);
+
+  color: white;
+
+  padding: 0;
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 350ms cubic-bezier(0.2, 1.3, 0.35, 1),
+    box-shadow 300ms ease,
+    background 300ms ease;
 }
 
-/* Posisi untuk container gambar diskon */
-.parent-diskon {
+.mytutor-wa-trigger:hover {
+  transform: translateY(-3px) scale(1.035);
+
+  box-shadow:
+    0 13px 32px rgba(0, 135, 58, 0.33),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -2px 5px rgba(0, 85, 38, 0.2);
+}
+
+.mytutor-wa-trigger:active {
+  transform: scale(0.94);
+}
+
+.mytutor-wa-trigger.is-active {
+  background: linear-gradient(
+    145deg,
+    rgba(39, 194, 107, 0.8),
+    rgba(0, 150, 65, 0.78)
+  );
+}
+
+.mytutor-wa-trigger:focus-visible,
+.mytutor-wa-close:focus-visible,
+.mytutor-wa-service-link:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 3px;
+}
+
+/* TOP SPECULAR REFLECTION */
+.mytutor-wa-trigger-highlight {
   position: absolute;
-  bottom: 100px; /* Menempatkan gambar di atas tombol WhatsApp */
+
+  top: 2px;
+  left: 16%;
+  right: 16%;
+
+  height: 40%;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* INNER REFRACTIVE EDGE */
+.mytutor-wa-trigger-refraction {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    inset 1px 1px 4px rgba(255, 255, 255, 0.35),
+    inset -2px -2px 5px rgba(0, 75, 35, 0.14);
+
+  pointer-events: none;
+}
+
+/* WHATSAPP ICON */
+.mytutor-wa-trigger-icon {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 350ms cubic-bezier(0.2, 1.3, 0.35, 1);
+}
+
+.mytutor-wa-trigger:hover .mytutor-wa-trigger-icon {
+  transform: scale(1.12);
+}
+
+.mytutor-wa-trigger-icon svg {
+  width: 30px;
+  height: 30px;
+
+  color: white;
+}
+
+/* ==========================================
+   PROMO DISCOUNT IMAGE
+========================================== */
+
+.mytutor-wa-promo {
+  position: absolute;
+
   right: 0;
-  z-index: 998; /* Agar gambar berada di atas tombol */
-  width: 100%; /* Atur ukuran gambar sesuai kebutuhan */
+  bottom: 88px;
+
+  display: block;
+
+  width: 180px;
+  max-width: 52vw;
+
+  text-decoration: none;
+
+  transition:
+    transform 300ms ease,
+    filter 300ms ease;
 }
 
-/* Gaya untuk gambar diskon */
-.img-diskon {
-  width: 100%; /* Sesuaikan dengan ukuran parent */
-  object-fit: contain; /* Agar gambar tidak pecah */
+.mytutor-wa-promo:hover {
+  transform: translateY(-4px);
 }
 
+.mytutor-wa-promo-image {
+  display: block;
 
-/* RESPONSIVE */
-@media only screen and (min-width: 320px) and (max-width: 896px) {
-  .modal {
-    width: 350px;
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 8px 16px rgba(20, 55, 110, 0.12));
+}
+
+/* ==========================================
+   LIQUID GLASS POPUP
+========================================== */
+
+.mytutor-wa-popup {
+  position: absolute;
+  isolation: isolate;
+
+  right: 0;
+  bottom: 79px;
+
+  width: 370px;
+  max-width: calc(100vw - 24px);
+
+  overflow: hidden;
+
+  border-radius: 26px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+
+  background: rgba(255, 255, 255, 0.68);
+
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+
+  box-shadow:
+    0 20px 55px rgba(15, 40, 85, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+
+  transform-origin: bottom right;
+
+  z-index: 5;
+
+  will-change: transform, opacity;
+}
+
+.mytutor-wa-popup.is-opening {
+  animation: mytutorGlassOpen 360ms cubic-bezier(0.2, 1.25, 0.35, 1) both;
+}
+
+.mytutor-wa-popup.is-closing {
+  animation: mytutorGlassClose 260ms ease-in both;
+}
+
+@keyframes mytutorGlassOpen {
+  from {
+    opacity: 0;
+
+    transform: translateY(18px) scale(0.88);
+
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+
+    filter: blur(0);
+  }
+}
+
+@keyframes mytutorGlassClose {
+  from {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+
+    transform: translateY(14px) scale(0.92);
+  }
+}
+
+/* ==========================================
+   GLASS REFLECTION LAYERS
+========================================== */
+
+.mytutor-wa-popup-reflection {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.06) 42%,
+    transparent 75%
+  );
+}
+
+.mytutor-wa-popup-glow {
+  position: absolute;
+
+  right: -75px;
+  top: -85px;
+
+  width: 210px;
+  height: 210px;
+
+  border-radius: 50%;
+
+  background: rgba(45, 190, 130, 0.12);
+
+  filter: blur(65px);
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   POPUP CONTENT
+========================================== */
+
+.mytutor-wa-popup-inner {
+  position: relative;
+  z-index: 1;
+
+  padding: 22px;
+}
+
+.mytutor-wa-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.mytutor-wa-popup-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.mytutor-wa-popup-heading h3 {
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mytutor-wa-popup-heading p {
+  margin: 7px 0 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   CLOSE BUTTON
+========================================== */
+
+.mytutor-wa-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  background: rgba(255, 255, 255, 0.45);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 8px rgba(15, 35, 75, 0.07);
+
+  color: #475569;
+
+  cursor: pointer;
+
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.mytutor-wa-close:hover {
+  background: rgba(255, 255, 255, 0.75);
+  transform: rotate(90deg);
+}
+
+.mytutor-wa-close svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ==========================================
+   DIVIDER
+========================================== */
+
+.mytutor-wa-divider {
+  height: 1px;
+
+  margin: 19px 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(100, 116, 139, 0.17),
+    transparent
+  );
+}
+
+/* ==========================================
+   SERVICE LIST
+========================================== */
+
+.mytutor-wa-service-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  max-height: min(330px, 45vh);
+  overflow-y: auto;
+
+  margin: 0;
+  padding: 2px;
+
+  list-style: none;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+}
+
+.mytutor-wa-service-item {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ==========================================
+   CUSTOMER SERVICE GLASS CARD
+========================================== */
+
+.mytutor-wa-service-link {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px;
+
+  overflow: hidden;
+
+  border-radius: 17px;
+
+  border: 1px solid rgba(255, 255, 255, 0.72);
+
+  background: rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+    0 3px 12px rgba(20, 55, 110, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  color: #334155;
+  text-decoration: none;
+
+  transition:
+    transform 280ms cubic-bezier(0.2, 1.15, 0.35, 1),
+    background 280ms ease,
+    border-color 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.mytutor-wa-service-link::before {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.25),
+    transparent 60%
+  );
+}
+
+.mytutor-wa-service-link:hover {
+  transform: translateY(-2px);
+
+  background: rgba(255, 255, 255, 0.65);
+
+  border-color: rgba(110, 231, 183, 0.5);
+
+  box-shadow:
+    0 8px 20px rgba(20, 95, 70, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.mytutor-wa-service-link:active {
+  transform: scale(0.985);
+}
+
+.mytutor-wa-service-link.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   GREEN GLASS ICON
+========================================== */
+
+.mytutor-wa-service-icon {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  border-radius: 15px;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  background: rgba(0, 179, 60, 0.13);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 3px 10px rgba(0, 130, 55, 0.07);
+
+  color: #009c48;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease;
+}
+
+.mytutor-wa-service-link:hover .mytutor-wa-service-icon {
+  transform: scale(1.06);
+  background: rgba(0, 179, 60, 0.19);
+}
+
+.mytutor-wa-service-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+/* ==========================================
+   SERVICE TEXT
+========================================== */
+
+.mytutor-wa-service-info {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 3px;
+}
+
+.mytutor-wa-service-name {
+  color: #1e293b;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+
+  overflow-wrap: anywhere;
+}
+
+.mytutor-wa-service-phone {
+  color: #475569;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  overflow-wrap: anywhere;
+}
+
+.mytutor-wa-service-role {
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.mytutor-wa-service-arrow {
+  position: relative;
+  z-index: 1;
+
+  margin-left: auto;
+
+  color: #059669;
+
+  font-size: 20px;
+  line-height: 1;
+
+  transition: transform 250ms ease;
+}
+
+.mytutor-wa-service-link:hover .mytutor-wa-service-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* ==========================================
+   EMPTY STATE / FALLBACK CTA
+========================================== */
+
+.mytutor-wa-empty {
+  padding: 10px 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+  text-align: center;
+}
+
+.mytutor-wa-fallback-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 12px;
+
+  border-radius: 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  background: rgba(0, 179, 60, 0.12);
+
+  color: #047857;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+.mytutor-wa-fallback-link svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+   ABOVE BOTTOM LIQUID GLASS NAVBAR
+========================================== */
+
+@media (max-width: 768px) {
+  .mytutor-wa-root {
+    right: 12px;
+
+    /* Jangan menimpa bottom navbar My Tutor */
+    bottom: calc(95px + env(safe-area-inset-bottom));
+  }
+
+  .mytutor-wa-trigger {
+    width: 53px;
+    height: 53px;
+  }
+
+  .mytutor-wa-trigger-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .mytutor-wa-label {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+  .mytutor-wa-popup {
+    width: min(350px, calc(100vw - 24px));
+    bottom: 68px;
+
+    border-radius: 23px;
+
+    /* Batasi tinggi agar popup tetap terlihat */
+    max-height: calc(100dvh - 185px - env(safe-area-inset-bottom));
+
+    overflow-y: auto;
+  }
+
+  .mytutor-wa-popup-inner {
+    padding: 18px;
+  }
+
+  .mytutor-wa-popup-heading h3 {
+    font-size: 17px;
+  }
+
+  .mytutor-wa-service-list {
+    max-height: min(280px, 35dvh);
+  }
+
+  .mytutor-wa-promo {
+    right: 0;
+    bottom: 72px;
+
+    width: 135px;
+  }
+
+  /* Saat popup terbuka, gambar promo berada di bawah popup */
+  .mytutor-wa-root:has(.mytutor-wa-popup) .mytutor-wa-promo {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .mytutor-wa-root {
+    right: 8px;
+  }
+
+  .mytutor-wa-popup {
+    width: calc(100vw - 16px);
+  }
+
+  .mytutor-wa-label {
+    font-size: 9px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mytutor-wa-popup.is-opening,
+  .mytutor-wa-popup.is-closing {
+    animation-duration: 0.01ms;
+  }
+
+  .mytutor-wa-trigger,
+  .mytutor-wa-trigger-icon,
+  .mytutor-wa-service-link,
+  .mytutor-wa-service-icon,
+  .mytutor-wa-service-arrow,
+  .mytutor-wa-close,
+  .mytutor-wa-promo {
+    transition-duration: 0.01ms;
   }
 }

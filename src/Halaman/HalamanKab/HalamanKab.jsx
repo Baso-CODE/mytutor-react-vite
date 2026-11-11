@@ -45,10 +45,9 @@ const Promo = lazy(() => import("../../Components/Promo/Promo"));
 const CtaBottom = lazy(() => import("../../Components/CtaBottom/CtaBottom"));
 const NewFooter = lazy(() => import("../../Components/NewFooter/NewFooter"));
 
+import RotatingCTA from "../../Components/RotatingCTA/RotatingCTA";
 import TestimoniOrtuSiswa from "../../Components/TestimoniOrtuSiswa/TestimoniOrtuSiswa";
-import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import formatSlugToTitle from "../../lib/FormatSliceSlug";
-import { useAppSelector } from "../../lib/hooks";
 import { getDataJumbotronKabupaten } from "../../Request/Jumbotron/JumbotronKabupaten/getDataJumbotronKabupaten.request";
 import { getDataJumbotronKabupatenChild } from "../../Request/Jumbotron/JumbotronKabupaten/getDataJumbotronKabupatenChild.request";
 
@@ -69,8 +68,6 @@ const HalamanKab = () => {
   const [dataJumbotronKabupaten, setDataJumbotronKabupaten] = useState(null);
   const [dataChildJumbotronKabupaten, setDataChildJumbotronKabupaten] =
     useState(null);
-  const contactData = useAppSelector(selectContactCsData);
-  const finalUrl = contactData?.linkCTA;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -209,9 +206,9 @@ const HalamanKab = () => {
               {dataChildJumbotronKabupaten?.description}
             </p>
 
-            <a href={finalUrl} className="btn-jumbotron-kabupaten">
-              {dataJumbotronKabupaten?.button_text}
-            </a>
+            <RotatingCTA className="btn-jumbotron-kabupaten">
+              {dataJumbotronKabupaten?.button_text || "Daftar Sekarang!"}
+            </RotatingCTA>
           </div>
 
           <img

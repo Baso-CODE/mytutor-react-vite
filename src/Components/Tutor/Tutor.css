@@ -1,145 +1,533 @@
-.container-tutor {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  padding-left: 10%;
-  padding-right: 10%;
-}
-.superparent-container {
-  padding-top: 5%;
-  padding-bottom: 5%;
-}
-.img-card-tutor {
-  width: 50%;
-  max-width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 100px;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-  margin-top: -60px;
-  margin-bottom: 15px;
-  flex-shrink: 0;
+/* ==========================================
+   MY TUTOR - MASTER TEACHER
+   LIQUID GLASS CARD
+========================================== */
 
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-}
-.card-tutor {
-  background-color: white;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-  padding: 20px;
-  padding-top: 80px;
-  border-radius: 15px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  height: 380px;
-  justify-content: space-between;
-}
-.parent-jurusan {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  align-items: center;
-  margin-top: auto;
-}
-.mapel-tutor {
-  margin-top: 0;
-  font-weight: 300;
-  color: rgb(77, 77, 77);
-  margin-bottom: 0;
-  font-size: 14px;
-}
-.jurusan-tutor {
-  border: 1px solid rgb(155, 155, 155);
-  padding: 7px;
+.mytutor-teacher-section {
+  position: relative;
   width: 100%;
-  border-radius: 5px;
-  background-color: white;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+
+  padding: 5% 0;
+
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
 }
-.univ-tutor {
-  background-color: #1d7eff;
-  color: white;
-  border: 1px solid transparent;
-  padding: 7px;
-  width: 100%;
-  border-radius: 5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+
+.mytutor-teacher-section *,
+.mytutor-teacher-section *::before,
+.mytutor-teacher-section *::after {
+  box-sizing: border-box;
 }
-.ratting-tutor {
-  line-height: 18px;
-  font-size: 15px;
-  color: rgb(77, 77, 77);
-  margin-top: 12px;
-  margin-bottom: 12px;
-  flex-shrink: 0;
-}
-.nama-tutor {
-  margin-top: 12px;
-  font-weight: 600;
-  flex-shrink: 0;
-  font-size: 15px;
-  line-height: 19px;
-  margin-bottom: 5px;
-}
-.swiper-wrapper {
-  padding-top: 5%;
-  padding-bottom: 5%;
-}
-.title-tutor {
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.mytutor-teacher-heading {
   text-align: center;
-  color: #333;
-}
-.child-title-tutor {
-  margin-top: 0;
-  text-align: center;
-  color: #444;
   margin-bottom: 30px;
 }
 
-.swiper-pagination-bullet {
-  background: #bbb;
-  opacity: 0.8;
+.mytutor-teacher-section .title-tutor {
+  margin: 0;
+
+  text-align: center;
+  color: #333333;
+
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
-.swiper-pagination-bullet-active {
-  background: #1d7eff;
+.mytutor-teacher-section .child-title-tutor {
+  margin: 4px 0 0;
+
+  text-align: center;
+
+  color: #555555;
+  font-size: clamp(13px, 1.3vw, 16px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.mytutor-teacher-section .container-tutor {
+  display: block;
+
+  width: 100%;
+  padding: 0 10%;
+
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SWIPER
+========================================== */
+
+.mytutor-teacher-swiper {
+  width: 100%;
+
+  /* Space untuk hover dan shadow */
+  padding: 16px 8px 52px !important;
+}
+
+.mytutor-teacher-swiper .swiper-wrapper {
+  display: flex;
+  align-items: stretch;
+
+  padding: 0;
+}
+
+.mytutor-teacher-swiper .swiper-slide {
+  display: flex;
+  height: auto;
+  min-width: 0;
+}
+
+/* ==========================================
+   LIQUID GLASS CARD
+========================================== */
+
+.mytutor-teacher-section .card-tutor {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+
+  padding: 28px 22px 22px;
+
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  border: 1px solid rgba(255, 255, 255, 0.72);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(240, 248, 255, 0.35) 52%,
+    rgba(220, 238, 255, 0.4)
+  );
+
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+
+  box-shadow:
+    0 10px 30px rgba(20, 55, 110, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.32);
+
+  text-align: center;
+
+  transition:
+    transform 350ms cubic-bezier(0.2, 1.15, 0.35, 1),
+    background 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.mytutor-teacher-section .card-tutor:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(255, 255, 255, 0.92);
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.76),
+    rgba(240, 248, 255, 0.46) 52%,
+    rgba(220, 238, 255, 0.48)
+  );
+
+  box-shadow:
+    0 16px 38px rgba(20, 65, 135, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.96);
+}
+
+/* ==========================================
+   GLASS SURFACE REFLECTION
+========================================== */
+
+.mytutor-teacher-card-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.mytutor-teacher-card-edge {
+  position: absolute;
+
+  top: 1px;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+}
+
+/* ==========================================
+   PHOTO GLASS FRAME
+========================================== */
+
+.mytutor-teacher-photo-frame {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 132px;
+  height: 132px;
+
+  flex: 0 0 132px;
+
+  margin-bottom: 18px;
+  padding: 6px;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.78);
+
+  background: rgba(255, 255, 255, 0.35);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 7px 22px rgba(20, 55, 110, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+  transition: transform 350ms cubic-bezier(0.2, 1.15, 0.35, 1);
+}
+
+.mytutor-teacher-section .card-tutor:hover .mytutor-teacher-photo-frame {
+  transform: translateY(-3px) scale(1.025);
+}
+
+.mytutor-teacher-section .img-card-tutor {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+
+  object-fit: cover;
+  border-radius: 50%;
+
+  box-shadow: none;
+}
+
+/* ==========================================
+   TUTOR NAME
+========================================== */
+
+.mytutor-teacher-section .nama-tutor {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+
+  margin: 0 0 8px;
+
+  color: #1e293b;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SUBJECTS / GRADES
+========================================== */
+
+.mytutor-teacher-section .mapel-tutor {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   RATING
+========================================== */
+
+.mytutor-teacher-section .ratting-tutor {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 3px;
+
+  margin: 16px 0;
+
+  line-height: 1.2;
+}
+
+.mytutor-teacher-rating-value {
+  color: #334155;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mytutor-teacher-rating-stars {
+  color: #e5a000;
+
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.mytutor-teacher-rating-label {
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ==========================================
+   EDUCATION GLASS PANELS
+========================================== */
+
+.mytutor-teacher-section .parent-jurusan {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  margin-top: auto;
+}
+
+/* SHARED GLASS STYLE */
+.mytutor-teacher-section .jurusan-tutor,
+.mytutor-teacher-section .univ-tutor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1 1 0;
+  min-width: 0;
+
+  min-height: 40px;
+
+  padding: 9px 10px;
+
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 3px 10px rgba(20, 55, 110, 0.05);
+}
+
+/* JURUSAN */
+.mytutor-teacher-section .jurusan-tutor {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+
+  background: rgba(255, 255, 255, 0.4);
+
+  color: #475569;
+}
+
+/* UNIVERSITAS */
+.mytutor-teacher-section .univ-tutor {
+  border: 1px solid rgba(80, 155, 255, 0.32);
+
+  background: rgba(29, 126, 255, 0.15);
+
+  color: #0455c0;
+}
+
+/* ==========================================
+   SWIPER PAGINATION
+========================================== */
+
+.mytutor-teacher-swiper .swiper-pagination {
+  bottom: 8px !important;
+}
+
+.mytutor-teacher-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+
+  background: rgba(100, 116, 139, 0.35);
+  opacity: 1;
+
+  transition:
+    width 300ms ease,
+    background 300ms ease,
+    border-radius 300ms ease;
+}
+
+.mytutor-teacher-swiper .swiper-pagination-bullet-active {
   width: 25px;
-  border-radius: 5px;
+
+  border-radius: 100px;
+
+  background: rgba(29, 126, 255, 0.85);
+
+  box-shadow: 0 2px 7px rgba(29, 126, 255, 0.22);
 }
 
-@media only screen and (min-width: 320px) and (max-width: 896px) {
-  .title-tutor {
-    font-size: 20px;
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.mytutor-teacher-empty {
+  width: 100%;
+
+  padding: 35px 20px;
+
+  text-align: center;
+
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .mytutor-teacher-section .container-tutor {
+    padding: 0 6%;
   }
-  .child-title-tutor {
+
+  .mytutor-teacher-section .card-tutor {
+    min-height: 410px;
+    padding: 25px 18px 20px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 639px) {
+  .mytutor-teacher-section {
+    padding: 50px 0;
+  }
+
+  .mytutor-teacher-heading {
+    margin-bottom: 20px;
+  }
+
+  .mytutor-teacher-section .title-tutor {
+    font-size: 21px;
+  }
+
+  .mytutor-teacher-section .child-title-tutor {
+    font-size: 14px;
+  }
+
+  .mytutor-teacher-section .container-tutor {
+    padding: 0 6%;
+  }
+
+  .mytutor-teacher-swiper {
+    padding: 12px 5px 48px !important;
+  }
+
+  .mytutor-teacher-section .card-tutor {
+    min-height: 390px;
+
+    padding: 24px 20px 20px;
+
+    border-radius: 20px;
+  }
+
+  .mytutor-teacher-photo-frame {
+    width: 118px;
+    height: 118px;
+    flex-basis: 118px;
+
+    margin-bottom: 15px;
+  }
+
+  .mytutor-teacher-section .nama-tutor {
     font-size: 15px;
   }
-  .container-tutor {
-    padding-left: 8%;
-    padding-right: 8%;
+
+  .mytutor-teacher-section .mapel-tutor {
+    font-size: 12px;
   }
-  .superparent-container {
-    margin-top: 10%;
-    margin-bottom: 10%;
+
+  .mytutor-teacher-section .parent-jurusan {
+    gap: 8px;
   }
-  .card-tutor {
-    height: 310px;
-    padding-top: 70px;
-  }
-  .img-card-tutor {
-    margin-top: -50px;
+
+  .mytutor-teacher-section .jurusan-tutor,
+  .mytutor-teacher-section .univ-tutor {
+    padding: 8px;
+    font-size: 10px;
   }
 }
 
-@media only screen and (min-width: 1024px) {
-  .card-tutor {
-    height: 290px;
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mytutor-teacher-section .card-tutor,
+  .mytutor-teacher-photo-frame,
+  .mytutor-teacher-swiper .swiper-pagination-bullet {
+    transition-duration: 0.01ms;
   }
 }

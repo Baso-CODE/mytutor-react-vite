@@ -1,110 +1,556 @@
+/* ==========================================
+   MY TUTOR - ALUR PENDAFTARAN
+   LIQUID GLASS DESIGN
+========================================== */
+
 .container-alur-pendaftaran {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  /* BACKGROUND ASLI DIPERTAHANKAN */
   background-image: url("../../assets/wave_bg.webp");
   background-repeat: no-repeat;
   background-size: cover;
-  padding-left: 10%;
-  padding-right: 10%;
-  padding-top: 5%;
-  padding-bottom: 5%;
+  background-position: center;
+
+  padding: 5% 10%;
+
+  font-family: "Poppins", sans-serif;
+
+  box-sizing: border-box;
 }
-.box-alur-pendafataran {
-  display: flex;
-  justify-content: center;
-  /* align-items: center; */
-  gap: 2rem;
+
+.container-alur-pendaftaran *,
+.container-alur-pendaftaran *::before,
+.container-alur-pendaftaran *::after {
+  box-sizing: border-box;
 }
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.mytutor-alur-heading {
+  position: relative;
+  z-index: 1;
+
+  margin-bottom: 32px;
+  text-align: center;
+}
+
 .title-alur-pendaftaran {
-  text-align: center;
-  color: #333;
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.35;
 }
+
 .child-alur-pendaftaran {
-  text-align: center;
-  margin-top: 0;
-  color: #444;
+  max-width: 740px;
+  margin: 9px auto 0;
+
+  color: #475569;
+
+  font-size: 15px;
+  line-height: 1.7;
 }
-.child-box-alur-pendaftaran {
-  background-color: #1d7eff;
-  text-align: center;
-  color: white;
-  padding: 15px;
+
+/* ==========================================
+   STEPS LAYOUT
+========================================== */
+
+.box-alur-pendafataran {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  gap: 16px;
+
   width: 100%;
-  border-radius: 13px;
 }
-.arrow-alur {
+
+/* ==========================================
+   STEP CARD - BLUE LIQUID GLASS
+========================================== */
+
+.child-box-alur-pendaftaran {
+  position: relative;
+  isolation: isolate;
+
   display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.parent-box-konsultasikan-kebutuhan {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  flex: 1 1 0;
   flex-direction: column;
-  margin-top: 40px;
-  border: 1px solid #050c9c;
-  padding: 25px;
-  border-radius: 15px;
-  background-color: white;
-}
-.btn-chat-us-now {
-  background-color: #00b33c;
-  padding: 10px;
-  margin-top: 15px;
-  border-radius: 100px;
-  width: 13%;
+
+  min-width: 0;
+  min-height: 185px;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px 18px;
+
+  overflow: hidden;
+
+  border-radius: 22px;
+
+  border: 1px solid rgba(255, 255, 255, 0.62);
+
+  background: linear-gradient(
+    145deg,
+    rgba(29, 126, 255, 0.68),
+    rgba(13, 99, 220, 0.55) 48%,
+    rgba(83, 165, 255, 0.6)
+  );
+
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+
+  box-shadow:
+    0 10px 30px rgba(4, 85, 192, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 4px rgba(10, 65, 150, 0.15);
+
   text-align: center;
   color: #ffffff;
+
+  transition:
+    transform 350ms cubic-bezier(0.2, 1.15, 0.35, 1),
+    background 350ms ease,
+    box-shadow 350ms ease,
+    border-color 350ms ease;
 }
-.title-konsultasikan-kebutuhan {
-  font-size: 23px;
-  font-weight: 600;
+
+.child-box-alur-pendaftaran:hover {
+  transform: translateY(-5px);
+
+  border-color: rgba(255, 255, 255, 0.85);
+
+  background: linear-gradient(
+    145deg,
+    rgba(29, 126, 255, 0.75),
+    rgba(13, 99, 220, 0.64) 48%,
+    rgba(83, 165, 255, 0.7)
+  );
+
+  box-shadow:
+    0 16px 37px rgba(4, 85, 192, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
 }
-.icon-alur-pendaftaran {
+
+/* ==========================================
+   CARD GLASS REFLECTION
+========================================== */
+
+.mytutor-alur-card-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.035) 45%,
+    transparent 78%
+  );
+}
+
+.mytutor-alur-card-edge {
+  position: absolute;
+
+  top: 1px;
+  left: 10%;
+  right: 10%;
+
+  height: 1px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.82),
+    transparent
+  );
+}
+
+/* ==========================================
+   STEP CARD CONTENT
+========================================== */
+
+.mytutor-alur-card-content {
+  position: relative;
+  z-index: 1;
+
   width: 100%;
 }
-.desk-alur-pendaftaran {
-  color: #f2f2f2;
-  font-size: 14px;
+
+.child-title-alur {
+  margin: 0 0 12px;
+
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+
+  overflow-wrap: anywhere;
 }
-@media only screen and (min-width: 320px) and (max-width: 896px) {
-  .box-alur-pendafataran {
-    flex-wrap: wrap;
-  }
-  .arrow-alur {
-    display: none;
-  }
+
+.desk-alur-pendaftaran {
+  color: rgba(255, 255, 255, 0.94);
+
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CONNECTING ARROWS
+========================================== */
+
+.arrow-alur {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 42px;
+
+  min-width: 0;
+  margin: 0;
+}
+
+.icon-alur-pendaftaran {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+
+  filter: drop-shadow(0 3px 7px rgba(4, 85, 192, 0.1));
+}
+
+/* ==========================================
+   CTA MAIN GLASS PANEL
+========================================== */
+
+.parent-box-konsultasikan-kebutuhan {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  margin-top: 40px;
+  padding: 30px 24px;
+
+  overflow: hidden;
+
+  border-radius: 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(242, 248, 255, 0.46) 55%,
+    rgba(221, 237, 255, 0.48)
+  );
+
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+
+  box-shadow:
+    0 12px 35px rgba(20, 55, 110, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.93),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+
+  text-align: center;
+}
+
+/* ==========================================
+   CTA GLASS SURFACE
+========================================== */
+
+.mytutor-alur-cta-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.33),
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent
+  );
+}
+
+.mytutor-alur-cta-edge {
+  position: absolute;
+
+  top: 1px;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.92),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   CTA CONTENT
+========================================== */
+
+.mytutor-alur-cta-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+.title-konsultasikan-kebutuhan {
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   WHATSAPP LIQUID GLASS BUTTON
+========================================== */
+
+.btn-chat-us-now {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 175px;
+
+  margin-top: 20px;
+  padding: 12px 25px;
+
+  border-radius: 100px;
+
+  border: 1px solid rgba(255, 255, 255, 0.4);
+
+  background: linear-gradient(
+    145deg,
+    rgba(40, 217, 104, 0.82),
+    rgba(0, 179, 60, 0.78) 55%,
+    rgba(0, 147, 52, 0.82)
+  );
+
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  backdrop-filter: blur(16px) saturate(180%);
+
+  box-shadow:
+    0 7px 22px rgba(0, 150, 60, 0.23),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition:
+    transform 300ms cubic-bezier(0.2, 1.15, 0.35, 1),
+    box-shadow 300ms ease,
+    background 300ms ease;
+
+  cursor: pointer;
+}
+
+.btn-chat-us-now:hover {
+  transform: translateY(-3px);
+
+  background: linear-gradient(
+    145deg,
+    rgba(40, 217, 104, 0.92),
+    rgba(0, 179, 60, 0.88)
+  );
+
+  box-shadow:
+    0 11px 27px rgba(0, 150, 60, 0.29),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.btn-chat-us-now:active {
+  transform: scale(0.97);
+}
+
+.btn-chat-us-now:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 3px;
+}
+
+.btn-chat-us-now.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-chat-us-now span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1100px) {
   .container-alur-pendaftaran {
-    padding-left: 3%;
-    padding-right: 3%;
+    padding: 6% 5%;
   }
-  .title-alur-pendaftaran {
-    font-size: 20px;
-  }
-  .child-alur-pendaftaran {
-    font-size: 14px;
-  }
+
   .box-alur-pendafataran {
     gap: 10px;
   }
-  .child-title-alur {
-    font-weight: 600;
-    font-size: 17px;
+
+  .arrow-alur {
+    flex-basis: 28px;
   }
+
+  .child-box-alur-pendaftaran {
+    padding: 20px 13px;
+  }
+
+  .child-title-alur {
+    font-size: 15px;
+  }
+
+  .desk-alur-pendaftaran {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .container-alur-pendaftaran {
+    padding: 50px 3%;
+  }
+
+  .mytutor-alur-heading {
+    margin-bottom: 25px;
+  }
+
+  .title-alur-pendaftaran {
+    font-size: 21px;
+  }
+
+  .child-alur-pendaftaran {
+    font-size: 13px;
+  }
+
+  .box-alur-pendafataran {
+    flex-direction: column;
+    flex-wrap: nowrap;
+
+    gap: 12px;
+  }
+
+  .child-box-alur-pendaftaran {
+    flex: 0 0 auto;
+
+    width: 100%;
+    min-height: 125px;
+
+    padding: 23px 20px;
+
+    border-radius: 19px;
+  }
+
+  .child-title-alur {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
   .desk-alur-pendaftaran {
     font-size: 13px;
-    margin-top: 8px;
+    line-height: 1.65;
   }
+
+  /* Panah disembunyikan pada mobile */
+  .arrow-alur {
+    display: none;
+  }
+
+  /* CTA PANEL */
   .parent-box-konsultasikan-kebutuhan {
-    text-align: center;
-    margin-top: 20px;
+    margin-top: 24px;
+
+    padding: 27px 20px;
+
+    border-radius: 21px;
   }
+
   .title-konsultasikan-kebutuhan {
     font-size: 18px;
   }
+
   .btn-chat-us-now {
     width: 100%;
-    font-size: 15px;
-    font-weight: 500;
-    padding: 8px;
+    max-width: 280px;
+
+    margin-top: 18px;
+    padding: 12px 18px;
+
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .child-box-alur-pendaftaran,
+  .btn-chat-us-now {
+    transition-duration: 0.01ms;
+  }
+
+  .child-box-alur-pendaftaran:hover,
+  .btn-chat-us-now:hover {
+    transform: none;
   }
 }

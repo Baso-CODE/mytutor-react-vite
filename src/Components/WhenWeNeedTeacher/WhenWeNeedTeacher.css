@@ -1,147 +1,617 @@
+/* ==========================================
+   MY TUTOR - WHEN WE NEED TEACHER
+   LIQUID GLASS DESIGN
+========================================== */
+
 .when-we-need-teacher-container {
-  /* margin: 40px auto; */
-  padding-left: 10%;
-  padding-right: 10%;
-  line-height: 1.6;
-  padding-top: 8%;
-  padding-bottom: 8%;
-}
-
-/* Section Title */
-.section-title {
-  font-size: 1.5rem;
-  color: #0455c0;
-  text-align: start;
-  margin-bottom: 15px;
-  font-weight: bold;
-}
-
-/* Paragraphs */
-.intro-paragraph,
-.solution-section p {
-  font-size: 1rem;
-  margin-bottom: 20px;
-  text-align: justify; /* Teks rata kanan-kiri */
-}
-
-/* Indicator Section (List of signs) */
-.needs-indicator-section {
-  background-color: #f9f9f9;
-  border-left: 5px solid #0455c0;
-  padding: 20px;
-  margin: 30px 0;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-.indicator-title {
-  font-size: 1.2rem;
-  color: #555;
-  margin-bottom: 15px;
-  font-weight: 600;
-}
-
-.indicator-list {
-  list-style-type: none; /* Hapus bullet default */
-  padding: 0;
-  margin: 0;
-}
-
-.indicator-list li {
   position: relative;
-  padding-left: 25px;
-  margin-bottom: 10px;
-  font-size: 0.95rem;
+  width: 100%;
+
+  padding: 5% 10%;
+
+  font-family: "Poppins", sans-serif;
+  line-height: 1.7;
+
+  box-sizing: border-box;
 }
 
-.indicator-list li::before {
-  content: "👉";
+.when-we-need-teacher-container *,
+.when-we-need-teacher-container *::before,
+.when-we-need-teacher-container *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.mytutor-need-heading {
+  margin-bottom: 24px;
+}
+
+.when-we-need-teacher-container .section-title {
+  margin: 0 0 18px;
+
+  color: #0455c0;
+
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.4;
+
+  text-align: left;
+}
+
+/* ==========================================
+   INTRO PARAGRAPHS
+========================================== */
+
+.mytutor-need-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.when-we-need-teacher-container .intro-paragraph {
+  margin: 0;
+
+  color: #475569;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+
+  text-align: justify;
+}
+
+/* ==========================================
+   MAIN INDICATOR LIQUID GLASS PANEL
+========================================== */
+
+.when-we-need-teacher-container .needs-indicator-section {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  margin: 26px 0;
+  padding: 27px 28px;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.64),
+    rgba(235, 245, 255, 0.4) 55%,
+    rgba(215, 235, 255, 0.47)
+  );
+
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+
+  box-shadow:
+    0 12px 35px rgba(20, 55, 110, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.when-we-need-teacher-container .needs-indicator-section:hover {
+  border-color: rgba(255, 255, 255, 0.95);
+
+  box-shadow:
+    0 15px 40px rgba(20, 65, 135, 0.13),
+    inset 0 1px 1px rgba(255, 255, 255, 0.97);
+}
+
+/* ==========================================
+   GLASS REFLECTIONS
+========================================== */
+
+.mytutor-need-glass-reflection {
   position: absolute;
-  left: 0;
-  color: #0656c0;
-  font-size: 1rem;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.mytutor-need-glass-edge {
+  position: absolute;
+
+  top: 1px;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   INDICATOR CONTENT
+========================================== */
+
+.mytutor-need-panel-content {
+  position: relative;
+  z-index: 1;
+}
+
+.when-we-need-teacher-container .indicator-title {
+  margin: 0 0 20px;
+
+  color: #1e293b;
+
+  font-size: clamp(16px, 1.7vw, 20px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   INDICATOR LIST - TWO COLUMNS
+========================================== */
+
+.when-we-need-teacher-container .indicator-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px 24px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.when-we-need-teacher-container .indicator-list li {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  margin: 0;
+  padding: 10px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+
+  color: #334155;
+
+  font-size: 13px;
   line-height: 1.6;
+
+  transition:
+    background 250ms ease,
+    transform 250ms ease,
+    border-color 250ms ease;
 }
 
-/* Solution Section */
-.solution-section {
-  margin-top: 30px;
-  padding-top: 20px;
-  border-top: 1px dashed #ddd; /* Garis pemisah */
+/* REMOVE OLD EMOJI INDICATOR */
+.when-we-need-teacher-container .indicator-list li::before {
+  content: none;
 }
 
-.highlight-brand {
-  color: #0656c0;
-  font-weight: bold;
+.when-we-need-teacher-container .indicator-list li:hover {
+  background: rgba(255, 255, 255, 0.35);
+
+  border-color: rgba(255, 255, 255, 0.55);
+
+  transform: translateX(3px);
 }
 
-.services-list {
-  font-size: 0.95rem;
-  text-align: center;
-  margin-top: 20px;
-  /* padding: 15px; */
-  background-color: #e6f7ff;
-  border-radius: 5px;
-  border: 1px solid #cceeff;
+/* ==========================================
+   BLUE LIQUID GLASS CHECK ICON
+========================================== */
+
+.mytutor-need-check-glass {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 27px;
+
+  width: 27px;
+  height: 27px;
+
+  margin-top: 1px;
+
+  overflow: hidden;
+
+  border-radius: 9px;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  background: linear-gradient(
+    145deg,
+    rgba(29, 126, 255, 0.66),
+    rgba(4, 85, 192, 0.52) 55%,
+    rgba(100, 175, 255, 0.6)
+  );
+
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+
+  box-shadow:
+    0 4px 12px rgba(4, 85, 192, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(4, 85, 192, 0.12);
+
+  transition:
+    transform 300ms cubic-bezier(0.2, 1.15, 0.35, 1),
+    box-shadow 300ms ease;
 }
 
-/* Responsive Adjustments */
+/* GLASS TOP REFLECTION */
+.mytutor-need-check-glass::before {
+  content: "";
+
+  position: absolute;
+
+  top: 1px;
+  left: 15%;
+  right: 15%;
+
+  height: 40%;
+
+  border-radius: 100px 100px 0 0;
+
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), transparent);
+
+  pointer-events: none;
+}
+
+.mytutor-need-check-glass svg {
+  position: relative;
+  z-index: 1;
+
+  width: 16px;
+  height: 16px;
+
+  color: white;
+
+  filter: drop-shadow(0 1px 1px rgba(0, 60, 140, 0.15));
+}
+
+.when-we-need-teacher-container
+  .indicator-list
+  li:hover
+  .mytutor-need-check-glass {
+  transform: scale(1.08) rotate(-4deg);
+
+  box-shadow:
+    0 7px 17px rgba(4, 85, 192, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================
+   INDICATOR TEXT
+========================================== */
+
+.mytutor-need-indicator-text {
+  flex: 1;
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SOLUTION FROSTED GLASS PANEL
+========================================== */
+
+.when-we-need-teacher-container .solution-section {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  margin-top: 25px;
+  padding: 28px;
+
+  overflow: hidden;
+
+  border-radius: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.74);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(235, 245, 255, 0.38) 55%,
+    rgba(215, 235, 255, 0.45)
+  );
+
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+
+  box-shadow:
+    0 11px 32px rgba(20, 55, 110, 0.09),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* ==========================================
+   SOLUTION GLASS REFLECTION
+========================================== */
+
+.mytutor-need-solution-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.32),
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.mytutor-need-solution-edge {
+  position: absolute;
+
+  top: 1px;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+}
+
+/* ==========================================
+   SOLUTION TEXT
+========================================== */
+
+.mytutor-need-solution-content {
+  position: relative;
+  z-index: 1;
+}
+
+.when-we-need-teacher-container .solution-section p {
+  margin: 0 0 16px;
+
+  color: #475569;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.85;
+
+  text-align: justify;
+}
+
+.when-we-need-teacher-container .solution-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   HIGHLIGHT BRAND
+========================================== */
+
+.when-we-need-teacher-container .highlight-brand {
+  color: #0455c0;
+  font-weight: 700;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .when-we-need-teacher-container {
+    padding: 5% 6%;
+  }
+
+  .when-we-need-teacher-container .needs-indicator-section,
+  .when-we-need-teacher-container .solution-section {
+    padding: 24px;
+  }
+
+  .when-we-need-teacher-container .indicator-list {
+    gap: 9px 12px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
 @media (max-width: 768px) {
   .when-we-need-teacher-container {
-    padding: 15px;
-    margin: 20px auto;
+    padding: 35px 3%;
+    margin: 0;
   }
 
-  .section-title {
-    font-size: 1.8rem;
-    margin-bottom: 20px;
+  .mytutor-need-heading {
+    margin-bottom: 18px;
   }
 
-  .intro-paragraph,
-  .solution-section p,
-  .services-list {
+  .when-we-need-teacher-container .section-title {
+    font-size: 21px;
+    margin-bottom: 12px;
+  }
+
+  .mytutor-need-intro {
+    gap: 10px;
+  }
+
+  .when-we-need-teacher-container .intro-paragraph {
     font-size: 13px;
+    line-height: 1.75;
   }
 
-  .indicator-title {
-    font-size: 1.1rem;
+  /* INDICATOR PANEL */
+  .when-we-need-teacher-container .needs-indicator-section {
+    margin: 20px 0;
+    padding: 18px 14px;
+
+    border-radius: 20px;
   }
 
-  .indicator-list li {
-    font-size: 0.85rem;
-    padding-left: 20px;
+  .when-we-need-teacher-container .indicator-title {
+    font-size: 15px;
+    margin-bottom: 14px;
   }
 
-  .indicator-list li::before {
-    font-size: 0.9rem;
+  .when-we-need-teacher-container .indicator-list {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
-  .tagline {
-    font-size: 1rem;
+  .when-we-need-teacher-container .indicator-list li {
+    padding: 8px 4px;
+    gap: 10px;
+
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .mytutor-need-check-glass {
+    flex-basis: 24px;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 8px;
+  }
+
+  .mytutor-need-check-glass svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* SOLUTION PANEL */
+  .when-we-need-teacher-container .solution-section {
+    margin-top: 18px;
+    padding: 19px 15px;
+
+    border-radius: 20px;
+  }
+
+  .when-we-need-teacher-container .solution-section p {
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 12px;
   }
 }
 
-@media (max-width: 480px) {
-  .when-we-need-teacher-container {
-    padding-left: 3%;
-    padding-right: 3%;
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .when-we-need-teacher-container .needs-indicator-section,
+  .when-we-need-teacher-container .indicator-list li,
+  .mytutor-need-check-glass {
+    transition-duration: 0.01ms;
   }
 
-  .section-title {
-    font-size: 1.3rem;
+  .when-we-need-teacher-container .indicator-list li:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   COMPACT LIST SPACING FIX
+   WHEN WE NEED TEACHER
+========================================== */
+
+/* Jarak antar kolom dan baris */
+.when-we-need-teacher-container .indicator-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 2px;
+}
+
+/* Rapikan jarak setiap list */
+.when-we-need-teacher-container .indicator-list li {
+  gap: 8px;
+  padding: 5px 6px;
+  margin: 0;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+/* Ukuran checklist lebih compact */
+.mytutor-need-check-glass {
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  margin-top: 0;
+  border-radius: 7px;
+}
+
+.mytutor-need-check-glass svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Judul indikator lebih dekat ke list */
+.when-we-need-teacher-container .indicator-title {
+  margin-bottom: 10px;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .when-we-need-teacher-container .indicator-list {
+    grid-template-columns: 1fr;
+    row-gap: 0;
   }
 
-  .intro-paragraph,
-  .solution-section p,
-  .services-list {
-    font-size: 13px;
+  .when-we-need-teacher-container .indicator-list li {
+    padding: 5px 2px;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.45;
   }
 
-  .indicator-title {
-    font-size: 1rem;
+  .when-we-need-teacher-container .indicator-title {
+    margin-bottom: 9px;
   }
 
-  .tagline {
-    font-size: 0.9rem;
+  .mytutor-need-check-glass {
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
   }
 }

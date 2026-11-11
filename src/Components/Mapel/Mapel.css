@@ -1,112 +1,671 @@
+/* ==========================================
+   MY TUTOR - MAPEL
+   LIQUID GLASS DESIGN
+========================================== */
+
 .container-mapel {
-  padding-left: 10%;
-  padding-right: 10%;
-  padding-top: 5%;
-  padding-bottom: 5%;
+  position: relative;
+  width: 100%;
+
+  padding: 5% 10%;
+
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
 }
-.child-title-mapel {
+
+.container-mapel *,
+.container-mapel *::before,
+.container-mapel *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   SECTION HEADING
+========================================== */
+
+.mytutor-mapel-heading {
   text-align: center;
-  margin: 0;
-  color: #444;
+  margin-bottom: 35px;
 }
+
 .title-mapel {
-  text-align: center;
-  color: #333;
+  margin: 0;
+
+  color: #333333;
+
+  font-size: clamp(22px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.35;
 }
+
+.child-title-mapel {
+  margin: 8px 0 0;
+
+  color: #475569;
+
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ==========================================
+   SUBJECT LIST CONTAINER
+========================================== */
+
 .parent-list-mapel {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
-  margin-top: 40px;
+
+  width: 100%;
+  margin-top: 35px;
 }
+
+/* ==========================================
+   TWO COLUMN LIST
+========================================== */
+
 .child-list-mapel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 30px;
+  row-gap: 10px;
+
   width: 100%;
 
-  flex-direction: column;
-  column-count: 2; /* Membagi list menjadi 2 kolom */
-  column-gap: 2rem; /* Jarak antar kolom */
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
 }
+
+/* ==========================================
+   LIST ITEM
+========================================== */
+
 .btn-mapel {
   display: flex;
-  align-items: flex-start; /* Atur item ke bagian atas */
-  width: 100%;
-  padding: 5px;
-  font-size: 14px;
-  border: 1px solid transparent;
-  background-color: transparent;
-  text-align: left; /* Pastikan teks rata kiri */
-  justify-content: flex-start; /* Pastikan elemen tidak tersentralisasi */
-}
-.box-cta-mapel {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  flex-direction: column;
-  text-align: center;
-  margin-top: 20px;
-  border: 1px solid #1d7eff;
-  padding: 30px;
-  border-radius: 15px;
-}
-.child-title-cta-mapel {
-  margin: 0;
-}
-.btn-cta-mapel {
-  color: white;
-  background-color: #00b33c;
-  padding: 12px;
-  border-radius: 100px;
-  margin-top: 15px;
+
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 11px 13px;
+
+  border: 1px solid transparent;
+  border-radius: 14px;
+
+  background: transparent;
+
+  color: #334155;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+
+  text-align: left;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 250ms ease;
 }
 
-.check-icon {
-  background-color: #1d7eff;
-  color: white;
-  width: 15px; /* Ukuran tetap */
-  height: 15px;
-  border-radius: 50%;
-  padding: 2px;
+.btn-mapel:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+
+  transform: translateX(3px);
+}
+
+.mytutor-mapel-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   BLUE LIQUID GLASS CHECK ICON
+========================================== */
+
+.mytutor-mapel-check-glass {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 28px;
+
+  width: 28px;
+  height: 28px;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  background: linear-gradient(
+    145deg,
+    rgba(29, 126, 255, 0.62),
+    rgba(4, 85, 192, 0.48) 55%,
+    rgba(90, 170, 255, 0.55)
+  );
+
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+
+  box-shadow:
+    0 4px 12px rgba(4, 85, 192, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(4, 85, 192, 0.12);
+
+  transition:
+    transform 300ms cubic-bezier(0.2, 1.2, 0.35, 1),
+    box-shadow 300ms ease;
+}
+
+.btn-mapel:hover .mytutor-mapel-check-glass {
+  transform: scale(1.1) rotate(-4deg);
+
+  box-shadow:
+    0 7px 18px rgba(4, 85, 192, 0.23),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+/* GLASS TOP REFLECTION */
+
+.mytutor-mapel-check-reflection {
+  position: absolute;
+
+  top: 1px;
+  left: 14%;
+  right: 14%;
+
+  height: 42%;
+
+  border-radius: 100% 100% 0 0;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.08),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* CHECK ICON */
+
+.mytutor-mapel-check-glass .check-icon {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 17px;
+  height: 17px;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  flex-shrink: 0;
+
+  filter: drop-shadow(0 1px 1px rgba(0, 60, 140, 0.15));
+}
+
+/* ==========================================
+   CTA MAIN GLASS PANEL
+========================================== */
+
+.box-cta-mapel {
+  position: relative;
+  isolation: isolate;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  margin-right: 8px;
+  flex-direction: column;
+
+  width: 100%;
+
+  margin-top: 35px;
+  padding: 34px 25px;
+
+  overflow: hidden;
+
+  border-radius: 25px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65),
+    rgba(240, 248, 255, 0.42) 55%,
+    rgba(218, 236, 255, 0.5)
+  );
+
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+
+  box-shadow:
+    0 12px 35px rgba(20, 55, 110, 0.1),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+
+  text-align: center;
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
 }
-@media only screen and (min-width: 320px) and (max-width: 896px) {
+
+.box-cta-mapel:hover {
+  border-color: rgba(255, 255, 255, 0.95);
+
+  box-shadow:
+    0 16px 42px rgba(20, 65, 135, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* ==========================================
+   CTA GLASS REFLECTION
+========================================== */
+
+.mytutor-mapel-cta-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.32),
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.mytutor-mapel-cta-edge {
+  position: absolute;
+
+  top: 1px;
+  left: 12%;
+  right: 12%;
+
+  height: 1px;
+
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.95),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   CTA CONTENT
+========================================== */
+
+.mytutor-mapel-cta-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+/* ==========================================
+   CTA TITLE
+========================================== */
+
+.title-cta-mapel {
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: clamp(20px, 2.3vw, 27px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.child-title-cta-mapel {
+  margin: 7px 0 0;
+
+  color: #475569;
+
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   GREEN LIQUID GLASS CTA BUTTON
+========================================== */
+
+.btn-cta-mapel {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 190px;
+
+  margin-top: 22px;
+  padding: 13px 26px;
+
+  overflow: hidden;
+
+  border-radius: 100px;
+
+  border: 1px solid rgba(255, 255, 255, 0.48);
+
+  background: linear-gradient(
+    145deg,
+    rgba(40, 217, 104, 0.86),
+    rgba(0, 179, 60, 0.78) 55%,
+    rgba(0, 143, 50, 0.85)
+  );
+
+  -webkit-backdrop-filter: blur(16px) saturate(185%);
+  backdrop-filter: blur(16px) saturate(185%);
+
+  box-shadow:
+    0 8px 23px rgba(0, 150, 60, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 3px rgba(0, 92, 35, 0.1);
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    transform 300ms cubic-bezier(0.2, 1.15, 0.35, 1),
+    box-shadow 300ms ease,
+    background 300ms ease;
+}
+
+/* GLOSSY LIGHT INSIDE BUTTON */
+
+.btn-cta-mapel::before {
+  content: "";
+
+  position: absolute;
+
+  top: 2px;
+  left: 13%;
+  right: 13%;
+
+  height: 42%;
+
+  border-radius: 100px;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+.btn-cta-mapel span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-cta-mapel:hover {
+  transform: translateY(-3px) scale(1.025);
+
+  background: linear-gradient(
+    145deg,
+    rgba(40, 217, 104, 0.93),
+    rgba(0, 179, 60, 0.88) 55%,
+    rgba(0, 143, 50, 0.91)
+  );
+
+  box-shadow:
+    0 12px 30px rgba(0, 150, 60, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.58);
+}
+
+.btn-cta-mapel:active {
+  transform: scale(0.97);
+}
+
+.btn-cta-mapel:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 3px;
+}
+
+.btn-cta-mapel.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
   .container-mapel {
-    padding-left: 3%;
-    padding-right: 3%;
+    padding: 50px 3%;
   }
+
+  .mytutor-mapel-heading {
+    margin-bottom: 20px;
+  }
+
   .title-mapel {
-    font-size: 1.3rem;
+    font-size: 21px;
   }
+
   .child-title-mapel {
     font-size: 13px;
   }
-  .btn-mapel {
-    font-size: 12px;
-    text-align: left;
-  }
+
   .parent-list-mapel {
-    flex-wrap: wrap;
+    margin-top: 20px;
   }
+
+  .child-list-mapel {
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+
+  .btn-mapel {
+    gap: 8px;
+    padding: 9px 5px;
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .mytutor-mapel-check-glass {
+    flex-basis: 24px;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 8px;
+  }
+
+  .mytutor-mapel-check-glass .check-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* MOBILE CTA */
   .box-cta-mapel {
-    padding: 10px;
+    margin-top: 26px;
+    padding: 25px 17px;
+
+    border-radius: 21px;
   }
+
   .title-cta-mapel {
     font-size: 20px;
   }
+
   .child-title-cta-mapel {
-    font-size: 15px;
+    font-size: 13px;
   }
+
   .btn-cta-mapel {
-    padding: 10px;
-    width: 50%;
-  }
-  .check-icon {
-    width: 14px; /* Ukuran lebih kecil untuk mobile */
-    height: 14px;
+    width: 100%;
+    max-width: 280px;
+
+    min-width: 0;
+
+    margin-top: 17px;
+    padding: 12px 18px;
     font-size: 14px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .child-list-mapel {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-mapel {
+    padding: 9px 8px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-mapel,
+  .mytutor-mapel-check-glass,
+  .box-cta-mapel,
+  .btn-cta-mapel {
+    transition-duration: 0.01ms;
+  }
+
+  .btn-mapel:hover,
+  .btn-cta-mapel:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   MAPEL - COMPACT SPACING FIX
+========================================== */
+
+/* Kurangi jarak section */
+.container-mapel {
+  padding-top: 35px;
+  padding-bottom: 35px;
+}
+
+/* Judul dan deskripsi lebih dekat */
+.mytutor-mapel-heading {
+  margin-bottom: 12px;
+}
+
+.child-title-mapel {
+  margin-top: 4px;
+}
+
+/* Daftar mapel lebih rapat */
+.parent-list-mapel {
+  margin-top: 12px;
+}
+
+.child-list-mapel {
+  column-gap: 18px;
+  row-gap: 2px;
+}
+
+.btn-mapel {
+  padding: 6px 10px;
+  gap: 9px;
+}
+
+/* CTA lebih dekat ke daftar mapel */
+.box-cta-mapel {
+  margin-top: 18px;
+  padding: 24px 20px;
+}
+
+/* Judul dan deskripsi CTA */
+.child-title-cta-mapel {
+  margin-top: 4px;
+}
+
+/* Tombol CTA lebih dekat */
+.btn-cta-mapel {
+  margin-top: 12px;
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .container-mapel {
+    padding: 25px 3%;
+  }
+
+  .mytutor-mapel-heading {
+    margin-bottom: 8px;
+  }
+
+  .parent-list-mapel {
+    margin-top: 8px;
+  }
+
+  .child-list-mapel {
+    column-gap: 8px;
+    row-gap: 0;
+  }
+
+  .btn-mapel {
+    padding: 5px 3px;
+    gap: 7px;
+  }
+
+  .box-cta-mapel {
+    margin-top: 14px;
+    padding: 20px 14px;
+  }
+
+  .btn-cta-mapel {
+    margin-top: 12px;
   }
 }

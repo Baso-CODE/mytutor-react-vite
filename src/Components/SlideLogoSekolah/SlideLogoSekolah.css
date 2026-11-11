@@ -1,12 +1,11 @@
 .container-marquee {
   padding-left: 10%;
   padding-right: 10%;
-
+  margin-top: 3%;
   padding-top: 5%;
 }
 .logo-sekolah {
   width: 100%;
-  margin-top: -7%;
 }
 .child-title-marquee {
   margin: 0;

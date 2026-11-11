@@ -45,9 +45,7 @@ const CtaBottom = lazy(() => import("../../Components/CtaBottom/CtaBottom"));
 const NewFooter = lazy(() => import("../../Components/NewFooter/NewFooter"));
 
 import TestimoniOrtuSiswa from "../../Components/TestimoniOrtuSiswa/TestimoniOrtuSiswa";
-import { selectContactCsData } from "../../lib/features/contactCsSlice";
 import formatSlugToTitle from "../../lib/FormatSliceSlug";
-import { useAppSelector } from "../../lib/hooks";
 import { getDataJumbotronKecamatan } from "../../Request/Jumbotron/JumbotronKecamatan/getDataJumbotronKecamatan.request";
 import { getDataJumbotronKecamatanChild } from "../../Request/Jumbotron/JumbotronKecamatan/getDataJumbotronKecamatanChild.request";
 
@@ -68,8 +66,6 @@ const HalamanKec = () => {
   const [dataJumbotronKecamatan, setDataJumbotronKecamatan] = useState(null);
   const [dataChildJumbotronKecamatan, setDataChildJumbotronKecamatan] =
     useState(null);
-  const contactData = useAppSelector(selectContactCsData);
-  const finalUrl = contactData?.linkCTA;
 
   useEffect(() => {
     const fetchData = async () => {
@@ -205,10 +201,9 @@ const HalamanKec = () => {
             <p className="desk-jumbotron-kecamatan">
               {dataChildJumbotronKecamatan?.description}
             </p>
-
-            <a href={finalUrl} className="btn-jumbotron-kecamatan">
-              {dataJumbotronKecamatan?.button_text}
-            </a>
+            <RotatingCTA className="btn-jumbotron-kecamatan">
+              {dataJumbotronKecamatan?.button_text || "Daftar Sekarang!"}
+            </RotatingCTA>
           </div>
 
           <img

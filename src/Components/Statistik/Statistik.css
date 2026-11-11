@@ -1,58 +1,488 @@
+/* ==========================================
+   MY TUTOR - STATISTIK
+   BLUE LIQUID GLASS DESIGN
+========================================== */
+
 .container-statistik {
+  position: relative;
+  z-index: 2;
+
   display: flex;
   justify-content: center;
   align-items: center;
-}
-.box-statistik {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 75%;
-  background-color: #1d7eff;
-  /* box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px; */
-  border-radius: 20px;
-  margin-top: -12%;
-  padding: 15px;
-  border-bottom: 2px solid #1d7eff;
-  border-left: 2px solid #1d7eff;
-  border-right: 2px solid #1d7eff;
-}
-.img-statistik {
-  width: 60%;
-  height: auto;
-  object-fit: cover;
-}
-.parent-statistik {
-  text-align: center;
-}
-.desk-statistik {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 600;
-  color: #ffffff;
-}
-.count-statistik {
-  font-size: 34px;
-  color: #ffffff;
-  transition: all 0.3s ease;
+
+  width: 100%;
+
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
 }
 
-@media only screen and (min-width: 320px) and (max-width: 896px) {
+.container-statistik *,
+.container-statistik *::before,
+.container-statistik *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   MAIN BLUE LIQUID GLASS CONTAINER
+========================================== */
+
+.box-statistik {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+
+  gap: 12px;
+
+  width: 75%;
+
+  /* OVERLAP ASLI DIPERTAHANKAN */
+  margin-top: -8%;
+
+  padding: 16px;
+
+  overflow: hidden;
+
+  border-radius: 26px;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+
+  background: linear-gradient(
+    135deg,
+    rgba(29, 126, 255, 0.72),
+    rgba(4, 85, 192, 0.65) 48%,
+    rgba(60, 150, 255, 0.68)
+  );
+
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+
+  box-shadow:
+    0 16px 42px rgba(4, 85, 192, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 5px rgba(0, 53, 128, 0.18);
+
+  transition:
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.box-statistik:hover {
+  border-color: rgba(255, 255, 255, 0.75);
+
+  box-shadow:
+    0 20px 48px rgba(4, 85, 192, 0.26),
+    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================
+   MAIN GLASS REFLECTION
+========================================== */
+
+.mytutor-statistik-reflection {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.25),
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+/* TOP SPECULAR LIGHT */
+.mytutor-statistik-edge {
+  position: absolute;
+
+  top: 1px;
+  left: 10%;
+  right: 10%;
+
+  height: 1px;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.9),
+    transparent
+  );
+}
+
+/* SOFT AMBIENT GLOW */
+.mytutor-statistik-glow {
+  position: absolute;
+
+  top: -90px;
+  right: -70px;
+
+  width: 240px;
+  height: 240px;
+
+  pointer-events: none;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.16);
+  filter: blur(75px);
+}
+
+/* ==========================================
+   INDIVIDUAL STATISTIC GLASS CARD
+========================================== */
+
+.parent-statistik {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 180px;
+
+  padding: 18px 12px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.23);
+
+  background: rgba(255, 255, 255, 0.1);
+
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.27),
+    0 4px 14px rgba(4, 60, 140, 0.08);
+
+  text-align: center;
+
+  transition:
+    transform 320ms cubic-bezier(0.2, 1.15, 0.35, 1),
+    background 320ms ease,
+    border-color 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.parent-statistik:hover {
+  transform: translateY(-4px);
+
+  background: rgba(255, 255, 255, 0.18);
+
+  border-color: rgba(255, 255, 255, 0.42);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 9px 20px rgba(4, 60, 140, 0.14);
+}
+
+/* ==========================================
+   STATISTIC CARD REFLECTION
+========================================== */
+
+.mytutor-statistik-card-reflection {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.13),
+    transparent 55%
+  );
+}
+
+/* ==========================================
+   ICON WRAPPER
+========================================== */
+
+.mytutor-statistik-icon-wrapper {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 70px;
+  height: 70px;
+
+  margin-bottom: 10px;
+  padding: 10px;
+
+  flex-shrink: 0;
+
+  border-radius: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  background: rgba(255, 255, 255, 0.1);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 12px rgba(0, 55, 140, 0.08);
+
+  transition: transform 300ms cubic-bezier(0.2, 1.15, 0.35, 1);
+}
+
+.parent-statistik:hover .mytutor-statistik-icon-wrapper {
+  transform: scale(1.06);
+}
+
+/* ICON IMAGE */
+.img-statistik {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* ==========================================
+   STATISTIC NUMBER
+========================================== */
+
+.count-statistik {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 5px;
+
+  color: #ffffff;
+
+  font-size: clamp(23px, 2.7vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+
+  text-shadow: 0 2px 8px rgba(0, 40, 115, 0.14);
+
+  overflow-wrap: anywhere;
+}
+
+.count-statistik strong {
+  font-weight: 700;
+}
+
+/* ==========================================
+   STATISTIC LABEL
+========================================== */
+
+.desk-statistik {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+
+  color: rgba(255, 255, 255, 0.95);
+
+  font-size: clamp(12px, 1.3vw, 17px);
+  font-weight: 600;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1100px) {
   .box-statistik {
-    flex-wrap: wrap;
-    margin-top: -25%;
-    gap: 20px;
     width: 85%;
+
+    gap: 9px;
+    padding: 12px;
   }
-  .desk-statistik {
-    font-size: 14px;
+
+  .parent-statistik {
+    min-height: 165px;
+    padding: 15px 9px;
   }
+
+  .mytutor-statistik-icon-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+/* ==========================================
+   MOBILE - 2 CARD ATAS, 1 CARD TENGAH
+========================================== */
+
+@media (max-width: 768px) {
+  .box-statistik {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: 90%;
+    margin-top: -14%;
+
+    gap: 10px;
+    padding: 12px;
+
+    border-radius: 22px;
+  }
+
+  .box-statistik > .parent-statistik {
+    width: 100%;
+    min-width: 0;
+    min-height: 135px;
+
+    padding: 13px 9px;
+    border-radius: 16px;
+  }
+
+  /* CARD KETIGA TEPAT DI TENGAH */
+  .box-statistik > .parent-statistik:nth-of-type(3):last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+
+    width: calc((100% - 10px) / 2);
+  }
+
+  .mytutor-statistik-icon-wrapper {
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 8px;
+    padding: 8px;
+
+    border-radius: 15px;
+  }
+
   .count-statistik {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 4px;
   }
-  .img-statistik {
-    width: 40%;
-    height: auto;
+
+  .desk-statistik {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .box-statistik {
+    width: 94%;
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .box-statistik > .parent-statistik:nth-of-type(3):last-child {
+    width: calc((100% - 7px) / 2);
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .box-statistik {
+    width: 94%;
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .parent-statistik {
+    padding: 12px 7px;
+  }
+
+  .count-statistik {
+    font-size: 19px;
+  }
+
+  .desk-statistik {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .box-statistik,
+  .parent-statistik,
+  .mytutor-statistik-icon-wrapper {
+    transition-duration: 0.01ms;
+  }
+
+  .parent-statistik:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   STATISTIK - CENTER LAST CARD FIX
+========================================== */
+
+/* DESKTOP: 3 kolom */
+@media (min-width: 769px) {
+  .box-statistik {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .parent-statistik {
+    width: 100%;
+  }
+}
+
+/* MOBILE: 2 card atas, 1 card tengah */
+@media (max-width: 768px) {
+  .box-statistik {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    justify-items: stretch;
+  }
+
+  /* Jika jumlah card tepat 3 */
+  .box-statistik > .parent-statistik:nth-child(3):last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 10px) / 2);
+  }
+}
+
+/* MOBILE KECIL */
+@media (max-width: 360px) {
+  .box-statistik {
+    gap: 7px;
+  }
+
+  .box-statistik > .parent-statistik:nth-child(3):last-child {
+    width: calc((100% - 7px) / 2);
   }
 }

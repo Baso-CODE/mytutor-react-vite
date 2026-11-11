@@ -1,273 +1,733 @@
-/* Styling for the Promo Banner */
-.promo-banner {
-  background-color: #4eacf0;
-  color: white;
-  text-align: center;
-  font-family: "Poppins", sans-serif !important;
-  padding: 13px 0;
-  font-size: 16px;
-  font-weight: 600;
+/* ==========================================
+   MY TUTOR - LIQUID GLASS NAVBAR
+   React Vite
+========================================== */
+
+.mytutor-navbar-header,
+.mytutor-bottom-navbar {
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.mytutor-navbar-header *,
+.mytutor-bottom-navbar * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   DESKTOP / TOP NAVBAR
+========================================== */
+
+.mytutor-navbar-header {
   position: fixed;
   top: 0;
-  width: 100%;
-  z-index: 10;
-}
-
-.promo-text {
-  margin-right: 15px;
-}
-.super-parent-container {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-.icon-btn-konsul {
-  width: 15%;
-}
-
-.promo-btn {
-  background-color: #ff6600;
-  padding: 8px 16px;
-  color: white;
-  text-decoration: none;
-  border-radius: 20px;
-  margin-left: 15px;
-  font-size: 14px;
-}
-
-.container-navbar {
-  display: flex;
-  /* width: 100%; */
-  justify-content: space-between;
-  align-items: center;
-  color: white;
-  background-color: #ffffff;
-  position: fixed;
-  top: 0;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  left: 0;
+  right: 0;
   z-index: 999;
-  padding-left: 10%;
-  padding-right: 10%;
-  transition: all 0.3s ease;
-}
 
-.logo-navbar {
-  width: 10%;
-  object-fit: contain;
-  height: auto;
-  cursor: pointer;
-}
-
-.parent-item-navbar {
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  gap: 35px;
-  transition: transform 0.3s ease-in-out;
-  margin-top: 10px;
-  margin-bottom: 10px;
-}
-
-.child-item-navbar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.item-navbar {
-  text-decoration: none;
-  color: #0455c0;
-  font-weight: 600;
-  list-style: none;
-  transition: color 0.3s ease;
-  cursor: pointer;
-  font-size: 14px;
-  font-family: "Poppins", sans-serif !important;
-}
-
-.item-navbar:hover {
-  color: #050c9c;
-}
-
-.btn-navbar {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: white;
-  background-color: #00b33c;
-  padding: 7px;
-  font-weight: 600;
-  transition: background-color 0.3s ease;
-  border-radius: 100px;
   width: 100%;
-  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  padding: 12px 3%;
+
+  pointer-events: none;
 }
 
-/* Dropdown Menu Styles */
-.item-navbar:hover .dropdown-menu {
-  display: block;
-}
+.mytutor-navbar-glass {
+  position: relative;
+  isolation: isolate;
 
-.dropdown-menu {
-  /* display: none; */
-  position: absolute;
-  background-color: rgb(0, 0, 0);
-  padding: 10px;
-  list-style: none;
-  margin-top: 1px;
-  border-radius: 5px;
-  z-index: 999;
-  width: 15%;
-  /* left: 5%; */
-  text-align: left;
-  border: 1px solid white;
-}
-
-.dropdown-item {
-  padding: 5px 10px;
-}
-
-.dropdown-item a {
-  color: white;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
-}
-
-.dropdown-item a:hover {
-  color: #df2028;
-}
-
-/* Hamburger Menu */
-.hamburger {
-  display: none;
-  flex-direction: column;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  width: 30px;
-  height: 25px;
-  cursor: pointer;
-}
 
-.line {
+  gap: 22px;
+
   width: 100%;
-  height: 3px;
-  background-color: rgb(0, 0, 0);
+  max-width: 1400px;
+  min-height: 72px;
+
+  margin: 0 auto;
+  padding: 10px 24px;
+
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+
+  background: rgba(255, 255, 255, 0.52);
+
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+
+  box-shadow:
+    0 8px 32px rgba(20, 55, 110, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.22);
+
+  pointer-events: auto;
+
   transition:
-    transform 0.3s ease-in-out,
-    opacity 0.3s ease-in-out;
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-/* Transformations for 'X' */
-.hamburger.open .line1 {
-  transform: rotate(45deg);
-  position: relative;
-  top: 15px;
+.mytutor-navbar-glass.is-scrolled {
+  background: rgba(255, 255, 255, 0.72);
+
+  box-shadow:
+    0 10px 36px rgba(20, 55, 110, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.hamburger.open .line2 {
-  opacity: 0;
+.mytutor-navbar-reflection {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.04) 50%,
+    transparent
+  );
 }
 
-.hamburger.open .line3 {
-  transform: rotate(-45deg);
-  position: relative;
-  top: -8px;
-}
+/* ==========================================
+   LOGO
+========================================== */
 
-.parent-dropdown-nav {
+.mytutor-navbar-logo {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 5px;
-  font-size: 15px;
-}
 
-/* Tambahkan animasi rotasi pada ikon dropdown */
-.material-symbols-outlined {
+  flex-shrink: 0;
+
+  width: 140px;
+  min-width: 0;
+
+  text-decoration: none;
+
   transition: transform 0.3s ease;
 }
 
-.material-symbols-outlined.rotate {
-  transform: rotate(180deg); /* Rotasi 180 derajat */
+.mytutor-navbar-logo:hover {
+  transform: scale(1.025);
 }
 
-/* Responsif Mobile Styles */
+.mytutor-navbar-logo img {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+}
+
+/* ==========================================
+   DESKTOP NAVIGATION
+========================================== */
+
+.mytutor-desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  padding: 6px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 100px;
+
+  background: rgba(255, 255, 255, 0.25);
+
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65);
+}
+
+.mytutor-desktop-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  white-space: nowrap;
+
+  padding: 10px 16px;
+
+  color: #0455c0;
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  border-radius: 100px;
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mytutor-desktop-link:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.mytutor-desktop-link.is-active {
+  background: rgba(255, 255, 255, 0.62);
+
+  box-shadow:
+    0 3px 12px rgba(4, 85, 192, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================
+   DESKTOP WHATSAPP BUTTON
+========================================== */
+
+.mytutor-navbar-consult {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  gap: 9px;
+
+  padding: 11px 17px;
+
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  background: rgba(0, 179, 60, 0.85);
+
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow:
+    0 5px 16px rgba(0, 179, 60, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mytutor-navbar-consult:hover {
+  background: rgba(0, 153, 51, 0.92);
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 22px rgba(0, 179, 60, 0.27),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.mytutor-navbar-consult img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.mytutor-navbar-consult.is-disabled,
+.mytutor-mobile-consult.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   MOBILE BOTTOM NAVIGATION
+   HIDDEN ON DESKTOP
+========================================== */
+
+.mytutor-bottom-navbar {
+  display: none;
+}
+
+/* ==========================================
+   TABLET / SMALL DESKTOP
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1050px) {
+  .mytutor-navbar-glass {
+    gap: 12px;
+    padding: 10px 16px;
+  }
+
+  .mytutor-navbar-logo {
+    width: 115px;
+  }
+
+  .mytutor-desktop-link {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .mytutor-navbar-consult {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
 @media (max-width: 768px) {
-  .parent-item-navbar {
+  /* TOP NAVBAR: LOGO ONLY */
+  .mytutor-navbar-header {
+    padding: 10px 12px;
+  }
+
+  .mytutor-navbar-glass {
+    min-height: 62px;
+
+    padding: 10px 17px;
+
+    border-radius: 23px;
+
+    background: rgba(255, 255, 255, 0.48);
+  }
+
+  .mytutor-navbar-logo {
+    width: 125px;
+  }
+
+  .mytutor-desktop-nav,
+  .mytutor-navbar-consult {
     display: none;
-    position: absolute;
-    top: 40px;
+  }
+
+  /* ========================================
+     BOTTOM NAVBAR CONTAINER
+  ======================================== */
+
+  .mytutor-bottom-navbar {
+    display: block;
+
+    position: fixed;
+
     left: 0;
+    right: 0;
+
+    bottom: calc(10px + env(safe-area-inset-bottom));
+
+    z-index: 1000;
+
     width: 100%;
-    background-color: white;
-    flex-direction: column;
+    padding: 0 12px;
+
+    pointer-events: none;
+  }
+
+  .mytutor-bottom-inner {
+    display: flex;
     align-items: center;
-    gap: 40px;
-    transform: translateY(-100%);
-    padding: 20px 0;
-    border-radius: 10px;
-    transition: all 0.5s;
-    margin-top: 20px;
-    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+
+    gap: 8px;
+
+    width: 100%;
+    max-width: 440px;
+
+    margin: 0 auto;
+
+    pointer-events: auto;
   }
 
-  /* Show menu when hamburger is clicked */
-  .parent-item-navbar.open {
-    display: flex;
-    transform: translateY(0);
-    padding-left: 0;
-  }
+  /* ========================================
+     MAIN FROSTED GLASS NAVIGATION
+  ======================================== */
 
-  /* Hamburger visible in mobile view */
-  .hamburger {
-    display: flex;
-    cursor: pointer;
-  }
-
-  .logo-navbar {
-    width: 30%;
-  }
-
-  .container-navbar {
-    gap: 100px;
-    padding-top: 14px;
-    padding-bottom: 14px;
-  }
-
-  /* Dropdown Styles for Mobile */
-  .dropdown-menu {
+  .mytutor-mobile-glass-nav {
     position: relative;
-    margin-top: 10px;
-    width: 100%;
-    padding: 0;
+    isolation: isolate;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+
+    flex: 1 1 0;
+    min-width: 0;
+
+    padding: 6px;
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 100px;
+
+    background: rgba(255, 255, 255, 0.34);
+
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+
+    box-shadow:
+      0 8px 28px rgba(20, 55, 110, 0.17),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Make dropdown items fit within mobile */
-  .dropdown-item a {
-    padding: 5px;
-    font-size: 14px;
+  /* ========================================
+     GLASS SURFACE
+  ======================================== */
+
+  .mytutor-glass-surface {
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.025) 60%,
+      transparent
+    );
   }
-  .item-navbar {
+
+  /* ========================================
+     MOVING INDICATOR TRACK
+  ======================================== */
+
+  .mytutor-indicator-track {
+    position: absolute;
+
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    right: 6px;
+
+    z-index: 0;
+
+    pointer-events: none;
+  }
+
+  /* ========================================
+     LIQUID GLASS ACTIVE INDICATOR
+  ======================================== */
+
+  .mytutor-liquid-indicator {
+    position: relative;
+
+    height: 100%;
+
+    overflow: hidden;
+    border-radius: 100px;
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    /* Transparan, bukan putih solid */
+    background: rgba(255, 255, 255, 0.1);
+
+    -webkit-backdrop-filter: blur(13px) saturate(180%) brightness(1.1);
+
+    backdrop-filter: blur(13px) saturate(180%) brightness(1.1);
+
+    box-shadow:
+      0 3px 13px rgba(15, 35, 80, 0.16),
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      inset 0 -2px 4px rgba(25, 60, 110, 0.12);
+
+    will-change: transform;
+
+    transition: transform 540ms cubic-bezier(0.22, 1.3, 0.36, 1);
+  }
+
+  .mytutor-liquid-indicator.is-dragging {
+    transition: none;
+  }
+
+  /* TOP GLASS HIGHLIGHT */
+  .mytutor-liquid-highlight {
+    position: absolute;
+
+    top: 1px;
+    left: 12%;
+    right: 12%;
+
+    height: 35%;
+
+    border-radius: 100px 100px 0 0;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.32),
+      rgba(255, 255, 255, 0.06),
+      transparent
+    );
+  }
+
+  /* REFRACTIVE EDGES */
+  .mytutor-liquid-refraction {
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    box-shadow:
+      inset 1px 1px 3px rgba(255, 255, 255, 0.38),
+      inset -2px -2px 5px rgba(20, 50, 100, 0.12);
+  }
+
+  /* BOTTOM LIGHT */
+  .mytutor-liquid-bottomlight {
+    position: absolute;
+
+    bottom: 1px;
+    left: 22%;
+    right: 22%;
+
+    height: 1px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.48),
+      transparent
+    );
+  }
+
+  /* ========================================
+     NAVIGATION ITEMS
+  ======================================== */
+
+  .mytutor-mobile-item {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+
+    min-width: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    padding: 11px 2px;
+
+    border: 0;
+    border-radius: 100px;
+
+    background: transparent;
+
+    color: #64748b;
+
+    text-decoration: none;
     text-align: center;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition: color 220ms ease;
   }
-  .dropdown-item {
-    padding: 5px 40px;
+
+  .mytutor-mobile-item.is-active {
+    color: #0455c0;
   }
-  .container-navbar {
-    padding-top: 10px;
-    padding-left: 3%;
-    padding-right: 3%;
-    padding-bottom: 10px;
+
+  .mytutor-mobile-item:focus-visible {
+    outline: 2px solid #1d7eff;
+    outline-offset: -2px;
   }
-  .line {
-    height: 2px;
+
+  /* ========================================
+     LIQUID ICON ZOOM
+  ======================================== */
+
+  .mytutor-mobile-icon {
+    display: flex;
+
+    width: 25px;
+    height: 22px;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    color: #64748b;
+
+    will-change: transform;
+
+    transition:
+      transform 460ms cubic-bezier(0.2, 1.35, 0.35, 1),
+      color 200ms ease;
   }
-  .btn-navbar {
+
+  .mytutor-mobile-icon.is-dragging {
+    transition:
+      transform 70ms linear,
+      color 100ms linear;
+  }
+
+  .mytutor-mobile-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mytutor-mobile-label {
+    display: block;
+
     width: 100%;
-    font-size: 14px;
+    min-width: 0;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    color: inherit;
+
+    font-size: 9px;
+    font-weight: 500;
+    line-height: 1.2;
+
+    transform-origin: center;
+
+    transition: transform 460ms cubic-bezier(0.2, 1.35, 0.35, 1);
+  }
+
+  /* ========================================
+     MOBILE WHATSAPP GLASS BUTTON
+  ======================================== */
+
+  .mytutor-mobile-consult {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+
+    flex: 0 0 56px;
+
+    width: 56px;
+    height: 56px;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+
+    background: rgba(0, 179, 60, 0.78);
+
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+
+    color: white;
+    text-decoration: none;
+
+    box-shadow:
+      0 8px 24px rgba(0, 130, 55, 0.23),
+      inset 0 1px 0 rgba(255, 255, 255, 0.48);
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mytutor-mobile-consult::before {
+    content: "";
+
+    position: absolute;
+
+    top: 1px;
+    left: 16%;
+    right: 16%;
+
+    height: 38%;
+
+    border-radius: 100px;
+
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.23),
+      transparent
+    );
+
+    pointer-events: none;
+  }
+
+  .mytutor-mobile-consult svg {
+    position: relative;
+    z-index: 1;
+  }
+
+  .mytutor-mobile-consult:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+  .mytutor-bottom-navbar {
+    padding: 0 8px;
+  }
+
+  .mytutor-bottom-inner {
+    gap: 6px;
+  }
+
+  .mytutor-mobile-glass-nav {
+    padding: 5px;
+  }
+
+  .mytutor-indicator-track {
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+  }
+
+  .mytutor-mobile-item {
+    padding: 11px 1px;
+  }
+
+  .mytutor-mobile-label {
+    font-size: 8px;
+  }
+
+  .mytutor-mobile-consult {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mytutor-liquid-indicator,
+  .mytutor-mobile-icon,
+  .mytutor-mobile-label,
+  .mytutor-navbar-glass,
+  .mytutor-navbar-consult {
+    transition-duration: 0.01ms !important;
   }
 }
