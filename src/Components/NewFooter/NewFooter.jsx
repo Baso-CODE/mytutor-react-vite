@@ -11,9 +11,8 @@ import {
 } from "lucide-react";
 
 import { ctaBottomListDummy } from "../../data/ctaBottomListDummy";
-import { selectContactCsData } from "../../lib/features/contactCsSlice";
-import { useAppSelector } from "../../lib/hooks";
 
+import useRotatingContacts from "../../lib/useRotatingContacts";
 import "./NewFooter.css";
 
 const OFFICE_ADDRESS =
@@ -45,10 +44,11 @@ const featuredPrograms = [
 ];
 
 const NewFooter = () => {
-  const contactData = useAppSelector(selectContactCsData);
+  const { rotatedContacts, isReady } = useRotatingContacts(ctaBottomListDummy);
 
-  const finalUrl =
-    contactData?.linkCTA || ctaBottomListDummy[0]?.linkCTA || "#";
+  const activeCs = isReady ? rotatedContacts[0] : null;
+
+  const finalUrl = activeCs?.linkCTA;
 
   return (
     <footer className="new__footer-section">
@@ -117,34 +117,35 @@ const NewFooter = () => {
             </p>
 
             <div className="new__footer-contact-list">
-              {ctaBottomListDummy.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.linkCTA}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="new__footer-contact-item"
-                  aria-label={`Hubungi ${item.adminName} melalui WhatsApp`}>
-                  <span className="new__footer-contact-icon">
-                    <MessageCircle size={17} strokeWidth={2} />
-                  </span>
-
-                  <span className="new__footer-contact-detail">
-                    <span className="new__footer-contact-name">
-                      {item.adminName}
+              {isReady &&
+                rotatedContacts.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.linkCTA}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="new__footer-contact-item"
+                    aria-label={`Hubungi ${item.adminName} melalui WhatsApp`}>
+                    <span className="new__footer-contact-icon">
+                      <MessageCircle size={17} strokeWidth={2} />
                     </span>
 
-                    <span className="new__footer-contact-phone">
-                      {item.phoneNumber}
-                    </span>
-                  </span>
+                    <span className="new__footer-contact-detail">
+                      <span className="new__footer-contact-name">
+                        {item.adminName}
+                      </span>
 
-                  <ArrowUpRight
-                    size={16}
-                    className="new__footer-contact-arrow"
-                  />
-                </a>
-              ))}
+                      <span className="new__footer-contact-phone">
+                        {item.phoneNumber}
+                      </span>
+                    </span>
+
+                    <ArrowUpRight
+                      size={16}
+                      className="new__footer-contact-arrow"
+                    />
+                  </a>
+                ))}
             </div>
           </div>
         </div>
@@ -185,6 +186,8 @@ const NewFooter = () => {
         </div>
 
         {/* PROMO IMAGE */}
+
+        {/* PROMO IMAGE */}
         <div className="new__footer-column promo-image-column">
           <div className="new__footer-section-label">MULAI BELAJAR</div>
 
@@ -194,35 +197,58 @@ const NewFooter = () => {
             Mulai perjalanan belajar bersama tutor pilihan Alfa Privat.
           </p>
 
-          <a
-            href={finalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="new__footer-promo-link"
-            aria-label="Daftar dan konsultasi program Alfa Privat">
-            <img
-              src="/images/image-cta-footer.webp"
-              alt="Promo Alfa Privat - Ayo daftar dan bergabung belajar di Alfa Privat"
-              className="new__footer-promo-image"
-              loading="lazy"
-            />
+          {/* PROMO IMAGE CTA */}
+          {finalUrl ? (
+            <a
+              href={finalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="new__footer-promo-link"
+              aria-label={`Konsultasi program Alfa Privat dengan ${activeCs.adminName}`}>
+              <img
+                src="/images/image-cta-footer.webp"
+                alt="Promo Alfa Privat - Ayo daftar dan bergabung belajar di Alfa Privat"
+                className="new__footer-promo-image"
+                loading="lazy"
+              />
 
-            <div className="new__footer-promo-overlay">
-              <span>Konsultasi Sekarang</span>
-
-              <ArrowUpRight size={17} />
+              <div className="new__footer-promo-overlay">
+                <span>Konsultasi Sekarang</span>
+                <ArrowUpRight size={17} />
+              </div>
+            </a>
+          ) : (
+            <div className="new__footer-promo-link" aria-busy={!isReady}>
+              <img
+                src="/images/image-cta-footer.webp"
+                alt="Promo Alfa Privat"
+                className="new__footer-promo-image"
+                loading="lazy"
+              />
             </div>
-          </a>
+          )}
 
-          <a
-            href={finalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="new__footer-main-cta">
-            <Phone size={17} />
-            <span>Hubungi Konsultan</span>
-            <ArrowUpRight size={16} />
-          </a>
+          {/* MAIN CONSULTATION CTA */}
+          {finalUrl ? (
+            <a
+              href={finalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="new__footer-main-cta"
+              aria-label={`Hubungi ${activeCs.adminName} melalui WhatsApp`}>
+              <Phone size={17} />
+              <span>Hubungi Konsultan</span>
+              <ArrowUpRight size={16} />
+            </a>
+          ) : (
+            <div
+              className="new__footer-main-cta"
+              aria-disabled="true"
+              aria-busy={!isReady}>
+              <Phone size={17} />
+              <span>Memuat Konsultan...</span>
+            </div>
+          )}
         </div>
       </div>
 

@@ -255,7 +255,7 @@
   right: 0;
   bottom: 79px;
 
-  width: 370px;
+  width: 380px;
   max-width: calc(100vw - 24px);
 
   overflow: hidden;
@@ -477,7 +477,7 @@
   display: flex;
   flex-direction: column;
 
-  gap: 10px;
+  gap: 6px;
 
   max-height: min(330px, 45vh);
   overflow-y: auto;
@@ -824,5 +824,94 @@
   .mytutor-wa-close,
   .mytutor-wa-promo {
     transition-duration: 0.01ms;
+  }
+}
+
+/* ==========================================
+   FLOATING WA - DISPLAY 4 CUSTOMER SERVICE
+   COMPACT LIQUID GLASS POPUP
+========================================== */
+
+.mytutor-wa-service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  max-height: none;
+  overflow: visible;
+}
+
+/* Card sedikit lebih compact */
+.mytutor-wa-service-link {
+  min-height: 62px;
+  padding: 9px 11px;
+  gap: 10px;
+}
+
+/* Icon */
+.mytutor-wa-service-icon {
+  width: 40px;
+  height: 40px;
+  flex-basis: 40px;
+  border-radius: 13px;
+}
+
+.mytutor-wa-service-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Popup tidak melampaui layar */
+.mytutor-wa-popup {
+  max-height: calc(100dvh - 125px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 768px) {
+  .mytutor-wa-popup {
+    width: min(350px, calc(100vw - 24px));
+
+    max-height: calc(100dvh - 185px - env(safe-area-inset-bottom));
+
+    overflow-y: auto;
+  }
+
+  .mytutor-wa-popup-inner {
+    padding: 14px;
+  }
+
+  .mytutor-wa-divider {
+    margin: 12px 0;
+  }
+
+  .mytutor-wa-service-list {
+    max-height: none;
+    overflow: visible;
+    gap: 5px;
+  }
+
+  .mytutor-wa-service-link {
+    min-height: 58px;
+    padding: 8px 10px;
+  }
+
+  .mytutor-wa-service-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .mytutor-wa-service-name {
+    font-size: 12px;
+  }
+
+  .mytutor-wa-service-phone {
+    font-size: 11px;
+  }
+
+  /* Informasi role sudah jelas dari heading popup */
+  .mytutor-wa-service-role {
+    display: none;
   }
 }

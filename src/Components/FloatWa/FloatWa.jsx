@@ -8,7 +8,42 @@ import { useAppSelector } from "../../lib/hooks";
 
 import { getDataListCTAFooter } from "../../Request/FooterCTA/getDataListFooterCTA.request";
 
+import { ctaBottomListDummy } from "../../data/ctaBottomListDummy";
 import "./FloatWa.css";
+
+const ROTATION_STORAGE_KEY = "mytutor_floatwa_cs_rotation";
+
+// Mencegah rotasi ganda akibat React Strict Mode.
+let rotationInitialized = false;
+let pageRotationIndex = 0;
+
+const normalizePhone = (phone = "") =>
+  String(phone).replace(/\D/g, "").replace(/^0/, "62");
+
+// Gabungkan data dummy dan API.
+// Empat CS tetap tersedia meskipun API belum
+// mengembalikan semua kontak.
+const mergeContacts = (apiContacts = []) => {
+  const map = new Map();
+
+  ctaBottomListDummy.forEach((contact) => {
+    map.set(normalizePhone(contact.phoneNumber), contact);
+  });
+
+  apiContacts.forEach((contact) => {
+    const key = normalizePhone(contact?.phoneNumber);
+    if (!key) return;
+
+    const previous = map.get(key);
+
+    map.set(key, {
+      ...previous,
+      ...contact,
+    });
+  });
+
+  return Array.from(map.values());
+};
 
 const FloatWa = () => {
   // ==========================================
@@ -24,11 +59,48 @@ const FloatWa = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
-  const [dataListCTABottom, setDataListCTABottom] = useState([]);
+  const [dataListCTABottom, setDataListCTABottom] = useState(() =>
+    mergeContacts(),
+  );
+
+  const [rotationIndex, setRotationIndex] = useState(pageRotationIndex);
 
   const closeTimerRef = useRef(null);
   const modalRef = useRef(null);
   const triggerRef = useRef(null);
+
+  // ==========================================
+  // ROTASI CUSTOMER SERVICE PER PAGE RELOAD
+  // ==========================================
+
+  useEffect(() => {
+    const total = ctaBottomListDummy.length;
+
+    if (total === 0) return;
+
+    // Hanya menghitung rotasi satu kali
+    // selama halaman browser ini dimuat.
+    if (!rotationInitialized) {
+      rotationInitialized = true;
+
+      try {
+        const saved = localStorage.getItem(ROTATION_STORAGE_KEY);
+
+        const previous = saved === null ? -1 : Number(saved);
+
+        pageRotationIndex =
+          Number.isInteger(previous) && previous >= 0
+            ? (previous + 1) % total
+            : 0;
+
+        localStorage.setItem(ROTATION_STORAGE_KEY, String(pageRotationIndex));
+      } catch {
+        pageRotationIndex = 0;
+      }
+    }
+
+    setRotationIndex(pageRotationIndex);
+  }, []);
 
   // ==========================================
   // FETCH CUSTOMER SERVICE
@@ -42,7 +114,9 @@ const FloatWa = () => {
         const result = await getDataListCTAFooter();
 
         if (isMounted) {
-          setDataListCTABottom(Array.isArray(result?.data) ? result.data : []);
+          const apiContacts = Array.isArray(result?.data) ? result.data : [];
+
+          setDataListCTABottom(mergeContacts(apiContacts));
         }
       } catch (error) {
         console.error("Gagal mengambil daftar Customer Service:", error);
@@ -144,6 +218,11 @@ const FloatWa = () => {
     };
   }, []);
 
+  const rotatedContacts = [
+    ...dataListCTABottom.slice(rotationIndex),
+    ...dataListCTABottom.slice(0, rotationIndex),
+  ];
+
   // ==========================================
   // RENDER
   // ==========================================
@@ -213,7 +292,7 @@ const FloatWa = () => {
 
             {/* CUSTOMER SERVICE LIST */}
             <ul className="mytutor-wa-service-list">
-              {dataListCTABottom.map((item, index) => (
+              {rotatedContacts.map((item, index) => (
                 <li
                   key={item?.id ?? `${item?.adminName}-${index}`}
                   className="mytutor-wa-service-item">
