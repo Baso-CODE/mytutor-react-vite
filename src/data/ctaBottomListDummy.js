@@ -21,10 +21,10 @@ export const ctaBottomListDummy = [
   },
   {
     id: "b3e48e7c-9a21-4a58-a2b7-834d27c6c901",
-    adminName: "Ms. Rika",
+    adminName: "Ms. Eva",
     phoneNumber: "0819-3206-8668",
     linkCTA:
-      "https://api.whatsapp.com/send?phone=6281932068668&text=Hallo%20Ms.%20Rika%20https://mytutor.alfaprivat.com/,%20mau%20tanya%20program%20belajar%20yang%20tersedia%20di%20ALFA",
+      "https://api.whatsapp.com/send?phone=6281932068668&text=Hallo%20Ms.%20Eva%20https://mytutor.alfaprivat.com/,%20mau%20tanya%20program%20belajar%20yang%20tersedia%20di%20ALFA",
     ket: "CS Alfa",
     createdAt: "2025-09-09T09:05:22.000Z",
     updatedAt: "2025-09-30T02:20:14.000Z",
