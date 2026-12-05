@@ -81,3 +81,118 @@
     font-weight: 600;
   }
 }
+
+/* ==========================================
+   DYNAMIC REGIONAL SEO CONTENT
+========================================== */
+
+.mytutor-sistem-belajar-heading {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.mytutor-sistem-belajar-heading .title-sistem-belajar {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.mytutor-sistem-belajar-heading .child-title-sistem-belajar {
+  width: 100%;
+  max-width: 780px;
+  margin: 12px auto 0;
+  color: #475569;
+  font-family: "Poppins", sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* UNIVERSITY HEADING */
+
+.container-sistem-belajar .title-logo-univ {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .mytutor-sistem-belajar-heading .title-sistem-belajar {
+    font-size: 26px;
+  }
+
+  .mytutor-sistem-belajar-heading .child-title-sistem-belajar {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .mytutor-sistem-belajar-heading {
+    margin-bottom: 22px;
+  }
+
+  .mytutor-sistem-belajar-heading .title-sistem-belajar {
+    font-size: 22px;
+  }
+
+  .mytutor-sistem-belajar-heading .child-title-sistem-belajar {
+    margin-top: 8px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .container-sistem-belajar .title-logo-univ {
+    font-size: 19px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+  .mytutor-sistem-belajar-heading .title-sistem-belajar {
+    font-size: 20px;
+  }
+
+  .mytutor-sistem-belajar-heading .child-title-sistem-belajar {
+    font-size: 13px;
+  }
+
+  .container-sistem-belajar .title-logo-univ {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+.dark .mytutor-sistem-belajar-heading .title-sistem-belajar,
+.dark .container-sistem-belajar .title-logo-univ {
+  color: #f1f5f9;
+}
+
+.dark .mytutor-sistem-belajar-heading .child-title-sistem-belajar {
+  color: #cbd5e1;
+}

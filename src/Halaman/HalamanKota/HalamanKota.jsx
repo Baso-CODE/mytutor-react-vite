@@ -215,18 +215,18 @@ const HalamanKota = () => {
       <Suspense fallback={<SectionLoader />}>
         <SlideLogoSekolah />
         <AboutUs />
-        <WhenWeNeedTeacher />
-        <SistemBelajar />
-        <ProgramBelajar />
+        <WhenWeNeedTeacher wilayah={formattedKota} />
+        <SistemBelajar wilayah={formattedKota} />
+        <ProgramBelajar wilayah={formattedKota} />
         <Keunggulan />
         <ListSekolah />
         <Kurikulum />
-        <Mapel />
-        <AlasanMemilihAlfa />
-        <Tutor />
-        <SuccessStory />
+        <Mapel wilayah={formattedKota} />
+        <AlasanMemilihAlfa wilayah={formattedKota} />
+        <Tutor wilayah={formattedKota} />
+        <SuccessStory wilayah={formattedKota} />
         <Testimoni />
-        <TestimoniOrtuSiswa />
+        <TestimoniOrtuSiswa wilayah={formattedKota} />
         <Gallery />
         <AlurPendaftaran />
         <Faq />

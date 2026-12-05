@@ -1,5 +1,9 @@
 import "./ProgramBelajar.css";
 
+// ==========================================
+// PROGRAM DATA
+// ==========================================
+
 const programData = [
   {
     id: 1,
@@ -49,20 +53,110 @@ const programData = [
   },
 ];
 
-const ProgramBelajar = () => {
+// ==========================================
+// DETERMINISTIC CONTENT VARIATION
+// ==========================================
+
+const getRegionSeed = (region) => {
+  return Array.from(region.toLowerCase()).reduce(
+    (hash, char) => (Math.imul(31, hash) + char.charCodeAt(0)) >>> 0,
+    0,
+  );
+};
+
+// ==========================================
+// PROGRAM BELAJAR COMPONENT
+// ==========================================
+
+const ProgramBelajar = ({ wilayah = "" }) => {
+  // ========================================
+  // NORMALIZE REGION
+  // ========================================
+
+  const regionName = typeof wilayah === "string" ? wilayah.trim() : "";
+
+  const hasRegion = regionName.length > 0;
+
+  // ========================================
+  // DYNAMIC REGIONAL SEO CONTENT
+  // ========================================
+
+  const contentVariations = [
+    {
+      title: `Pilihan Program Les Privat di ${regionName}`,
+      description: `Temukan berbagai program belajar Alfa Privat untuk siswa di ${regionName}, mulai dari jenjang TK/PAUD, SD, SMP, SMA, hingga persiapan masuk perguruan tinggi dan sekolah kedinasan.`,
+    },
+    {
+      title: `Program Belajar Alfa Privat untuk Siswa di ${regionName}`,
+      description: `Setiap jenjang pendidikan memiliki kebutuhan belajar yang berbeda. Kenali pilihan program Alfa Privat untuk mendukung perjalanan akademik siswa di ${regionName} sesuai tujuan pembelajarannya.`,
+    },
+    {
+      title: `Program Les Privat Berbagai Jenjang di ${regionName}`,
+      description: `Alfa Privat menyediakan pilihan program pembelajaran mulai dari pendidikan usia dini, pendampingan materi sekolah, persiapan seleksi pendidikan tinggi, hingga pengembangan kemampuan bahasa asing untuk siswa di ${regionName}.`,
+    },
+    {
+      title: `Temukan Program Belajar yang Tepat di ${regionName}`,
+      description: `Bagi orang tua dan siswa di ${regionName}, memilih program les privat yang sesuai merupakan langkah penting dalam merencanakan kebutuhan akademik. Jelajahi berbagai pilihan program belajar bersama Alfa Privat.`,
+    },
+    {
+      title: `Pilihan Bimbingan Belajar untuk Berbagai Jenjang di ${regionName}`,
+      description: `Kenali program pendampingan belajar Alfa Privat bagi siswa di ${regionName}, baik untuk memahami materi sekolah, mempersiapkan ujian masuk perguruan tinggi, maupun meningkatkan kemampuan bahasa asing.`,
+    },
+  ];
+
+  // ========================================
+  // SELECT CONTENT BASED ON REGION
+  // ========================================
+
+  const selectedContent = hasRegion
+    ? contentVariations[
+        getRegionSeed(`${regionName}-program-belajar`) %
+          contentVariations.length
+      ]
+    : {
+        title: "Program Belajar Terlengkap Bersama Alfa Privat",
+        description: "",
+      };
+
+  // ========================================
+  // DYNAMIC IMAGE ALT
+  // ========================================
+
+  const getProgramImageAlt = (program) => {
+    if (!hasRegion) {
+      return program.alt;
+    }
+
+    return `Informasi program ${program.alt} Alfa Privat untuk siswa di ${regionName}`;
+  };
+
+  // ========================================
+  // RENDER
+  // ========================================
+
   return (
     <section className="program-belajar-section">
       <div className="container-program">
-        <h2 className="program-title">
-          Program Belajar Terlengkap Bersama Alfa Privat
-        </h2>
+        {/* DYNAMIC REGIONAL HEADER */}
+        <div className="program-belajar-heading">
+          <h2 className="program-title">{selectedContent.title}</h2>
+
+          {selectedContent.description && (
+            <p className="program-belajar-description">
+              {selectedContent.description}
+            </p>
+          )}
+        </div>
+
+        {/* PROGRAM GRID */}
         <div className="program-grid">
           {programData.map((program) => (
             <div key={program.id} className="program-card">
               <img
                 loading="lazy"
+                decoding="async"
                 src={program.image}
-                alt={program.alt}
+                alt={getProgramImageAlt(program)}
                 className="program-image"
               />
             </div>

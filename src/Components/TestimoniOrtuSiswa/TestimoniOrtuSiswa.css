@@ -1,29 +1,43 @@
-/* =========================================================
-   TESTIMONI SECTION
-========================================================= */
+/* ==========================================
+   TESTIMONI ORANG TUA SISWA
+   MY TUTOR - LIQUID GLASS SWIPER
+========================================== */
 
 .testimoni-section {
+  width: 100%;
   background-color: #ffffff;
-  padding: 70px 10%;
+  padding: 65px 10%;
   font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
 }
 
+.testimoni-section *,
+.testimoni-section *::before,
+.testimoni-section *::after,
+.testimoni-lightbox *,
+.testimoni-lightbox *::before,
+.testimoni-lightbox *::after {
+  box-sizing: border-box;
+}
+
 .testimoni-container {
   width: 100%;
   max-width: 1280px;
+  min-width: 0;
   margin: 0 auto;
 }
 
-/* =========================================================
+/* ==========================================
    HEADER
-========================================================= */
+========================================== */
 
 .testimoni-header {
   max-width: 720px;
-  margin: 0 auto 40px;
+  margin: 0 auto 30px;
   text-align: center;
 }
 
@@ -34,7 +48,7 @@
 
   font-size: 30px;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.35;
 
   text-transform: uppercase;
 }
@@ -48,54 +62,108 @@
   line-height: 1.8;
 }
 
-/* =========================================================
-   GRID
-========================================================= */
+/* ==========================================
+   CAROUSEL CONTAINER
+========================================== */
 
-.testimoni-grid {
-  display: grid;
+.testimoni-carousel {
+  position: relative;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  min-width: 0;
 
-  gap: 24px;
+  margin: 0 auto;
 }
 
-/* =========================================================
-   CARD
-========================================================= */
+.testimoni-carousel-track {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 0 56px;
+}
+
+.testimoni-swiper {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  padding: 5px 2px 10px;
+}
+
+.testimoni-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.testimoni-swiper .swiper-slide {
+  display: flex;
+  height: auto;
+  min-width: 0;
+}
+
+/* ==========================================
+   LIQUID GLASS CARD
+========================================== */
 
 .testimoni-card {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
   width: 100%;
+  height: 100%;
+  min-width: 0;
 
   padding: 0;
 
   overflow: hidden;
 
-  border: 0;
+  border: 1px solid rgba(203, 213, 225, 0.5);
   border-radius: 20px;
 
-  background-color: #f8fafc;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(239, 246, 255, 0.48)
+  );
+
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 
   text-align: left;
+  font-family: inherit;
 
-  cursor: pointer;
-
-  box-shadow: 0 10px 30px -20px rgba(15, 23, 42, 0.35);
+  cursor: zoom-in;
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    border-color 300ms ease,
+    box-shadow 300ms ease;
 }
 
 .testimoni-card:hover {
-  transform: translateY(-5px);
+  border-color: rgba(110, 170, 255, 0.6);
 
-  box-shadow: 0 20px 40px -22px rgba(4, 85, 192, 0.38);
+  box-shadow:
+    0 10px 26px rgba(4, 85, 192, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-/* =========================================================
-   IMAGE
-========================================================= */
+.testimoni-card:focus-visible {
+  outline: 2px solid #1d7eff;
+  outline-offset: -3px;
+}
+
+/* ==========================================
+   TESTIMONIAL IMAGE
+========================================== */
 
 .testimoni-image-wrapper {
   position: relative;
@@ -104,9 +172,11 @@
 
   aspect-ratio: 4 / 5;
 
+  flex-shrink: 0;
+
   overflow: hidden;
 
-  background-color: #eef2f7;
+  background-color: #f1f5f9;
 }
 
 .testimoni-image {
@@ -115,81 +185,103 @@
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
+  object-fit: contain;
 
-  transition: transform 0.5s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+
+  transition: transform 450ms ease;
 }
 
 .testimoni-card:hover .testimoni-image {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
-/* =========================================================
-   IMAGE HOVER OVERLAY
-========================================================= */
+/* ==========================================
+   GLASS REFLECTION
+========================================== */
 
-.testimoni-overlay {
+.testimoni-card-reflection {
   position: absolute;
   inset: 0;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  pointer-events: none;
 
-  background-color: rgba(0, 0, 0, 0);
-
-  transition: background-color 0.3s ease;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.1),
+    transparent 40%
+  );
 }
 
-.testimoni-card:hover .testimoni-overlay {
-  background-color: rgba(0, 0, 0, 0.25);
-}
+/* ==========================================
+   LIQUID GLASS ZOOM ICON
+========================================== */
 
 .testimoni-zoom {
+  position: absolute;
+  z-index: 2;
+
+  right: 10px;
+  bottom: 10px;
+
   display: flex;
-
-  width: 44px;
-  height: 44px;
-
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  width: 36px;
+  height: 36px;
 
+  border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 50%;
 
-  background-color: rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.4);
+
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 
   color: #ffffff;
 
-  opacity: 0;
-
-  transform: translateY(8px);
-
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
 
   transition:
-    opacity 0.3s ease,
-    transform 0.3s ease,
-    background-color 0.3s ease;
+    background 250ms ease,
+    transform 250ms ease;
 }
 
 .testimoni-card:hover .testimoni-zoom {
-  opacity: 1;
-  transform: translateY(0);
+  background: rgba(4, 85, 192, 0.8);
+  transform: scale(1.08);
 }
 
-/* =========================================================
-   INFO
-========================================================= */
+.testimoni-zoom svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ==========================================
+   STUDENT INFORMATION
+========================================== */
 
 .testimoni-info {
-  padding: 14px 16px 16px;
+  position: relative;
 
-  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 
-  background-color: #ffffff;
+  width: 100%;
+  min-width: 0;
+
+  padding: 13px 15px 15px;
+
+  border-top: 1px solid rgba(226, 232, 240, 0.7);
+
+  background: rgba(255, 255, 255, 0.6);
 }
 
 .testimoni-student-name {
@@ -201,6 +293,7 @@
 
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
 
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -208,11 +301,12 @@
 
 .testimoni-meta {
   display: flex;
+  flex-wrap: wrap;
 
   align-items: center;
   justify-content: space-between;
 
-  gap: 12px;
+  gap: 6px 10px;
 
   margin-top: 7px;
 }
@@ -220,24 +314,31 @@
 .testimoni-parent-name {
   min-width: 0;
 
-  overflow: hidden;
-
   color: #64748b;
 
   font-size: 12px;
+  line-height: 1.5;
 
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
+
+/* BLUE GLASS GRADE BADGE */
 
 .testimoni-grade {
   flex-shrink: 0;
 
-  padding: 5px 10px;
+  padding: 4px 9px;
 
   border-radius: 100px;
+  border: 1px solid rgba(147, 197, 253, 0.4);
 
-  background-color: #eff6ff;
+  background: linear-gradient(
+    145deg,
+    rgba(239, 246, 255, 0.95),
+    rgba(219, 234, 254, 0.6)
+  );
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
 
   color: #0455c0;
 
@@ -245,146 +346,558 @@
   font-weight: 600;
 }
 
-/* =========================================================
-   LIGHTBOX
-========================================================= */
+/* ==========================================
+   CUSTOM LIQUID GLASS NAVIGATION
+========================================== */
+
+.testimoni-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(227, 239, 255, 0.75)
+  );
+
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+
+  box-shadow:
+    0 5px 18px rgba(4, 85, 192, 0.13),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(4, 85, 192, 0.05);
+
+  color: #0455c0;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    scale 250ms ease;
+}
+
+.testimoni-nav:hover {
+  background: rgba(219, 234, 254, 0.9);
+
+  border-color: rgba(147, 197, 253, 0.8);
+
+  box-shadow:
+    0 8px 22px rgba(4, 85, 192, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+.testimoni-nav:active {
+  scale: 0.92;
+}
+
+.testimoni-nav:focus-visible {
+  outline: 2px solid #1d7eff;
+  outline-offset: 3px;
+}
+
+.testimoni-nav svg {
+  display: block;
+
+  width: 23px;
+  height: 23px;
+
+  flex-shrink: 0;
+}
+
+/* DESKTOP NAVIGATION POSITION */
+
+.testimoni-nav-prev,
+.testimoni-nav-next {
+  position: absolute;
+
+  top: 50%;
+
+  z-index: 5;
+
+  transform: translateY(-50%);
+}
+
+.testimoni-nav-prev {
+  left: 0;
+}
+
+.testimoni-nav-next {
+  right: 0;
+}
+
+.testimoni-mobile-nav {
+  display: none;
+}
+
+/* ==========================================
+   CUSTOM PAGINATION
+========================================== */
+
+.testimoni-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  gap: 12px;
+
+  margin-top: 16px;
+}
+
+.testimoni-pagination {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  gap: 3px;
+}
+
+.testimoni-pagination-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 23px;
+  height: 28px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 100px;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: width 300ms ease;
+}
+
+.testimoni-pagination-button span {
+  display: block;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 100px;
+
+  background: #cbd5e1;
+
+  transition:
+    width 300ms ease,
+    background 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.testimoni-pagination-button:hover span {
+  background: #93c5fd;
+}
+
+.testimoni-pagination-button.is-active {
+  width: 35px;
+}
+
+.testimoni-pagination-button.is-active span {
+  width: 28px;
+
+  background: linear-gradient(90deg, #1d7eff, #0455c0);
+
+  box-shadow: 0 2px 6px rgba(4, 85, 192, 0.25);
+}
+
+.testimoni-pagination-button:focus-visible {
+  outline: 2px solid #1d7eff;
+  outline-offset: 2px;
+}
+
+/* SWIPE INSTRUCTION */
+
+.testimoni-swipe-note {
+  margin: 7px auto 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+/* ==========================================
+   FULLSCREEN LIGHTBOX
+   NATIVE DIALOG
+========================================== */
 
 .testimoni-lightbox {
   position: fixed;
   inset: 0;
 
-  z-index: 9999;
+  width: 100%;
+  max-width: none;
 
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+
+  padding: calc(16px + env(safe-area-inset-top)) 16px
+    calc(16px + env(safe-area-inset-bottom));
+
+  border: 0;
+
+  background: transparent;
+
+  overflow: auto;
+
+  font-family: "Poppins", sans-serif;
+}
+
+.testimoni-lightbox:not([open]) {
+  display: none;
+}
+
+.testimoni-lightbox[open] {
   display: flex;
 
   align-items: center;
   justify-content: center;
-
-  padding: 24px;
-
-  background-color: rgba(0, 0, 0, 0.82);
-
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-
-  animation: testimoniFadeIn 0.2s ease;
 }
 
-@keyframes testimoniFadeIn {
-  from {
-    opacity: 0;
-  }
+.testimoni-lightbox::backdrop {
+  background: rgba(12, 23, 46, 0.72);
 
-  to {
-    opacity: 1;
-  }
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
 }
 
-/* =========================================================
-   LIGHTBOX IMAGE
-========================================================= */
+/* ==========================================
+   GLASS PANEL
+========================================== */
+
+.testimoni-lightbox-panel {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(800px, 100%);
+  max-height: 100%;
+
+  overflow: auto;
+
+  overscroll-behavior: contain;
+
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 26px;
+
+  background: rgba(245, 249, 255, 0.88);
+
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+
+  box-shadow:
+    0 24px 80px rgba(0, 12, 42, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  animation: testimoniPanelIn 320ms cubic-bezier(0.2, 1.2, 0.35, 1) both;
+}
+
+.testimoni-lightbox-reflection {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.34),
+    transparent 55%
+  );
+}
+
+/* ==========================================
+   LIGHTBOX HEADER
+========================================== */
+
+.testimoni-lightbox-header {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  gap: 15px;
+
+  padding: 16px 20px;
+}
+
+.testimoni-lightbox-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.testimoni-lightbox-heading h3 {
+  margin: 0;
+
+  color: #1e293b;
+
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.testimoni-lightbox-heading p {
+  margin: 4px 0 0;
+
+  color: #64748b;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   LIGHTBOX GLASS BUTTONS
+========================================== */
+
+.testimoni-lightbox-close,
+.testimoni-lightbox-arrow {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.5);
+
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+
+  box-shadow:
+    0 4px 14px rgba(20, 55, 110, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  color: #0455c0;
+
+  cursor: pointer;
+
+  transition:
+    transform 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.testimoni-lightbox-close:hover,
+.testimoni-lightbox-arrow:hover {
+  background: rgba(255, 255, 255, 0.9);
+
+  transform: scale(1.06);
+}
+
+.testimoni-lightbox-close:active,
+.testimoni-lightbox-arrow:active {
+  transform: scale(0.94);
+}
+
+.testimoni-lightbox-close:focus-visible,
+.testimoni-lightbox-arrow:focus-visible {
+  outline: 2px solid #1d7eff;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   LIGHTBOX IMAGE VIEWER
+========================================== */
 
 .testimoni-lightbox-content {
+  position: relative;
+  z-index: 1;
+
   display: flex;
-
-  width: 100%;
-  max-width: 800px;
-
-  max-height: 92vh;
+  flex: 1 1 auto;
 
   align-items: center;
   justify-content: center;
+
+  width: 100%;
+  min-height: 0;
+
+  padding: 8px 20px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  touch-action: pan-y pinch-zoom;
 }
 
 .testimoni-lightbox-image {
   display: block;
 
+  width: auto;
   max-width: 100%;
-  max-height: 90vh;
+
+  height: auto;
+  max-height: min(66dvh, 720px);
 
   object-fit: contain;
 
-  border-radius: 10px;
+  border-radius: 12px;
 
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  -webkit-user-drag: none;
+
+  box-shadow: 0 8px 25px rgba(10, 30, 70, 0.12);
+
+  animation: testimoniImageIn 250ms ease both;
 }
 
-/* =========================================================
-   LIGHTBOX CLOSE
-========================================================= */
+/* ==========================================
+   LIGHTBOX FOOTER
+   NAVIGATION BELOW IMAGE
+========================================== */
 
-.testimoni-lightbox-close {
-  position: fixed;
-
-  top: 24px;
-  right: 24px;
-
-  z-index: 10000;
+.testimoni-lightbox-footer {
+  position: relative;
+  z-index: 2;
 
   display: flex;
-
-  width: 44px;
-  height: 44px;
-
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
 
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
 
-  border-radius: 50%;
+  gap: 12px;
 
-  background-color: rgba(255, 255, 255, 0.12);
+  padding: 14px 20px;
 
-  color: #ffffff;
-
-  cursor: pointer;
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
 }
 
-.testimoni-lightbox-close:hover {
-  background-color: rgba(255, 255, 255, 0.22);
+.testimoni-lightbox-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 
-  transform: scale(1.05);
+  gap: 4px;
+
+  text-align: center;
 }
 
-/* =========================================================
+.testimoni-lightbox-caption span {
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.testimoni-lightbox-caption small {
+  color: #64748b;
+
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ==========================================
+   ANIMATION
+========================================== */
+
+@keyframes testimoniPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes testimoniImageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
    TABLET
-========================================================= */
+========================================== */
 
-@media only screen and (max-width: 1024px) {
+@media (min-width: 769px) and (max-width: 1024px) {
   .testimoni-section {
-    padding: 60px 6%;
+    padding: 55px 6%;
   }
 
-  .testimoni-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .testimoni-carousel-track {
+    padding: 0 48px;
+  }
 
-    gap: 18px;
+  .testimoni-nav {
+    width: 38px;
+    height: 38px;
+  }
+
+  .testimoni-nav svg {
+    width: 21px;
+    height: 21px;
   }
 }
 
-/* =========================================================
+/* ==========================================
    MOBILE
-========================================================= */
+========================================== */
 
-@media only screen and (min-width: 320px) and (max-width: 896px) {
+@media (max-width: 768px) {
   .testimoni-section {
-    padding: 50px 3%;
+    padding: 40px 3%;
   }
 
   .testimoni-header {
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
 
   .testimoni-title {
-    font-size: 20px;
-
+    font-size: 23px;
     line-height: 1.35;
   }
 
@@ -395,10 +908,12 @@
     line-height: 1.7;
   }
 
-  .testimoni-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .testimoni-carousel-track {
+    padding: 0;
+  }
 
-    gap: 12px;
+  .testimoni-swiper {
+    padding: 3px 1px 6px;
   }
 
   .testimoni-card {
@@ -417,55 +932,155 @@
     font-size: 12px;
   }
 
+  .testimoni-meta {
+    margin-top: 5px;
+    gap: 5px;
+  }
+
   .testimoni-parent-name {
     font-size: 10px;
   }
 
   .testimoni-grade {
-    padding: 4px 7px;
-
+    padding: 3px 7px;
     font-size: 9px;
   }
 
-  .testimoni-meta {
-    gap: 6px;
+  .testimoni-zoom {
+    right: 7px;
+    bottom: 7px;
+
+    width: 28px;
+    height: 28px;
   }
 
-  .testimoni-zoom {
-    width: 38px;
-    height: 38px;
+  .testimoni-zoom svg {
+    width: 15px;
+    height: 15px;
   }
+
+  /* HIDE DESKTOP NAVIGATION */
+
+  .testimoni-nav-prev,
+  .testimoni-nav-next {
+    display: none;
+  }
+
+  /* SHOW MOBILE NAVIGATION */
+
+  .testimoni-mobile-nav {
+    display: flex;
+
+    width: 34px;
+    height: 34px;
+  }
+
+  .testimoni-mobile-nav svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .testimoni-controls {
+    margin-top: 12px;
+    gap: 9px;
+  }
+
+  .testimoni-pagination-button {
+    width: 20px;
+    height: 25px;
+  }
+
+  .testimoni-pagination-button span {
+    width: 6px;
+    height: 6px;
+  }
+
+  .testimoni-pagination-button.is-active {
+    width: 28px;
+  }
+
+  .testimoni-pagination-button.is-active span {
+    width: 23px;
+  }
+
+  .testimoni-swipe-note {
+    margin-top: 8px;
+    font-size: 10.5px;
+  }
+
+  /* MOBILE LIGHTBOX */
 
   .testimoni-lightbox {
-    padding: 12px;
+    padding: calc(12px + env(safe-area-inset-top)) 10px
+      calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .testimoni-lightbox-panel {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .testimoni-lightbox-header {
+    padding: 12px 14px;
+  }
+
+  .testimoni-lightbox-heading h3 {
+    font-size: 14px;
+  }
+
+  .testimoni-lightbox-heading p {
+    font-size: 11px;
   }
 
   .testimoni-lightbox-close {
-    top: 14px;
-    right: 14px;
+    width: 35px;
+    height: 35px;
+  }
 
-    width: 40px;
-    height: 40px;
+  .testimoni-lightbox-content {
+    padding: 8px;
   }
 
   .testimoni-lightbox-image {
-    max-height: 88vh;
+    max-width: 100%;
+    max-height: 65dvh;
 
-    border-radius: 6px;
+    border-radius: 9px;
+  }
+
+  .testimoni-lightbox-footer {
+    padding: 11px 14px;
+  }
+
+  .testimoni-lightbox-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .testimoni-lightbox-caption span {
+    font-size: 12px;
+  }
+
+  .testimoni-lightbox-caption small {
+    font-size: 10px;
   }
 }
 
-/* =========================================================
+/* ==========================================
    SMALL MOBILE
-========================================================= */
+========================================== */
 
-@media only screen and (max-width: 480px) {
-  .testimoni-grid {
-    gap: 10px;
+@media (max-width: 360px) {
+  .testimoni-section {
+    padding: 32px 3%;
+  }
+
+  .testimoni-title {
+    font-size: 21px;
   }
 
   .testimoni-info {
-    padding: 9px;
+    padding: 8px;
   }
 
   .testimoni-student-name {
@@ -473,14 +1088,22 @@
   }
 
   .testimoni-parent-name {
-    max-width: 75px;
+    font-size: 10px;
+  }
+
+  .testimoni-mobile-nav {
+    width: 32px;
+    height: 32px;
+  }
+
+  .testimoni-swipe-note {
+    font-size: 10px;
   }
 }
 
-/* =========================================================
-   OPTIONAL DARK MODE
-   Jika project Anda menggunakan class .dark pada <html>
-========================================================= */
+/* ==========================================
+   DARK MODE
+========================================== */
 
 .dark .testimoni-section {
   background-color: #0f172a;
@@ -490,24 +1113,33 @@
   color: #f1f5f9;
 }
 
-.dark .testimoni-subtitle {
+.dark .testimoni-subtitle,
+.dark .testimoni-swipe-note {
   color: #94a3b8;
 }
 
 .dark .testimoni-card {
-  background-color: #1e293b;
+  border-color: rgba(255, 255, 255, 0.12);
 
-  box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(
+    145deg,
+    rgba(51, 65, 85, 0.7),
+    rgba(30, 41, 59, 0.6)
+  );
+
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .dark .testimoni-image-wrapper {
-  background-color: #334155;
+  background-color: #1e293b;
 }
 
 .dark .testimoni-info {
   border-top-color: rgba(255, 255, 255, 0.08);
 
-  background-color: #1e293b;
+  background-color: rgba(30, 41, 59, 0.65);
 }
 
 .dark .testimoni-student-name {
@@ -519,7 +1151,107 @@
 }
 
 .dark .testimoni-grade {
-  background-color: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.15);
+
+  background: rgba(59, 130, 246, 0.12);
+
+  box-shadow: none;
 
   color: #93c5fd;
+}
+
+.dark .testimoni-nav {
+  border-color: rgba(255, 255, 255, 0.15);
+
+  background: linear-gradient(
+    145deg,
+    rgba(51, 65, 85, 0.85),
+    rgba(30, 41, 59, 0.65)
+  );
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  color: #93c5fd;
+}
+
+.dark .testimoni-pagination-button span {
+  background: #475569;
+}
+
+.dark .testimoni-pagination-button.is-active span {
+  background: #60a5fa;
+}
+
+.dark .testimoni-lightbox-panel {
+  border-color: rgba(255, 255, 255, 0.15);
+
+  background: rgba(30, 41, 59, 0.94);
+
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.dark .testimoni-lightbox-reflection {
+  opacity: 0.2;
+}
+
+.dark .testimoni-lightbox-heading h3,
+.dark .testimoni-lightbox-caption span {
+  color: #f1f5f9;
+}
+
+.dark .testimoni-lightbox-heading p,
+.dark .testimoni-lightbox-caption small {
+  color: #94a3b8;
+}
+
+.dark .testimoni-lightbox-close,
+.dark .testimoni-lightbox-arrow {
+  border-color: rgba(255, 255, 255, 0.15);
+
+  background: rgba(255, 255, 255, 0.08);
+
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  color: #93c5fd;
+}
+
+.dark .testimoni-lightbox-content {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.dark .testimoni-lightbox-footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .testimoni-lightbox-panel,
+  .testimoni-lightbox-image {
+    animation: none;
+  }
+
+  .testimoni-card,
+  .testimoni-image,
+  .testimoni-zoom,
+  .testimoni-nav,
+  .testimoni-pagination-button,
+  .testimoni-pagination-button span,
+  .testimoni-lightbox-close,
+  .testimoni-lightbox-arrow {
+    transition: none;
+  }
+
+  .testimoni-card:hover .testimoni-image,
+  .testimoni-card:hover .testimoni-zoom,
+  .testimoni-lightbox-close:hover,
+  .testimoni-lightbox-arrow:hover {
+    transform: none;
+  }
 }

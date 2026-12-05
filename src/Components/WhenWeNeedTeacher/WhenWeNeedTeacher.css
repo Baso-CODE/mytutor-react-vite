@@ -615,3 +615,122 @@
     height: 22px;
   }
 }
+
+/* ==========================================
+   DYNAMIC REGIONAL SEO CONTENT
+========================================== */
+
+.when-we-need-teacher-container .mytutor-need-heading {
+  width: 100%;
+  min-width: 0;
+}
+
+.when-we-need-teacher-container .section-title {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.when-we-need-teacher-container .intro-paragraph,
+.when-we-need-teacher-container .mytutor-need-solution-content p {
+  font-size: 15.5px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.when-we-need-teacher-container .indicator-title {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   REGIONAL SOLUTION HEADING
+========================================== */
+
+.mytutor-need-solution-title {
+  margin: 0 0 18px;
+  color: #0455c0;
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1024px) {
+  .when-we-need-teacher-container .section-title {
+    font-size: 26px;
+  }
+
+  .when-we-need-teacher-container .intro-paragraph,
+  .when-we-need-teacher-container .mytutor-need-solution-content p {
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+
+  .mytutor-need-solution-title {
+    font-size: 20px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+  .when-we-need-teacher-container .section-title {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .when-we-need-teacher-container .intro-paragraph,
+  .when-we-need-teacher-container .mytutor-need-solution-content p {
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+
+  .mytutor-need-solution-title {
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 375px) {
+  .when-we-need-teacher-container .section-title {
+    font-size: 20px;
+  }
+
+  .when-we-need-teacher-container .intro-paragraph,
+  .when-we-need-teacher-container .mytutor-need-solution-content p {
+    font-size: 13px;
+  }
+
+  .mytutor-need-solution-title {
+    font-size: 17px;
+  }
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+.dark .when-we-need-teacher-container .section-title {
+  color: #f1f5f9;
+}
+
+.dark .mytutor-need-solution-title {
+  color: #93c5fd;
+}

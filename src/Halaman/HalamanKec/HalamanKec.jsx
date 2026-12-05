@@ -220,19 +220,19 @@ const HalamanKec = () => {
         {/* Below the fold */}
         <Suspense fallback={<SectionLoader />}>
           <SlideLogoSekolah />
-          <WhenWeNeedTeacher />
+          <WhenWeNeedTeacher wilayah={formattedKecamatanName} />
           <AboutUs />
-          <SistemBelajar />
-          <ProgramBelajar />
+          <SistemBelajar wilayah={formattedKecamatanName} />
+          <ProgramBelajar wilayah={formattedKecamatanName} />
           <Keunggulan />
           <ListSekolah />
           <Kurikulum />
-          <Mapel />
-          <AlasanMemilihAlfa />
-          <Tutor />
-          <SuccessStory />
+          <Mapel wilayah={formattedKecamatanName} />
+          <AlasanMemilihAlfa wilayah={formattedKecamatanName} />
+          <Tutor wilayah={formattedKecamatanName} />
+          <SuccessStory wilayah={formattedKecamatanName} />
           <Testimoni />
-          <TestimoniOrtuSiswa />
+          <TestimoniOrtuSiswa wilayah={formattedKecamatanName} />
           <Gallery />
           <AlurPendaftaran />
           <Faq />

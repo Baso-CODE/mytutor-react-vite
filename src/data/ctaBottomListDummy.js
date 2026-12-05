@@ -30,14 +30,14 @@ export const ctaBottomListDummy = [
     updatedAt: "2025-09-30T02:20:14.000Z",
   },
 
-  {
-    id: "b3e48e7c-9a21-4a58-a2b7-834d27c6c902",
-    adminName: "Ms. Dila",
-    phoneNumber: "0821-1317-7113",
-    linkCTA:
-      "https://api.whatsapp.com/send?phone=6282113177113&text=Hallo%20Ms.%20Dila%20https://mytutor.alfaprivat.com,%20mau%20tanya%20program%20belajar%20yang%20tersedia%20di%20ALFA",
-    ket: "CS Alfa",
-    createdAt: "2025-09-09T09:05:22.000Z",
-    updatedAt: "2025-09-30T02:20:14.000Z",
-  },
+  // {
+  //   id: "b3e48e7c-9a21-4a58-a2b7-834d27c6c902",
+  //   adminName: "Ms. Dila",
+  //   phoneNumber: "0821-1317-7113",
+  //   linkCTA:
+  //     "https://api.whatsapp.com/send?phone=6282113177113&text=Hallo%20Ms.%20Dila%20https://mytutor.alfaprivat.com,%20mau%20tanya%20program%20belajar%20yang%20tersedia%20di%20ALFA",
+  //   ket: "CS Alfa",
+  //   createdAt: "2025-09-09T09:05:22.000Z",
+  //   updatedAt: "2025-09-30T02:20:14.000Z",
+  // },
 ];

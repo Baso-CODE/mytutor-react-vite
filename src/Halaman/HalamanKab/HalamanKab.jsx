@@ -226,18 +226,18 @@ const HalamanKab = () => {
         <Suspense fallback={<SectionLoader />}>
           <SlideLogoSekolah />
           <AboutUs />
-          <WhenWeNeedTeacher />
-          <SistemBelajar />
-          <ProgramBelajar />
+          <WhenWeNeedTeacher wilayah={formattedKabupatenName} />
+          <SistemBelajar wilayah={formattedKabupatenName} />
+          <ProgramBelajar wilayah={formattedKabupatenName} />
           <Keunggulan />
           <ListSekolah />
           <Kurikulum />
-          <Mapel />
-          <AlasanMemilihAlfa />
-          <Tutor />
-          <SuccessStory />
+          <Mapel wilayah={formattedKabupatenName} />
+          <AlasanMemilihAlfa wilayah={formattedKabupatenName} />
+          <Tutor wilayah={formattedKabupatenName} />
+          <SuccessStory wilayah={formattedKabupatenName} />
           <Testimoni />
-          <TestimoniOrtuSiswa />
+          <TestimoniOrtuSiswa wilayah={formattedKabupatenName} />
           <Gallery />
           <AlurPendaftaran />
           <Faq />

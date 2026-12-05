@@ -22,7 +22,7 @@
   margin-bottom: 8px;
 }
 .parent-list-alasan-alfa {
-  line-height: 40px;
+  line-height: 30px;
 }
 .icon-list-alasan-alfa {
   width: 4%;
@@ -56,4 +56,90 @@
   .title-alasan-alfa {
     font-size: 20px;
   }
+}
+
+/* ==========================================
+   DYNAMIC REGIONAL SEO CONTENT
+========================================== */
+
+.text-alasan-alfa {
+  min-width: 0;
+}
+
+.container-alasan-alfa .title-alasan-alfa {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.container-alasan-alfa .description-alasan-alfa {
+  margin: 12px 0 22px;
+  color: #475569;
+  font-family: "Poppins", sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+
+.container-alasan-alfa .list-alasan-alfa {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.container-alasan-alfa .icon-list-alasan-alfa {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.container-alasan-alfa .list-alasan-alfa span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .container-alasan-alfa .description-alasan-alfa {
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .container-alasan-alfa .description-alasan-alfa {
+    margin: 10px 0 18px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+
+  .container-alasan-alfa .list-alasan-alfa {
+    gap: 8px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 375px) {
+  .container-alasan-alfa .description-alasan-alfa {
+    font-size: 13px;
+  }
+}
+
+/* DARK MODE */
+
+.dark .container-alasan-alfa .title-alasan-alfa {
+  color: #f1f5f9;
+}
+
+.dark .container-alasan-alfa .description-alasan-alfa {
+  color: #cbd5e1;
+}
+
+.dark .container-alasan-alfa .list-alasan-alfa {
+  color: #e2e8f0;
 }

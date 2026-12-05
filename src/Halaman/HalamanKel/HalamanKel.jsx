@@ -220,18 +220,18 @@ const HalamanKel = () => {
         <Suspense fallback={<SectionLoader />}>
           <SlideLogoSekolah />
           <AboutUs />
-          <WhenWeNeedTeacher />
-          <SistemBelajar />
-          <ProgramBelajar />
+          <WhenWeNeedTeacher wilayah={formattedKelurahanName} />
+          <SistemBelajar wilayah={formattedKelurahanName} />
+          <ProgramBelajar wilayah={formattedKelurahanName} />
           <Keunggulan />
           <ListSekolah />
           <Kurikulum />
-          <Mapel />
-          <AlasanMemilihAlfa />
-          <Tutor />
-          <SuccessStory />
+          <Mapel wilayah={formattedKelurahanName} />
+          <AlasanMemilihAlfa wilayah={formattedKelurahanName} />
+          <Tutor wilayah={formattedKelurahanName} />
+          <SuccessStory wilayah={formattedKelurahanName} />
           <Testimoni />
-          <TestimoniOrtuSiswa />
+          <TestimoniOrtuSiswa wilayah={formattedKelurahanName} />
           <Gallery />
           <AlurPendaftaran />
           <Faq />
