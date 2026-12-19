@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import "./Pagination.css";
 
@@ -76,9 +76,13 @@ function Pagination({
 function PaginationContainer({ pagination, setPagination }) {
   const [pageIndex, setPageIndex] = useState(pagination?.currentPage - 1 || 0);
 
-  useEffect(() => {
+  // Sinkronkan saat halaman dari luar berubah (tanpa efek tambahan).
+  const [previousPage, setPreviousPage] = useState(pagination.currentPage);
+
+  if (previousPage !== pagination.currentPage) {
+    setPreviousPage(pagination.currentPage);
     setPageIndex(pagination.currentPage - 1);
-  }, [pagination.currentPage]);
+  }
 
   return (
     <div className="pagination-wrapper">

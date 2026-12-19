@@ -4,7 +4,7 @@
 
 .new__footer-section {
   width: 100%;
-  background: linear-gradient(145deg, #073cb9 0%, #0039ca 55%, #0032a8 100%);
+  background: linear-gradient(145deg, #1b2433 0%, #111827 55%, #0b1019 100%);
   color: #ffffff;
   padding: 65px 0 0;
   position: relative;
@@ -450,7 +450,7 @@
 
   padding: 11px 13px;
 
-  background: rgba(0, 20, 90, 0.45);
+  background: rgba(0, 0, 0, 0.35);
 
   color: #ffffff;
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FaWhatsapp, FaXmark } from "react-icons/fa6";
 
 import diskon from "../../assets/diskon alfa.webp";
@@ -99,7 +99,12 @@ const FloatWa = () => {
       }
     }
 
-    setRotationIndex(pageRotationIndex);
+    // Dijadwalkan setelah paint agar tidak memicu render berantai.
+    const frame = requestAnimationFrame(() => {
+      setRotationIndex(pageRotationIndex);
+    });
+
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // ==========================================
@@ -148,7 +153,12 @@ const FloatWa = () => {
   // CLOSE MODAL
   // ==========================================
 
-  const closeModal = () => {
+
+  // ==========================================
+  // CLOSE MODAL
+  // ==========================================
+
+  const closeModal = useCallback(() => {
     if (isClosing || !isModalOpen) return;
 
     setIsClosing(true);
@@ -163,7 +173,7 @@ const FloatWa = () => {
       closeTimerRef.current = null;
       triggerRef.current?.focus();
     }, 260);
-  };
+  }, [isClosing, isModalOpen]);
 
   // ==========================================
   // KEYBOARD + OUTSIDE CLICK
@@ -198,7 +208,7 @@ const FloatWa = () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDown);
     };
-  }, [isModalOpen, isClosing]);
+  }, [isModalOpen, closeModal]);
 
   // ==========================================
   // FOCUS + TIMER CLEANUP

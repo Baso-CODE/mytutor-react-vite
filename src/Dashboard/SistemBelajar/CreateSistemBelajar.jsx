@@ -23,7 +23,7 @@ const CreateSistemBelajar = () => {
       try {
         const response = await getAllCategoryBelajarForAddLearnhingSystem();
         setCategories(response.data);
-      } catch (error) {
+      } catch {
         Swal.fire("Error", "Gagal mengambil kategori.", "error");
       }
     };

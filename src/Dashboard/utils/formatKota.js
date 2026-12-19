@@ -1,4 +1,3 @@
-// eslint-disable-next-line no-unused-vars
 export const formatKota = (kotaList) => {
   if (kotaList.length === 0) {
     return "unknown";
