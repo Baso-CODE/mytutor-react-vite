@@ -49,6 +49,7 @@ import formatSlugToTitle from "../../lib/FormatSliceSlug";
 import { getDataJumbotronKota } from "../../Request/Jumbotron/JumbotronKota/getDataJumbotronKota.request";
 import { getDataJumbotronKotaChild } from "../../Request/Jumbotron/JumbotronKota/getDataJumbotronKotaChild.request";
 import "./HalamanKota.css";
+import RotatingCTA from "../../Components/RotatingCTA/RotatingCTA";
 
 const SectionLoader = () => (
   <div

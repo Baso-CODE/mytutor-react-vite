@@ -25,7 +25,7 @@ const CreateMasterTeacher = () => {
         setGrades(gradesResponse.data);
         const mapelsResponse = await getAllMapelAddTutorRequest();
         setMapels(mapelsResponse.data);
-      } catch (error) {
+      } catch {
         Swal.fire("Error", "Gagal mengambil kategori.", "error");
       }
     };

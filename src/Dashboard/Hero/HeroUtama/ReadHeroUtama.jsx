@@ -34,7 +34,6 @@ const ReadHeroUtama = () => {
           10,
           searchQuery
         );
-        console.log(result);
 
         setDataJumbotron(result.data.jumbotron);
         setPagination(result.data.pagination);

@@ -9,35 +9,40 @@ export default function useRotatingContacts(contacts = []) {
   const initialized = useRef(false);
 
   useEffect(() => {
-    if (initialized.current) return;
+    // Dijadwalkan setelah paint agar tidak memicu render berantai.
+    const frame = requestAnimationFrame(() => {
+      if (initialized.current) return;
 
-    initialized.current = true;
+      initialized.current = true;
 
-    const total = contacts.length;
+      const total = contacts.length;
 
-    if (total === 0) {
+      if (total === 0) {
+        setIsReady(true);
+        return;
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+
+        const previousIndex = saved === null ? -1 : Number(saved);
+
+        const nextIndex =
+          Number.isInteger(previousIndex) && previousIndex >= 0
+            ? (previousIndex + 1) % total
+            : 0;
+
+        setRotationIndex(nextIndex);
+
+        localStorage.setItem(STORAGE_KEY, String(nextIndex));
+      } catch {
+        setRotationIndex(0);
+      }
+
       setIsReady(true);
-      return;
-    }
+    });
 
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-
-      const previousIndex = saved === null ? -1 : Number(saved);
-
-      const nextIndex =
-        Number.isInteger(previousIndex) && previousIndex >= 0
-          ? (previousIndex + 1) % total
-          : 0;
-
-      setRotationIndex(nextIndex);
-
-      localStorage.setItem(STORAGE_KEY, String(nextIndex));
-    } catch {
-      setRotationIndex(0);
-    }
-
-    setIsReady(true);
+    return () => cancelAnimationFrame(frame);
   }, [contacts.length]);
 
   const rotatedContacts = [

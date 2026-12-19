@@ -31,10 +31,12 @@ const Login = () => {
     onSubmit: async (values) => {
       try {
         const response = await loginUserRequest(values);
-        console.log(response);
 
         dispatch(loginAction(response.data));
-        Cookies.set("token_auth", response.token);
+        Cookies.set("token_auth", response.token, {
+          secure: window.location.protocol === "https:",
+          sameSite: "strict",
+        });
         Swal.fire({
           icon: "success",
           title: "Login Berhasil",

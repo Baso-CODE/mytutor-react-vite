@@ -207,15 +207,20 @@ const Navbar = () => {
   // SYNC GLASS WITH ACTIVE MENU
   // ========================================
 
-  useEffect(() => {
-    if (isDragging) return;
+  const [syncedKey, setSyncedKey] = useState(`${activeHref}|${isDragging}`);
+  const currentSyncKey = `${activeHref}|${isDragging}`;
 
-    const index = navLinks.findIndex((link) => link.href === activeHref);
+  if (syncedKey !== currentSyncKey) {
+    setSyncedKey(currentSyncKey);
 
-    if (index >= 0) {
-      setGlassPosition(index);
+    if (!isDragging) {
+      const index = navLinks.findIndex((link) => link.href === activeHref);
+
+      if (index >= 0) {
+        setGlassPosition(index);
+      }
     }
-  }, [activeHref, isDragging]);
+  }
 
   // ========================================
   // GET POINTER POSITION

@@ -48,6 +48,7 @@ import TestimoniOrtuSiswa from "../../Components/TestimoniOrtuSiswa/TestimoniOrt
 import formatSlugToTitle from "../../lib/FormatSliceSlug";
 import { getDataJumbotronKecamatan } from "../../Request/Jumbotron/JumbotronKecamatan/getDataJumbotronKecamatan.request";
 import { getDataJumbotronKecamatanChild } from "../../Request/Jumbotron/JumbotronKecamatan/getDataJumbotronKecamatanChild.request";
+import RotatingCTA from "../../Components/RotatingCTA/RotatingCTA";
 
 const SectionLoader = () => (
   <div

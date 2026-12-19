@@ -73,7 +73,6 @@ const HalamanKel = () => {
     const fetchData = async () => {
       try {
         const result = await getDataJumbotronKelurahan();
-        console.log("ini adalah data console", result);
         setDataJumbotronKelurahan(result.data[0]);
 
         const response = await getDataJumbotronKelurahanChild(kelurahanSlug);

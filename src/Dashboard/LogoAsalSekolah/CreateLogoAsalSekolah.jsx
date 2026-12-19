@@ -42,7 +42,7 @@ const CreateLogoAsalSekolah = () => {
             navigate("/asal-sekolah-siswa");
           }
         );
-      } catch (error) {
+      } catch {
         Swal.fire("Error", "Gagal menambahkan About Us", "error");
       }
     },

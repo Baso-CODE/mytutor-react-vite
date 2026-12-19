@@ -1,4 +1,3 @@
-/* eslint-disable react/prop-types */
 import React, { useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import "./SearchQeury.css"; // Import file CSS terpisah

@@ -34,7 +34,7 @@ const EditHeroKota = () => {
         });
 
         setExistingImage(data.url_image);
-      } catch (error) {
+      } catch {
         Swal.fire("Error", "Gagal mengambil data.", "error");
       }
     };
