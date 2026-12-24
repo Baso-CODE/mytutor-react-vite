@@ -531,3 +531,380 @@
     transition-duration: 0.01ms;
   }
 }
+
+/* ==========================================
+   BEST TEACHER OF THE MONTH
+   Scope khusus — tidak mengubah card tutor lama.
+========================================== */
+
+.mytutor-best-teacher {
+  --bt-text: #1e293b;
+  --bt-muted: #64748b;
+  --bt-blue: #0455c0;
+  --bt-border: rgba(255, 255, 255, 0.85);
+  --bt-divider: rgba(148, 163, 184, 0.24);
+  --bt-card: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(240, 248, 255, 0.68) 54%,
+    rgba(220, 238, 255, 0.58)
+  );
+  --bt-frame: rgba(226, 232, 240, 0.6);
+  --bt-control: rgba(255, 255, 255, 0.72);
+  --bt-dialog: rgba(255, 255, 255, 0.92);
+  --bt-highlight: rgba(255, 255, 255, 0.95);
+  --bt-shadow:
+    0 12px 30px -18px rgba(20, 55, 110, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+  width: 100%;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(30px, 4vw, 54px);
+  border-top: 1px solid var(--bt-divider);
+  color: var(--bt-text);
+}
+
+:where(.dark, .dark-mode, [data-theme="dark"]) .mytutor-best-teacher {
+  --bt-text: #f1f5f9;
+  --bt-muted: #a8b6c9;
+  --bt-blue: #93c5fd;
+  --bt-border: rgba(255, 255, 255, 0.16);
+  --bt-divider: rgba(255, 255, 255, 0.1);
+  --bt-card: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.95),
+    rgba(30, 41, 59, 0.75) 54%,
+    rgba(23, 37, 84, 0.65)
+  );
+  --bt-frame: rgba(2, 6, 23, 0.38);
+  --bt-control: rgba(255, 255, 255, 0.1);
+  --bt-dialog: rgba(15, 23, 42, 0.92);
+  --bt-highlight: rgba(255, 255, 255, 0.25);
+  --bt-shadow:
+    0 12px 30px -18px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+
+.mytutor-best-teacher-heading {
+  margin: 0 auto 26px;
+  text-align: center;
+}
+
+.mytutor-best-teacher-heading h3 {
+  margin: 0;
+  color: var(--bt-text);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.mytutor-best-teacher-heading p {
+  max-width: 740px;
+  margin: 8px auto 0;
+  color: var(--bt-muted);
+  font-size: clamp(13px, 1.2vw, 15px);
+  line-height: 1.6;
+}
+
+.mytutor-best-teacher-swiper {
+  width: 100%;
+  padding: 8px 5px 44px !important;
+}
+
+.mytutor-best-teacher-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.mytutor-best-teacher-swiper .swiper-slide {
+  display: flex;
+  height: auto;
+  min-width: 0;
+}
+
+.mytutor-best-teacher-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  overflow: hidden;
+  text-align: left;
+  color: var(--bt-text);
+  font-family: inherit;
+  border-radius: 24px;
+  border: 1px solid var(--bt-border);
+  background: var(--bt-card);
+  box-shadow: var(--bt-shadow);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  cursor: zoom-in;
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.mytutor-best-teacher-card:hover {
+  border-color: rgba(96, 165, 250, 0.65);
+  box-shadow:
+    0 12px 28px -18px rgba(37, 99, 235, 0.5),
+    var(--bt-shadow);
+}
+
+.mytutor-best-teacher-reflection {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--bt-highlight),
+    transparent
+  );
+}
+
+.mytutor-best-teacher-image-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 6px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--bt-frame);
+}
+
+.mytutor-best-teacher-image,
+.mytutor-best-teacher-preview-image {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  object-fit: contain;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.mytutor-best-teacher-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 4px 4px;
+}
+
+.mytutor-best-teacher-month {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.mytutor-best-teacher-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  border: 1px solid var(--bt-border);
+  border-radius: 100px;
+  background: var(--bt-control);
+  color: var(--bt-blue);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 var(--bt-highlight);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Pagination khusus Best Teacher */
+
+.mytutor-best-teacher-swiper .swiper-pagination {
+  bottom: 8px !important;
+}
+
+.mytutor-best-teacher-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  opacity: 1;
+  background: rgba(100, 116, 139, 0.35);
+}
+
+.mytutor-best-teacher-swiper .swiper-pagination-bullet-active {
+  background: #2986eb;
+  box-shadow: 0 2px 7px rgba(29, 126, 255, 0.22);
+}
+
+/* Native dialog: top layer, tidak terkena clipping Swiper */
+
+.mytutor-best-teacher-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(94vw, 760px);
+  max-width: 94vw;
+  max-height: 92vh;
+  max-height: 94dvh;
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--bt-border);
+  border-radius: 28px;
+  background: var(--bt-dialog);
+  color: var(--bt-text);
+  font-family: inherit;
+  box-shadow:
+    0 32px 80px -15px rgba(15, 23, 42, 0.5),
+    inset 0 1px 0 var(--bt-highlight);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  backdrop-filter: blur(28px) saturate(150%);
+}
+
+.mytutor-best-teacher-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.7);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.mytutor-best-teacher-dialog-panel {
+  position: relative;
+  padding: clamp(12px, 2vw, 20px);
+}
+
+.mytutor-best-teacher-dialog-header,
+.mytutor-best-teacher-dialog-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mytutor-best-teacher-dialog-header {
+  margin-bottom: 12px;
+}
+
+.mytutor-best-teacher-dialog-header h4 {
+  margin: 0;
+  font-size: clamp(14px, 2vw, 19px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--bt-text);
+}
+
+.mytutor-best-teacher-dialog-header p {
+  margin: 4px 0 0;
+  color: var(--bt-muted);
+  font-size: 13px;
+}
+
+.mytutor-best-teacher-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: min(66vh, 650px);
+  height: min(66dvh, 650px);
+  padding: 8px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--bt-frame);
+}
+
+.mytutor-best-teacher-preview-image {
+  border-radius: 20px;
+}
+
+.mytutor-best-teacher-dialog-navigation {
+  margin-top: 14px;
+}
+
+.mytutor-best-teacher-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--bt-border);
+  border-radius: 100px;
+  background: var(--bt-control);
+  color: var(--bt-text);
+  font:
+    600 13px/1.4 "Poppins",
+    sans-serif;
+  box-shadow: inset 0 1px 0 var(--bt-highlight);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+  transition: border-color 200ms ease;
+}
+
+.mytutor-best-teacher-control:hover {
+  border-color: #60a5fa;
+}
+
+.mytutor-best-teacher-close {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.mytutor-best-teacher-control:focus-visible,
+.mytutor-best-teacher-card:focus-visible {
+  outline: 2px solid #2585eb;
+  outline-offset: -3px;
+}
+
+.mytutor-best-teacher-counter {
+  flex: 0 0 auto;
+  color: var(--bt-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+  .mytutor-best-teacher {
+    margin-top: 30px;
+    padding-top: 28px;
+  }
+
+  .mytutor-best-teacher-card {
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .mytutor-best-teacher-card-footer {
+    padding: 9px 3px 3px;
+  }
+
+  .mytutor-best-teacher-dialog {
+    border-radius: 24px;
+  }
+
+  .mytutor-best-teacher-nav-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mytutor-best-teacher-card,
+  .mytutor-best-teacher-control {
+    transition: none;
+  }
+}
